@@ -114,9 +114,18 @@ views. Suggestions are welcome.
 ql Calendar Widget is free and open source. If it makes your day a little calmer, you can
 support its development (a donation link will follow).
 
+## How this was made
+
+ql Calendar Widget is built openly with AI. The maintainer sets the direction (ideas, design
+decisions, testing); the code, tests and documentation are written by Claude via
+[Claude Code](https://claude.com/claude-code). Guard rails: the rules in [CLAUDE.md](CLAUDE.md),
+unit tests, warnings treated as errors, CI on every push and a documented
+[security review](docs/SECURITY.md). Technology: .NET 10, WinUI 3 (Windows App SDK), Ical.Net,
+CommunityToolkit.Mvvm, Velopack ([architecture](docs/ARCHITECTURE.md)).
+
 ## License
 
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 53 million Claude tokens.<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 54 million Claude tokens (Claude Opus 5.5, via Claude Code).<!-- claude-tokens:end -->

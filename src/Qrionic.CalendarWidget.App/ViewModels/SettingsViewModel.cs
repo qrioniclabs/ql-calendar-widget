@@ -149,6 +149,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public bool HasTokenText => TokenText.Length > 0;
 
+    /// <summary>Open statement on how the app is made (AI-written, maintainer-directed).</summary>
+    public string MadeWithText => _loc.Format("About_MadeText",
+        TokenStats.Models.Count == 0 ? "Claude" : string.Join(", ", TokenStats.Models));
+
     [ObservableProperty]
     public partial bool HasNoSources { get; set; }
 

@@ -20,8 +20,11 @@
 // - Transcripts are deleted by Claude Code after ~30 days, so the ledger keeps, per session,
 //   the highest figures ever seen. Re-running never lowers the total.
 //
-// Privacy: the ledger only stores transcript file names (random session ids) and numbers —
-// no paths, prompts or content.
+// - The models that answered (message.model, e.g. claude-opus-5-5) are recorded as display names
+//   ("Claude Opus 5.5") so the About page and README can say openly which models built the app.
+//
+// Privacy: the ledger only stores transcript file names (random session ids), model names and
+// numbers — no paths, prompts or content.
 
 using System.Globalization;
 using System.Text;
@@ -66,10 +69,10 @@ foreach (var transcriptDir in transcriptDirs.Distinct(StringComparer.OrdinalIgno
     foreach (var file in Directory.EnumerateFiles(transcriptDir, "*.jsonl", SearchOption.AllDirectories))
     {
         var key = Path.GetRelativePath(transcriptDir, file).Replace('\\', '/');
-        var usage = Usage.FromTranscript(file);
+        var (usage, models) = Usage.FromTranscript(file);
         if (usage.Total > 0)
         {
-            ledger.Merge(key, usage);
+            ledger.Merge(key, usage, models);
         }
     }
 }
@@ -77,7 +80,7 @@ foreach (var transcriptDir in transcriptDirs.Distinct(StringComparer.OrdinalIgno
 ledger.Save(ledgerPath);
 
 var total = ledger.Total;
-var line = Readme.Line(total.Total);
+var line = Readme.Line(total.Total, ledger.Models);
 Readme.Update(Path.Combine(repoRoot, "README.md"), line);
 
 Console.WriteLine($"Sessions in ledger: {ledger.Count}");
@@ -86,6 +89,7 @@ Console.WriteLine($"  cache creation {total.CacheCreation,16:N0}");
 Console.WriteLine($"  cache read     {total.CacheRead,16:N0}");
 Console.WriteLine($"  output         {total.Output,16:N0}");
 Console.WriteLine($"  total          {total.Total,16:N0}");
+Console.WriteLine($"  models         {string.Join(", ", ledger.Models)}");
 Console.WriteLine(line);
 return 0;
 
@@ -107,9 +111,10 @@ internal sealed record Usage(long Input, long CacheCreation, long CacheRead, lon
         a.CacheRead + b.CacheRead,
         a.Output + b.Output);
 
-    public static Usage FromTranscript(string path)
+    public static (Usage Usage, SortedSet<string> Models) FromTranscript(string path)
     {
         var perMessage = new Dictionary<string, Usage>(StringComparer.Ordinal);
+        var models = new SortedSet<string>(StringComparer.Ordinal);
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         using var reader = new StreamReader(stream, Encoding.UTF8);
         while (reader.ReadLine() is { } line)
@@ -139,6 +144,11 @@ internal sealed record Usage(long Input, long CacheCreation, long CacheRead, lon
                     Read(usage, "cache_read_input_tokens"),
                     Read(usage, "output_tokens"));
                 perMessage[id] = perMessage.TryGetValue(id, out var seen) ? Max(seen, current) : current;
+                if (message.TryGetProperty("model", out var model) && model.ValueKind == JsonValueKind.String
+                    && ModelName.Display(model.GetString()) is { } name)
+                {
+                    models.Add(name);
+                }
             }
             catch (JsonException)
             {
@@ -146,7 +156,7 @@ internal sealed record Usage(long Input, long CacheCreation, long CacheRead, lon
             }
         }
 
-        return perMessage.Values.Aggregate(Zero, (sum, u) => sum + u);
+        return (perMessage.Values.Aggregate(Zero, (sum, u) => sum + u), models);
     }
 
     private static long Read(JsonElement usage, string name) =>
@@ -156,13 +166,25 @@ internal sealed record Usage(long Input, long CacheCreation, long CacheRead, lon
 internal sealed class Ledger
 {
     private readonly SortedDictionary<string, Usage> _sessions = new(StringComparer.Ordinal);
+    private readonly SortedDictionary<string, SortedSet<string>> _models = new(StringComparer.Ordinal);
 
     public int Count => _sessions.Count;
 
+    /// <summary>All models seen in any session, as display names.</summary>
+    public IReadOnlyList<string> Models => _models.Values.SelectMany(m => m).Distinct().Order(StringComparer.Ordinal).ToList();
+
     public Usage Total => _sessions.Values.Aggregate(Usage.Zero, (sum, u) => sum + u);
 
-    public void Merge(string key, Usage usage) =>
+    public void Merge(string key, Usage usage, IEnumerable<string> models)
+    {
         _sessions[key] = _sessions.TryGetValue(key, out var old) ? Usage.Max(old, usage) : usage;
+        if (!_models.TryGetValue(key, out var set))
+        {
+            _models[key] = set = new SortedSet<string>(StringComparer.Ordinal);
+        }
+
+        set.UnionWith(models);
+    }
 
     public static Ledger Load(string path)
     {
@@ -184,6 +206,9 @@ internal sealed class Ledger
                         o["cacheCreation"]?.GetValue<long>() ?? 0,
                         o["cacheRead"]?.GetValue<long>() ?? 0,
                         o["output"]?.GetValue<long>() ?? 0);
+                    ledger._models[key] = new SortedSet<string>(
+                        (o["models"] as JsonArray ?? []).Select(m => m?.GetValue<string>()).OfType<string>(),
+                        StringComparer.Ordinal);
                 }
             }
         }
@@ -204,6 +229,7 @@ internal sealed class Ledger
                 ["cacheRead"] = u.CacheRead,
                 ["output"] = u.Output,
                 ["total"] = u.Total,
+                ["models"] = new JsonArray([.. (_models.TryGetValue(key, out var m) ? m : []).Select(x => (JsonNode)x)]),
             };
         }
 
@@ -219,6 +245,7 @@ internal sealed class Ledger
                 ["cacheRead"] = total.CacheRead,
                 ["output"] = total.Output,
             },
+            ["models"] = new JsonArray([.. Models.Select(x => (JsonNode)x)]),
             ["sessions"] = sessions,
         };
 
@@ -231,13 +258,14 @@ internal static class Readme
     private const string Start = "<!-- claude-tokens:start -->";
     private const string End = "<!-- claude-tokens:end -->";
 
-    public static string Line(long total)
+    public static string Line(long total, IReadOnlyList<string> models)
     {
         var millions = total / 1_000_000d;
         var text = millions >= 10
             ? millions.ToString("N0", CultureInfo.InvariantCulture)
             : millions.ToString("N1", CultureInfo.InvariantCulture);
-        return $"Crafted with the help of {text} million Claude tokens.";
+        var via = models.Count == 0 ? string.Empty : $" ({string.Join(", ", models)}, via Claude Code)";
+        return $"Crafted with the help of {text} million Claude tokens{via}.";
     }
 
     public static void Update(string path, string line)
@@ -262,4 +290,29 @@ internal static class Readme
             File.WriteAllText(path, updated);
         }
     }
+}
+
+internal static partial class ModelName
+{
+    /// <summary>"claude-opus-5-5" or "claude-opus-5-5-20261101" → "Claude Opus 5.5"; null for internal markers.</summary>
+    public static string? Display(string? id)
+    {
+        if (string.IsNullOrEmpty(id) || id.StartsWith('<'))
+        {
+            return null;
+        }
+
+        var match = Pattern().Match(id);
+        if (!match.Success)
+        {
+            return id;
+        }
+
+        var family = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(match.Groups["family"].Value);
+        var version = match.Groups["minor"].Success ? $"{match.Groups["major"].Value}.{match.Groups["minor"].Value}" : match.Groups["major"].Value;
+        return $"Claude {family} {version}";
+    }
+
+    [GeneratedRegex(@"^claude-(?<family>[a-z]+)-(?<major>\d+)(?:-(?<minor>\d{1,2}))?(?:-\d{8})?$")]
+    private static partial Regex Pattern();
 }

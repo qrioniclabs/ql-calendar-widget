@@ -1,27 +1,36 @@
 {
   "description": "Claude tokens used to build this project. Maintained by tools/count-claude-tokens.cs.",
-  "updatedUtc": "2026-12-18T22:17:33Z",
-  "totalTokens": 52635642,
+  "updatedUtc": "2026-12-18T22:26:39Z",
+  "totalTokens": 53509420,
   "breakdown": {
-    "input": 534,
-    "cacheCreation": 794263,
-    "cacheRead": 51374438,
-    "output": 466407
+    "input": 552,
+    "cacheCreation": 811244,
+    "cacheRead": 52218272,
+    "output": 479352
   },
+  "models": [
+    "Claude Opus 5.5"
+  ],
   "sessions": {
     "653ea1aa-4966-4b40-a6ca-1fe5956946e8.jsonl": {
       "input": 12,
       "cacheCreation": 39978,
       "cacheRead": 307719,
       "output": 3484,
-      "total": 351193
+      "total": 351193,
+      "models": [
+        "Claude Opus 5.5"
+      ]
     },
     "a36525a5-79d8-4fa9-9a2e-cce56881c761.jsonl": {
-      "input": 522,
-      "cacheCreation": 754285,
-      "cacheRead": 51066719,
-      "output": 462923,
-      "total": 52284449
+      "input": 540,
+      "cacheCreation": 771266,
+      "cacheRead": 51910553,
+      "output": 475868,
+      "total": 53158227,
+      "models": [
+        "Claude Opus 5.5"
+      ]
     }
   }
 }

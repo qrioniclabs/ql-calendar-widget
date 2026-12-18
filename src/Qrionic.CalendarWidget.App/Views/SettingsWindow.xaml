@@ -264,8 +264,17 @@
                         <HyperlinkButton Content="{svc:Loc Key=About_Repository}" Command="{x:Bind ViewModel.OpenRepositoryCommand}"
                                          Visibility="{x:Bind ViewModel.HasRepository}" Padding="0" Margin="0,-4,0,0" />
                         <TextBlock Text="{svc:Loc Key=About_Privacy}" TextWrapping="Wrap" />
-                        <TextBlock Text="{x:Bind ViewModel.TokenText}" Visibility="{x:Bind ViewModel.HasTokenText}" TextWrapping="Wrap"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontStyle="Italic" />
+                        <!-- How this was made: open about AI authorship and the technology used. -->
+                        <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="{svc:Loc Key=About_MadeTitle}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind ViewModel.MadeWithText}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind ViewModel.TokenText}" Visibility="{x:Bind ViewModel.HasTokenText}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontStyle="Italic" />
+                                <TextBlock Text="{svc:Loc Key=About_BuiltWith}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
                         <!-- Updates -->
                         <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
                             <StackPanel Spacing="10">

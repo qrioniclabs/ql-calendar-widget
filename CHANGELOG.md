@@ -53,4 +53,7 @@ First beta, for private testing. Not published as a release yet.
   never touches the autostart entry.
 - GitHub Actions: CI for every push, a release workflow for version tags, and a manual
   installer build for testing that publishes nothing.
-- Tooling: icon generator and Claude token counter.
+- *About → How this app is made*: open statement that the app is written by AI (Claude Code)
+  under the maintainer's direction, with the models used, the token count and the technology.
+- Tooling: icon generator and Claude token counter (now also records which Claude models were
+  used).

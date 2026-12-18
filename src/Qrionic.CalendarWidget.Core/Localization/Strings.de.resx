@@ -147,4 +147,7 @@
   <data name="Google_Text" xml:space="preserve"><value>Melde dich mit Google an, um Termine direkt im Widget anzulegen und zu bearbeiten. Bis dahin öffnen sich neue Termine und Änderungen in Google Kalender im Browser.</value></data>
   <data name="Google_Connect" xml:space="preserve"><value>Google-Konto verbinden</value></data>
   <data name="Common_ComingSoon" xml:space="preserve"><value>Demnächst</value></data>
+  <data name="About_MadeTitle" xml:space="preserve"><value>Wie diese App entsteht</value></data>
+  <data name="About_MadeText" xml:space="preserve"><value>qrionic labs gibt die Richtung vor: Ideen, Designentscheidungen und Tests. Code, Tests und Dokumentation schreibt KI mit Claude Code (Anthropic), mit {0}. Jede Änderung durchläuft automatische Tests, einen Build ohne Warnungen und eine Sicherheitsprüfung.</value></data>
+  <data name="About_BuiltWith" xml:space="preserve"><value>Gebaut mit .NET 10 · WinUI 3 (Windows App SDK) · Ical.Net · CommunityToolkit.Mvvm · Velopack</value></data>
 </root>
