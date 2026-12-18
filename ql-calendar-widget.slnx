@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qrionic.CalendarWidget.App/Qrionic.CalendarWidget.App.csproj" />
+    <Project Path="src/Qrionic.CalendarWidget.Core/Qrionic.CalendarWidget.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qrionic.CalendarWidget.Core.Tests/Qrionic.CalendarWidget.Core.Tests.csproj" />
+  </Folder>
+</Solution>

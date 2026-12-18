@@ -1,0 +1,102 @@
+# Architecture
+
+## Overview
+
+```
+┌────────────────────────── Qrionic.CalendarWidget.App (WinUI 3) ──────────────────────────┐
+│ Program/App (composition root, single instance, tray, autostart)                         │
+│ Views: WidgetWindow · SettingsWindow · SourceDialog        Themes/Default.xaml (tokens)  │
+│ ViewModels: WidgetViewModel → DayViewModel → Event/NowMarker items · SettingsViewModel   │
+│ Interop: DesktopPinner (z-order) · TrayIcon (Shell_NotifyIcon) · GlassBackdrop (acrylic) │
+│ Services: SettingsService · AppInfo · Loc (XAML markup extension) · DemoMode             │
+└──────────────────────────────────────────┬───────────────────────────────────────────────┘
+                                           │ plain .NET API, no UI types
+┌──────────────────────────── Qrionic.CalendarWidget.Core (net10.0) ───────────────────────┐
+│ Sync: CalendarSyncService ─► IcsFetcher (HTTP) ─► CalendarCache (DPAPI)                  │
+│ Ics: IcsCalendar (Ical.Net wrapper, recurrence expansion, COLOR) · CssColor              │
+│ Agenda: AgendaBuilder (occurrences → days/entries, multi-day parts, now marker)          │
+│ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
+│ Security: SecretProtector (DPAPI) · IcsUrlValidator · Redaction                          │
+│ Formatting: DisplayFormatter (culture/12h/24h) · TextSanitizer                           │
+│ Localization: Localizer + Strings.resx / Strings.de.resx · Logging: FileLoggerProvider   │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Core** contains every rule that can be tested without a UI: parsing, recurrence, agenda
+layout, sync, security, formatting and settings. It is covered by
+`tests/Qrionic.CalendarWidget.Core.Tests` (xUnit v3). **App** is a thin WinUI shell: views,
+view models and Win32 interop.
+
+## Data flow
+
+1. `SettingsService` loads `settings.json` and decrypts calendar addresses on demand
+   (`BuildSourceDefinitions`).
+2. `CalendarSyncService.Configure(definitions, interval)` diffs the sources: new ones are
+   loaded from the encrypted cache immediately, removed or changed addresses drop their cache.
+3. A single background loop syncs all enabled sources every *n* minutes, or when woken by
+   `RequestRefresh()` (button, network back, resume from sleep). `IcsFetcher` does conditional
+   GETs (ETag/Last-Modified), retries transient errors with backoff, and validates the content.
+4. Each successful download is parsed into an `IcsCalendar`, cached encrypted, and published
+   as an immutable `SyncSnapshot` (`SnapshotChanged` event, read-latest semantics).
+5. `WidgetViewModel` expands occurrences for the visible window (cached per snapshot, window
+   and time zone), runs `AgendaBuilder.Build` and applies the result to the
+   `ObservableCollection` **by diff** (per-day signature), so the list does not flicker or lose
+   scroll position. A 30-second clock re-renders "now".
+
+## Time model
+
+Occurrences are converted to **wall-clock time in the local time zone** (`DateTimeKind.Unspecified`)
+right after recurrence expansion. All agenda logic (day buckets, "now", multi-day parts) works
+on wall-clock values; end times are exclusive. All-day events keep their date semantics and are
+never shifted by time-zone conversion.
+
+## Desktop integration
+
+- **Window:** a borderless `OverlappedPresenter` window, hidden from the taskbar and Alt+Tab.
+- **Desktop layer:** `DesktopPinner` subclasses the window and rewrites `WM_WINDOWPOSCHANGING`
+  so the window always stays at `HWND_BOTTOM`. A `WinEvent` hook on foreground changes detects
+  *Show desktop* (the shell's `WorkerW`/`Progman` window becomes foreground) and raises the
+  widget temporarily until another app is activated.
+  *Why not re-parent into `WorkerW`?* It is undocumented, breaks with Explorer restarts and
+  WinUI's composition, and offers no benefit for an agenda widget.
+- **Glass:** a custom `SystemBackdrop` with `DesktopAcrylicController` and an input-active
+  configuration forced to `true`, so the acrylic does not turn opaque while the widget is not
+  focused (which is always the case for a desktop widget).
+- **Tray:** a minimal own `Shell_NotifyIcon` implementation (version 4) with a message-only
+  window. It re-registers after Explorer restarts (`TaskbarCreated`).
+
+## Settings & persistence
+
+- JSON with a source-generated `System.Text.Json` context (trimming/AOT-friendly).
+- Writes are atomic (`*.tmp` + `File.Replace` with `.bak`). The UI debounces saves (500 ms).
+- `SettingsNormalizer` repairs out-of-range values instead of failing; schema version for
+  future migrations.
+
+## Localisation
+
+`Localizer` wraps resx resources (neutral = English, `de`). XAML uses the `{svc:Loc Key=…}`
+markup extension. When the language changes, the widget re-renders and the settings window is
+recreated, which keeps the XAML simple, with no binding to every string. Date/time formatting is
+separate (`DisplayFormatter`) and follows the *format culture*, which can differ from the UI
+language.
+
+## Decisions (ADR-style, short)
+
+| Decision | Reason |
+| --- | --- |
+| WinUI 3, unpackaged, self-contained | Native Fluent look (acrylic, Mica), no runtime installation, simple ZIP distribution; MSIX can be added later |
+| Ical.Net for parsing/recurrence | Mature, MIT, handles RRULE/EXDATE/RECURRENCE-ID and time zones |
+| iCal secret address first, OAuth later | Works without registering an app with Google and without consent screens; OAuth needs verification for public distribution |
+| DPAPI (CurrentUser) for secrets | Built into Windows, no key management, protects copies/backups of settings |
+| Core library without UI | Testability, possible future frontends (e.g. other widget hosts) |
+| Own tray/z-order interop instead of packages | Small, auditable, no extra dependencies or licences |
+| No DI container | The composition root is ~100 lines; a container adds no value yet |
+
+## Extension points (planned)
+
+- `CalendarSourceKind` is an enum so that new source types (Google API, CalDAV, Microsoft
+  Graph) can sit next to `IcsUrl`; `SourceDefinition` is what the sync service consumes.
+- `VisualTheme` in settings plus the token dictionary (see [THEMING.md](THEMING.md)).
+- The AI prompt feature will live in Core (`IEventDraftService` against any OpenAI-compatible
+  endpoint), with the API key protected by DPAPI and explicit confirmation before an
+  appointment is created.

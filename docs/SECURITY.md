@@ -1,0 +1,97 @@
+# Security & privacy
+
+ql Calendar Widget handles one real secret, the calendar address, and personal data, your
+appointments. This document describes how both are protected, what was reviewed, and what
+remains out of scope.
+
+## Reporting a vulnerability
+
+Please do not open a public issue for security problems. Contact qrionic labs privately
+(contact details will be published with the repository) and allow reasonable time for a fix.
+
+## Threat model in short
+
+| Asset | Threat | Protection |
+| --- | --- | --- |
+| Secret iCal address (equivalent to read access to the calendar) | Leaks via settings file, backups, cloud sync, logs, screenshots, network | DPAPI encryption, never logged, masked in UI, HTTPS only |
+| Appointment contents | Leaks via cache, logs, crash reports | Encrypted cache, no content in logs, no telemetry |
+| The PC | Malicious calendar content (huge files, crafted HTML, links) | Size/time limits, text sanitising, only http(s) links opened, only on click |
+
+Out of scope: malware running as the same Windows user (it can read anything the user can,
+including DPAPI-protected data), and a compromised calendar provider.
+
+## Authentication & authorisation
+
+- Version 2026.12 has **no accounts and no sign-in**. Access to a calendar is granted solely by
+  the provider's secret address ("capability URL"). Whoever holds it can read the calendar,
+  so the app treats it like a password.
+- The app needs **no administrator rights** (`asInvoker` manifest). Autostart uses the per-user
+  `Run` key.
+- The single-instance mutex and the activation event live in the per-session `Local\` namespace.
+  The only thing the event can trigger is opening the settings window.
+- A future Google sign-in (OAuth) will use the system browser with PKCE and a loopback redirect
+  (no embedded web view), the narrowest possible scopes, and refresh tokens stored with DPAPI.
+
+## Secret handling
+
+- **Encryption at rest:** calendar addresses are encrypted with Windows DPAPI
+  (`CurrentUser` scope plus app-specific entropy) before they are written to `settings.json`
+  (prefix `dpapi1:`). Copying the settings file to another PC or user account does not expose
+  the address.
+- **In the UI:** addresses are shown masked (`calendar.google.com/…••••/basic.ics`). The input
+  is a password box. When you edit a calendar, the stored address is never decrypted into the
+  form: leave it empty to keep it.
+- **In logs:** only scheme and host (`https://calendar.google.com`) are ever written. The
+  file logger writes exception *types and stack traces only*, because exception messages can
+  contain URLs.
+- **On the network:** `https://` only. `http://` is refused, and .NET refuses HTTPS→HTTP
+  redirects. Addresses with embedded credentials (`user:pass@`) are refused. No cookies are
+  stored. The User-Agent names only the app and its version.
+
+## Input validation
+
+| Input | Validation |
+| --- | --- |
+| Calendar address | Length limit; absolute URI; scheme `https` (or `webcal` → `https`); no user info; known-wrong Google links (embed/page) refused with an explanation |
+| Calendar download | 30 s timeout, 25 MB limit enforced on the *decompressed* stream (protects against decompression bombs), HTML error pages detected, parser errors contained per calendar |
+| Calendar content | Event text is plain text: HTML is converted to text, control and bidirectional-override characters are removed, length is capped. Nothing is rendered as HTML or executed. |
+| Links in events | Only `http`/`https` are opened, only on an explicit click, and the target host is shown on the button. `file:`, `javascript:` and custom protocols are ignored. |
+| Colours | Parsed strictly (`#RGB`, `#RRGGBB`, `#RRGGBBAA`, CSS colour names). Anything else falls back to the calendar colour. |
+| Recurrences | Expansion is limited to the visible window and to 5000 occurrences |
+| `settings.json` | Strict JSON. Values are clamped to valid ranges; at most 50 calendars; corrupt files are quarantined and the backup is used |
+| Cache files | Bound to the address via a hash; unreadable or foreign cache files are ignored |
+
+## Privacy
+
+- **No telemetry**, no analytics, no crash upload, no update pings. The only network traffic is
+  the download of your configured calendars.
+- The **cache** (last successful download, for offline use) is DPAPI-encrypted in
+  `%LOCALAPPDATA%`.
+- **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or
+  descriptions.
+- Removing a calendar deletes its cache. Uninstalling means deleting the app folder and the
+  two data folders (see [CONFIGURATION.md](CONFIGURATION.md)).
+
+## Review log
+
+### 2026.12.0 (2026-12-18)
+
+The review covered authentication/authorisation, input validation, secret ("password")
+handling and privacy across `Core` and `App`. Findings and fixes:
+
+- Fixed: the handler for unhandled UI exceptions logged `Exception.Message`, which could contain
+  a URL or event text. It now logs type and stack only, like every other log site.
+- Fixed: the HTTP client kept cookies in memory. They are now disabled (stateless downloads).
+- Hardened: the "Open link" button in event details shows the target host and the full link as
+  a tooltip, so links in shared invitations cannot disguise their destination.
+- Added: a refresh after waking from sleep, so the widget does not show a stale agenda.
+- Verified: no URL or event content reaches a log call. The validator rejects
+  `http:`, `file:`, `javascript:` and user-info URLs (unit-tested). The size limit is applied
+  after decompression. Autostart quotes the executable path. No admin rights are required.
+
+Accepted risks:
+- DPAPI protects against offline copies, not against malware running as the same user.
+- Releases are not yet code-signed (SmartScreen warning; integrity relies on the download
+  source).
+- The secret iCal address itself is a long-lived bearer secret by design of the provider. If
+  it leaks, reset it in Google Calendar.

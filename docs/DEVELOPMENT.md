@@ -1,0 +1,113 @@
+# Development
+
+## Prerequisites
+
+- Windows 10 1809+ or Windows 11 (x64 or ARM64)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`)
+- Optional IDE:
+  - **Visual Studio 2026 Community** with the *WinUI application development* workload
+    (XAML designer/hot reload, debugger), or
+  - **VS Code** with the *C# Dev Kit* extension.
+
+Git is needed for contributing. Nothing else is required: NuGet restores the Windows App SDK.
+
+## Build, run, test
+
+```powershell
+# from the repository root
+dotnet build ql-calendar-widget.slnx
+dotnet test --project tests/Qrionic.CalendarWidget.Core.Tests
+dotnet run --project src/Qrionic.CalendarWidget.App               # your real settings
+dotnet run --project src/Qrionic.CalendarWidget.App -- --demo     # sample data, separate settings
+```
+
+Tests run on **Microsoft Testing Platform** (configured in `global.json`). Use
+`dotnet test --project …`, not the old VSTest syntax.
+
+Warnings are errors (`TreatWarningsAsErrors`, `AnalysisLevel latest-recommended`). Fix them
+rather than suppress them. Project-wide exceptions live in `.editorconfig`, each with a reason.
+
+## Demo mode
+
+`--demo` starts the app with:
+- two generated calendars ("Personal", "Work"), relative to *today*. They include all-day,
+  multi-day, recurring, ongoing and past events, an event colour (`COLOR`) and a long
+  description with a link;
+- an in-process HTTP handler (`https://demo.invalid/…`), so there is no network access;
+- separate settings and cache under `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget\demo`.
+
+Use it for screenshots, UI work and manual testing. Your real settings are never touched.
+`--raise` additionally keeps the widget above other windows so it can be captured.
+
+## Publish
+
+```powershell
+dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64   -o publish/win-x64
+dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-arm64 -o publish/win-arm64
+```
+
+Zip the output folder. It runs without installation. `QlCalendarWidget.exe` is the entry point.
+
+## Versioning
+
+Calendar versioning like Home Assistant: **`YEAR.MONTH.PATCH`**.
+
+| Version | Meaning |
+| --- | --- |
+| `2026.12.0` | Feature release, published in December 2026 |
+| `2026.12.1`, `2026.12.2` | Bug-fix releases of that feature release |
+| `2027.1.0-beta.1` | Pre-release of the next feature release |
+
+- The month has no leading zero (`2027.1.0`, not `2027.01.0`), as in Home Assistant.
+- The version names the month of the **feature release**. Fixes keep that month even when
+  published later (`2026.12.3` may come out in January).
+- At most one feature release per month. Without new features, no new month version.
+- Pre-releases use `-beta.N` instead of Home Assistant's `b0`, because .NET/NuGet and Windows need
+  SemVer-compatible suffixes.
+- Changes that require action from users (for example a settings migration or a removed option)
+  are listed under **Breaking changes** in the changelog.
+- The only place to change the version is `<Version>` in `Directory.Build.props`. Git tags use
+  the same format (`2026.12.0`).
+
+## Repository layout
+
+```
+src/Qrionic.CalendarWidget.Core   UI-free logic (net10.0) – everything testable
+src/Qrionic.CalendarWidget.App    WinUI 3 app (views, view models, Win32 interop)
+tests/…Core.Tests                 xUnit v3 tests for Core
+tools/                            generate-icon.cs, count-claude-tokens.cs, token-ledger.json
+assets/                           app.ico, logos (generated, original artwork)
+docs/                             documentation
+```
+
+## Tools
+
+| Command | Purpose |
+| --- | --- |
+| `dotnet run tools/generate-icon.cs` | Re-renders `assets/app.ico` and the logos from vector shapes |
+| `dotnet run tools/count-claude-tokens.cs` | Updates `tools/token-ledger.json` and the token line in `README.md` |
+
+The token ledger keeps the highest count seen per Claude Code session, because Claude Code
+deletes old transcripts after about 30 days. Run it before each release and commit the ledger.
+The About page shows the total from the embedded ledger.
+
+## Localisation
+
+Strings live in `src/Qrionic.CalendarWidget.Core/Localization/Strings.resx` (English, neutral)
+and `Strings.de.resx`. Every key must exist in both. A test checks this. Use them in XAML with
+`{svc:Loc Key=Some_Key}` and in code with `localizer["Some_Key"]` / `localizer.Format(…)`.
+Key prefixes group strings by screen (`Agenda_`, `Settings_`, `Source_`, `SyncError_`, …).
+
+## Manual test checklist (before a release)
+
+- First start without settings → settings window opens; add a Google secret address; test
+  connection.
+- Widget: today/tomorrow labels, all-day and multi-day, "now" line moves, refresh button,
+  details flyout with link.
+- <kbd>Win</kbd>+<kbd>D</kbd> keeps the widget visible; clicking another app sends it back down.
+- Restart Explorer (Task Manager) → tray icon comes back.
+- Switch light/dark, high contrast, language, 12/24 h, text size, glass tint.
+- Lock/unlock, move/resize, restart → placement restored. Unplug a monitor.
+- Offline start → cached agenda plus a status hint. Network back → refresh.
+- Sleep/resume → agenda refreshes.
+- Second start → settings of the running instance open.

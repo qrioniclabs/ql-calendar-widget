@@ -1,0 +1,335 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
+using Microsoft.UI.Dispatching;
+using Qrionic.CalendarWidget.App.Services;
+using Qrionic.CalendarWidget.Core.Agenda;
+using Qrionic.CalendarWidget.Core.Formatting;
+using Qrionic.CalendarWidget.Core.Localization;
+using Qrionic.CalendarWidget.Core.Model;
+using Qrionic.CalendarWidget.Core.Sync;
+
+namespace Qrionic.CalendarWidget.App.ViewModels;
+
+/// <summary>
+/// State of the agenda widget. Re-renders when calendars sync, settings change, the language
+/// changes and every 30 seconds (for "now", past/ongoing states and day roll-over). Expensive
+/// recurrence expansion only runs when the data or the date window actually changed.
+/// </summary>
+public sealed partial class WidgetViewModel : ObservableObject, IDisposable
+{
+    private readonly CalendarSyncService _sync;
+    private readonly SettingsService _settings;
+    private readonly Localizer _loc;
+    private readonly Func<DisplayFormatter> _formatter;
+    private readonly DispatcherQueue _dispatcher;
+    private readonly ILogger _logger;
+    private readonly DispatcherQueueTimer _clock;
+    private DateTime _lastTickUtc = DateTime.UtcNow;
+
+    private SyncSnapshot? _expandedSnapshot;
+    private (DateTime From, DateTime To) _expandedWindow;
+    private IReadOnlyList<EventOccurrence> _occurrences = [];
+    private string _expandedZone = string.Empty;
+    private int _renderVersion;
+    private bool _renderQueued;
+
+    internal WidgetViewModel(CalendarSyncService sync, SettingsService settings, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher, ILogger<WidgetViewModel> logger)
+    {
+        _sync = sync;
+        _settings = settings;
+        _loc = loc;
+        _formatter = formatter;
+        _dispatcher = dispatcher;
+        _logger = logger;
+
+        _clock = dispatcher.CreateTimer();
+        _clock.Interval = TimeSpan.FromSeconds(30);
+        _clock.IsRepeating = true;
+        _clock.Tick += (_, _) => OnClockTick();
+    }
+
+    public event EventHandler? SettingsRequested;
+
+    public ObservableCollection<DayViewModel> Days { get; } = [];
+
+    public TypographyViewModel Typography { get; } = new();
+
+    [ObservableProperty]
+    public partial string HeaderTitle { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string StatusText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool HasStatus { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsSyncing { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsLocked { get; set; }
+
+    [ObservableProperty]
+    public partial bool NeedsSetup { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsLoading { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsEmpty { get; set; }
+
+    [ObservableProperty]
+    public partial string EmptyText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RefreshTooltip { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SettingsTooltip { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string LockTooltip { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string LockGlyph { get; set; } = "\uE785";
+
+    [ObservableProperty]
+    public partial string SetupTitle { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SetupText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SetupButtonText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string LoadingText { get; set; } = string.Empty;
+
+    public void Start()
+    {
+        _sync.SnapshotChanged += OnSnapshotChanged;
+        _settings.Changed += OnSettingsChanged;
+        _loc.LanguageChanged += OnSettingsChanged;
+        System.Net.NetworkInformation.NetworkChange.NetworkAvailabilityChanged += OnNetworkAvailabilityChanged;
+        ApplyStaticTexts();
+        _clock.Start();
+        RequestRender();
+    }
+
+    public void Dispose()
+    {
+        _clock.Stop();
+        _sync.SnapshotChanged -= OnSnapshotChanged;
+        _settings.Changed -= OnSettingsChanged;
+        _loc.LanguageChanged -= OnSettingsChanged;
+        System.Net.NetworkInformation.NetworkChange.NetworkAvailabilityChanged -= OnNetworkAvailabilityChanged;
+    }
+
+    [RelayCommand]
+    private void Refresh() => _sync.RequestRefresh();
+
+    [RelayCommand]
+    private void OpenSettings() => SettingsRequested?.Invoke(this, EventArgs.Empty);
+
+    [RelayCommand]
+    private void ToggleLock() => _settings.Update(s => s.Locked = !s.Locked);
+
+    /// <summary>Coalesces render requests from any thread into one UI-thread render.</summary>
+    public void RequestRender()
+    {
+        _dispatcher.TryEnqueue(() =>
+        {
+            if (_renderQueued)
+            {
+                return;
+            }
+
+            _renderQueued = true;
+            _dispatcher.TryEnqueue(DispatcherQueuePriority.Low, async () =>
+            {
+                _renderQueued = false;
+                try
+                {
+                    await RenderAsync();
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Rendering the agenda failed.");
+                }
+            });
+        });
+    }
+
+    private void OnSnapshotChanged(object? sender, EventArgs e) => RequestRender();
+
+    private void OnSettingsChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(() =>
+    {
+        ApplyStaticTexts();
+        RequestRender();
+    });
+
+    private void OnClockTick()
+    {
+        // A tick that arrives much later than its 30 s interval means the PC was asleep
+        // (or the clock jumped): the agenda may be stale, so sync right away.
+        var now = DateTime.UtcNow;
+        if (now - _lastTickUtc > TimeSpan.FromMinutes(3))
+        {
+            _sync.RequestRefresh();
+        }
+
+        _lastTickUtc = now;
+        RequestRender();
+    }
+
+    private void OnNetworkAvailabilityChanged(object? sender, System.Net.NetworkInformation.NetworkAvailabilityEventArgs e)
+    {
+        if (e.IsAvailable)
+        {
+            _sync.RequestRefresh();
+        }
+    }
+
+    private void ApplyStaticTexts()
+    {
+        var settings = _settings.Current;
+        IsLocked = settings.Locked;
+        LockGlyph = settings.Locked ? "\uE72E" : "\uE785";
+        LockTooltip = _loc[settings.Locked ? "Toolbar_Unlock" : "Toolbar_Lock"];
+        RefreshTooltip = _loc["Toolbar_Refresh"];
+        SettingsTooltip = _loc["Toolbar_Settings"];
+        SetupTitle = _loc["Agenda_Setup_Title"];
+        SetupText = _loc["Agenda_Setup_Text"];
+        SetupButtonText = _loc["Agenda_Setup_Button"];
+        LoadingText = _loc["Agenda_Loading"];
+        Typography.Apply(settings.FontScale, _formatter().Uses12HourClock);
+    }
+
+    private async Task RenderAsync()
+    {
+        var version = ++_renderVersion;
+        var settings = _settings.Current;
+        var formatter = _formatter();
+        var snapshot = _sync.Snapshot;
+        var now = DateTime.Now;
+        var options = new AgendaOptions { DaysAhead = settings.DaysAhead, IncludePastEventsToday = settings.ShowPastEventsToday };
+        var window = AgendaBuilder.GetWindow(now, options);
+        var zone = TimeZoneInfo.Local;
+
+        if (!ReferenceEquals(snapshot, _expandedSnapshot) || window != _expandedWindow || zone.Id != _expandedZone)
+        {
+            var occurrences = await Task.Run(() => snapshot.GetOccurrences(window.From, window.To, zone));
+            if (version != _renderVersion)
+            {
+                return; // A newer render superseded this one.
+            }
+
+            _occurrences = occurrences;
+            _expandedSnapshot = snapshot;
+            _expandedWindow = window;
+            _expandedZone = zone.Id;
+        }
+
+        var days = AgendaBuilder.Build(_occurrences, now, options);
+        var today = DateOnly.FromDateTime(now);
+        var next = new List<DayViewModel>(days.Count);
+        for (var i = 0; i < days.Count; i++)
+        {
+            next.Add(CreateDay(days[i], today, i == 0, snapshot, formatter, now));
+        }
+
+        ApplyDays(next);
+
+        HeaderTitle = formatter.MonthYear(today);
+        IsSyncing = snapshot.IsSyncing;
+        NeedsSetup = !snapshot.HasConfiguredSources;
+        var hasData = snapshot.Sources.Any(s => s.Calendar is not null);
+        IsLoading = !NeedsSetup && !hasData && snapshot.Sources.Any(s => s.Source.Enabled && s.Status == SourceSyncStatus.Pending);
+        IsEmpty = !NeedsSetup && !IsLoading && next.Count == 0;
+        EmptyText = _loc.Format("Agenda_Empty", settings.DaysAhead);
+        UpdateStatus(snapshot, formatter, now);
+    }
+
+    private DayViewModel CreateDay(AgendaDay day, DateOnly today, bool isFirst, SyncSnapshot snapshot, DisplayFormatter formatter, DateTime now)
+    {
+        var items = new List<AgendaItemViewModel>(day.AllDay.Count + day.Timed.Count + 1);
+        foreach (var entry in day.AllDay)
+        {
+            items.Add(CreateItem(entry, snapshot, formatter));
+        }
+
+        for (var i = 0; i < day.Timed.Count; i++)
+        {
+            if (day.NowMarkerIndex == i)
+            {
+                items.Add(new NowMarkerViewModel(Typography, formatter.FormatTime(now)));
+            }
+
+            items.Add(CreateItem(day.Timed[i], snapshot, formatter));
+        }
+
+        if (day.NowMarkerIndex == day.Timed.Count && day.Timed.Count > 0)
+        {
+            items.Add(new NowMarkerViewModel(Typography, formatter.FormatTime(now)));
+        }
+
+        return new DayViewModel(day, today, isFirst, formatter, items, Typography);
+    }
+
+    private EventItemViewModel CreateItem(AgendaEntry entry, SyncSnapshot snapshot, DisplayFormatter formatter)
+    {
+        var source = snapshot.Find(entry.Occurrence.Event.SourceId)?.Source;
+        return new EventItemViewModel(entry, source?.Name ?? string.Empty, source?.Color ?? "#64748B", formatter, _loc, Typography);
+    }
+
+    /// <summary>Replaces only days whose content changed: keeps scroll position and avoids flicker.</summary>
+    private void ApplyDays(List<DayViewModel> next)
+    {
+        for (var i = 0; i < next.Count; i++)
+        {
+            if (i < Days.Count)
+            {
+                if (Days[i].Signature != next[i].Signature)
+                {
+                    Days[i] = next[i];
+                }
+            }
+            else
+            {
+                Days.Add(next[i]);
+            }
+        }
+
+        while (Days.Count > next.Count)
+        {
+            Days.RemoveAt(Days.Count - 1);
+        }
+    }
+
+    private void UpdateStatus(SyncSnapshot snapshot, DisplayFormatter formatter, DateTime now)
+    {
+        var failing = snapshot.Sources.Where(s => s.Source.Enabled && s.Status == SourceSyncStatus.Error).ToList();
+        if (failing.Count == 0)
+        {
+            HasStatus = false;
+            StatusText = string.Empty;
+            return;
+        }
+
+        var first = failing[0];
+        var networkish = first.Error is SyncErrorKind.Network or SyncErrorKind.Timeout;
+        if (networkish && first.LastSuccessUtc is { } last)
+        {
+            StatusText = _loc.Format("Status_Offline", formatter.Timestamp(last.ToLocalTime().DateTime, now));
+        }
+        else
+        {
+            var name = string.IsNullOrWhiteSpace(first.Source.Name) ? _loc["Source_DefaultName"] : first.Source.Name;
+            StatusText = _loc.Format("Status_SourceError", name, _loc["SyncError_" + first.Error]);
+        }
+
+        HasStatus = true;
+    }
+}

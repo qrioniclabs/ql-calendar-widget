@@ -1,0 +1,23 @@
+<Project>
+  <!-- Shared settings for every project in the repository. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+
+    <Product>ql Calendar Widget</Product>
+    <Company>qrionic labs</Company>
+    <Authors>qrionic labs</Authors>
+    <Copyright>Copyright (c) 2026 qrionic labs</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- Single source of truth for the version. Keep in sync with CHANGELOG.md. -->
+    <!-- Calendar versioning like Home Assistant: YEAR.MONTH.PATCH (month without leading zero).
+         Pre-releases: YEAR.MONTH.0-beta.N. See docs/DEVELOPMENT.md#versioning. -->
+    <Version>2026.12.0</Version>
+  </PropertyGroup>
+</Project>

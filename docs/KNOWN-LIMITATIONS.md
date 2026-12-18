@@ -1,0 +1,47 @@
+# Known limitations
+
+Version 2026.12 is the first preview (MVP). These are the known gaps, most of them planned to be addressed.
+
+## Calendar data
+
+- **No per-event Google colours.** Google's iCal export does not contain the colours you assign
+  to single events in Google Calendar. Events use their calendar's colour, unless the feed
+  carries the standard `COLOR` property (some providers and tools do). Real event colours
+  need the Google API, which is planned with sign-in.
+- **Read-only.** Creating, editing, duplicating appointments and reminders need sign-in and are
+  planned.
+- **Google updates the secret address feed with a delay.** It can take from several minutes to a
+  few hours for changes to show up, independent of the widget's refresh interval. This is a
+  Google-side behaviour.
+- **Workspace accounts:** administrators can disable secret addresses. Then the widget cannot
+  read that calendar until sign-in is supported.
+- **Attendee status** (accepted/declined) and conferencing details are not shown.
+- Floating times (without a time zone) are shown as local time, as the standard specifies.
+
+## Desktop integration
+
+- **Stays on the desktop layer by keeping itself at the bottom of the window stack.** With
+  *Show desktop* (<kbd>Win</kbd>+<kbd>D</kbd>) it briefly raises itself so it stays visible.
+  Third-party shell replacements and virtual-desktop tools may behave differently.
+- The widget appears on **one virtual desktop** at a time, per Windows' normal rules for windows.
+- **The tray icon's menu** is a classic Win32 menu. It follows the system's light/dark
+  setting only partly.
+- **Windows 10:** no rounded window corners, and the acrylic effect may fall back to a solid
+  colour when *Transparency effects* are off or in battery saver mode. That is expected.
+- Multi-monitor setups with different scaling work, but if a monitor is removed the widget
+  is moved back onto a visible screen only on the next start.
+
+## Security & distribution
+
+- **The calendar address is bound to the Windows user and PC (DPAPI).** After moving to a new
+  PC or restoring `settings.json` elsewhere, re-enter the address. Name, colour and the other
+  settings are kept.
+- **Not code-signed yet.** Windows SmartScreen shows a warning on first start.
+- No auto-update. Check the releases page for new versions.
+- Builds are x64 and ARM64 only (no 32-bit).
+- The self-contained build is relatively large, because the .NET runtime and Windows App SDK
+  are bundled so nothing has to be installed.
+
+## Localisation
+
+- UI languages: English and German. Date and time formats support any Windows culture.

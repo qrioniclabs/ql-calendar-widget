@@ -1,0 +1,46 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{json,xml,csproj,props,targets,slnx,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = when_multiline:suggestion
+dotnet_sort_system_directives_first = true
+
+# Analyzer tuning – keep the build clean but not noisy.
+dotnet_diagnostic.CA1848.severity = none   # LoggerMessage delegates: overkill for this app
+dotnet_diagnostic.CA1873.severity = none   # Avoid potentially expensive logging
+dotnet_diagnostic.CA2007.severity = none   # ConfigureAwait: UI app
+dotnet_diagnostic.CA1515.severity = none   # Make types internal
+dotnet_diagnostic.CA1303.severity = none   # Literals as localized parameters
+dotnet_diagnostic.CA1031.severity = none   # Catch general exceptions: we do so deliberately at boundaries
+dotnet_diagnostic.CA1305.severity = suggestion
+dotnet_diagnostic.CA1307.severity = suggestion
+dotnet_diagnostic.CA1310.severity = suggestion
+dotnet_diagnostic.CA1716.severity = none
+dotnet_diagnostic.CA1309.severity = none   # Culture-aware comparisons are deliberate for user-visible sorting
+dotnet_diagnostic.CA1724.severity = none
+dotnet_diagnostic.CA1062.severity = none
+
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none   # Underscores in test names
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA1826.severity = none
+
+[src/Qrionic.CalendarWidget.App/**.cs]
+# WinUI windows, dialogs and the Application have framework-managed lifetimes; their disposable
+# members are released in Closed/Exit handlers instead of IDisposable.
+dotnet_diagnostic.CA1001.severity = none

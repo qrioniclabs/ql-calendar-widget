@@ -1,0 +1,164 @@
+using Microsoft.UI.Composition.SystemBackdrops;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
+using Qrionic.CalendarWidget.App.Interop;
+using Qrionic.CalendarWidget.App.Services;
+using Qrionic.CalendarWidget.App.ViewModels;
+using Qrionic.CalendarWidget.Core.Localization;
+using Qrionic.CalendarWidget.Core.Settings;
+using Windows.Graphics;
+
+namespace Qrionic.CalendarWidget.App.Views;
+
+/// <summary>Settings: calendars, appearance, general options and about. Changes apply live.</summary>
+public sealed partial class SettingsWindow : Window
+{
+    private readonly Localizer _loc;
+    private readonly SettingsService _settings;
+
+    internal SettingsWindow(SettingsViewModel viewModel, SettingsService settings, Localizer loc, string? initialPage)
+    {
+        ViewModel = viewModel;
+        _settings = settings;
+        _loc = loc;
+        InitializeComponent();
+
+        AppWindow.Title = $"{loc["Settings_Title"]} – {AppInfo.ProductName}";
+        TitleText.Text = AppWindow.Title;
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(AppTitleBar);
+        if (File.Exists(AppInfo.IconPath))
+        {
+            AppWindow.SetIcon(AppInfo.IconPath);
+        }
+
+        SystemBackdrop = MicaController.IsSupported() ? new MicaBackdrop() : new DesktopAcrylicBackdrop();
+        SizeAndCenter();
+        ApplySettings();
+
+        var page = initialPage ?? "calendars";
+        Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == page) ?? Nav.MenuItems[0];
+        Closed += (_, _) => ViewModel.Dispose();
+    }
+
+    public SettingsViewModel ViewModel { get; }
+
+    /// <summary>Tag of the visible page; used to restore it after a language switch.</summary>
+    internal string CurrentPage => (Nav.SelectedItem as NavigationViewItem)?.Tag as string ?? "calendars";
+
+    internal void ApplySettings()
+    {
+        Root.RequestedTheme = _settings.Current.Theme switch
+        {
+            ThemeMode.Light => ElementTheme.Light,
+            ThemeMode.Dark => ElementTheme.Dark,
+            _ => ElementTheme.Default,
+        };
+    }
+
+    internal void BringToFront()
+    {
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+        {
+            presenter.Restore();
+        }
+
+        Activate();
+        Win32.SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+    }
+
+    internal void ShowPage(string page)
+    {
+        Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == page) ?? Nav.SelectedItem;
+    }
+
+    private void SizeAndCenter()
+    {
+        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        var scale = Math.Max(1, Win32.GetDpiForWindow(hwnd)) / 96d;
+        var work = DisplayArea.Primary.WorkArea;
+        var width = (int)Math.Min(880 * scale, work.Width * 0.9);
+        var height = (int)Math.Min(660 * scale, work.Height * 0.9);
+        AppWindow.MoveAndResize(new RectInt32(work.X + (work.Width - width) / 2, work.Y + (work.Height - height) / 2, width, height));
+    }
+
+    private void OnNavSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        var tag = (args.SelectedItem as NavigationViewItem)?.Tag as string;
+        CalendarsPage.Visibility = tag == "calendars" ? Visibility.Visible : Visibility.Collapsed;
+        AppearancePage.Visibility = tag == "appearance" ? Visibility.Visible : Visibility.Collapsed;
+        GeneralPage.Visibility = tag == "general" ? Visibility.Visible : Visibility.Collapsed;
+        AboutPage.Visibility = tag == "about" ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void OnAddSource(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SourceDialog(ViewModel, _loc, existing: null, defaultColor: ViewModel.NextFreeColor())
+        {
+            XamlRoot = Content.XamlRoot,
+            RequestedTheme = Root.ActualTheme,
+        };
+
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        {
+            ViewModel.SaveSource(null, dialog.ResultName, dialog.ResultColor, dialog.ResultUrl);
+        }
+    }
+
+    private async void OnEditSource(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not Guid id || _settings.Current.Sources.FirstOrDefault(s => s.Id == id) is not { } source)
+        {
+            return;
+        }
+
+        var dialog = new SourceDialog(ViewModel, _loc, source, source.Color)
+        {
+            XamlRoot = Content.XamlRoot,
+            RequestedTheme = Root.ActualTheme,
+        };
+
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        {
+            ViewModel.SaveSource(id, dialog.ResultName, dialog.ResultColor, dialog.ResultUrl);
+        }
+    }
+
+    private async void OnRemoveSource(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not Guid id || _settings.Current.Sources.FirstOrDefault(s => s.Id == id) is not { } source)
+        {
+            return;
+        }
+
+        var confirm = new ContentDialog
+        {
+            XamlRoot = Content.XamlRoot,
+            RequestedTheme = Root.ActualTheme,
+            Title = _loc.Format("Calendars_RemoveConfirm", source.Name),
+            PrimaryButtonText = _loc["Calendars_Remove"],
+            CloseButtonText = _loc["Common_Cancel"],
+            DefaultButton = ContentDialogButton.Close,
+        };
+
+        if (await confirm.ShowAsync() == ContentDialogResult.Primary)
+        {
+            ViewModel.RemoveSource(id);
+        }
+    }
+
+    private void OnOpenLogs(object sender, RoutedEventArgs e) => AppInfo.OpenInExplorer(AppInfo.LogDirectory);
+
+    private void OnOpenData(object sender, RoutedEventArgs e) => AppInfo.OpenInExplorer(_settings.SettingsDirectory);
+
+    private void OnOpenNotices(object sender, RoutedEventArgs e)
+    {
+        var path = Path.Combine(AppInfo.AppDirectory, "THIRD-PARTY-NOTICES.md");
+        if (File.Exists(path))
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("notepad.exe") { ArgumentList = { path } });
+        }
+    }
+}

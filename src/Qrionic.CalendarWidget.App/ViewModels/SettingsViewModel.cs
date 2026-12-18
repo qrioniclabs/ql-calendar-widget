@@ -1,0 +1,388 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Media;
+using Qrionic.CalendarWidget.App.Services;
+using Qrionic.CalendarWidget.Core.Formatting;
+using Qrionic.CalendarWidget.Core.Localization;
+using Qrionic.CalendarWidget.Core.Security;
+using Qrionic.CalendarWidget.Core.Settings;
+using Qrionic.CalendarWidget.Core.Sync;
+
+namespace Qrionic.CalendarWidget.App.ViewModels;
+
+/// <summary>A selectable option in a ComboBox.</summary>
+public sealed record OptionItem(string Value, string Display)
+{
+    public override string ToString() => Display;
+}
+
+/// <summary>One calendar row in the settings.</summary>
+public sealed partial class SourceItemViewModel : ObservableObject
+{
+    private readonly SettingsViewModel _owner;
+    private bool _suppress;
+
+    internal SourceItemViewModel(SettingsViewModel owner, CalendarSourceSettings source)
+    {
+        _owner = owner;
+        Id = source.Id;
+        Update(source, null, string.Empty);
+    }
+
+    public Guid Id { get; }
+
+    [ObservableProperty]
+    public partial string Name { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial SolidColorBrush ColorBrush { get; set; } = new(Microsoft.UI.Colors.SteelBlue);
+
+    [ObservableProperty]
+    public partial string Address { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string StatusText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsError { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsEnabled { get; set; }
+
+    internal void Update(CalendarSourceSettings source, Uri? url, string status, bool isError = false)
+    {
+        _suppress = true;
+        Name = source.Name;
+        ColorBrush = new SolidColorBrush(EventItemViewModel.ToColor(source.Color));
+        Address = Redaction.ForDisplay(url);
+        IsEnabled = source.Enabled;
+        StatusText = status;
+        IsError = isError;
+        _suppress = false;
+    }
+
+    partial void OnIsEnabledChanged(bool value)
+    {
+        if (!_suppress)
+        {
+            _owner.SetSourceEnabled(Id, value);
+        }
+    }
+}
+
+/// <summary>
+/// Backing state of the settings window. Every property writes straight through to
+/// <see cref="SettingsService"/>, so changes apply live (no "OK/Apply" needed).
+/// </summary>
+public sealed partial class SettingsViewModel : ObservableObject, IDisposable
+{
+    private static readonly string[] FormatCultures = ["de-DE", "de-AT", "de-CH", "en-US", "en-GB", "fr-FR", "es-ES", "it-IT", "nl-NL"];
+
+    private readonly SettingsService _settings;
+    private readonly CalendarSyncService _sync;
+    private readonly Localizer _loc;
+    private readonly Func<DisplayFormatter> _formatter;
+    private readonly DispatcherQueue _dispatcher;
+    private bool _loading;
+
+    internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
+    {
+        _settings = settings;
+        _sync = sync;
+        _loc = loc;
+        _formatter = formatter;
+        _dispatcher = dispatcher;
+
+        LanguageOptions =
+        [
+            new(LanguageSetting.System, loc["Common_System"]),
+            new("en", "English"),
+            new("de", "Deutsch"),
+        ];
+
+        var systemCulture = CultureInfo.CurrentCulture;
+        FormatOptions = [new(LanguageSetting.System, $"{loc["Common_System"]} ({systemCulture.NativeName})")];
+        foreach (var name in FormatCultures)
+        {
+            FormatOptions.Add(new(name, CultureInfo.GetCultureInfo(name).NativeName));
+        }
+
+        ClockOptions =
+        [
+            new(nameof(ClockFormat.System), loc["Clock_System"]),
+            new(nameof(ClockFormat.H24), loc["Clock_H24"]),
+            new(nameof(ClockFormat.H12), loc["Clock_H12"]),
+        ];
+
+        ThemeOptions =
+        [
+            new(nameof(ThemeMode.System), loc["Theme_System"]),
+            new(nameof(ThemeMode.Light), loc["Theme_Light"]),
+            new(nameof(ThemeMode.Dark), loc["Theme_Dark"]),
+        ];
+
+        LoadFromSettings();
+        _sync.SnapshotChanged += OnSnapshotChanged;
+    }
+
+    public ObservableCollection<SourceItemViewModel> Sources { get; } = [];
+
+    public List<OptionItem> LanguageOptions { get; }
+
+    public List<OptionItem> FormatOptions { get; }
+
+    public List<OptionItem> ClockOptions { get; }
+
+    public List<OptionItem> ThemeOptions { get; }
+
+    public string VersionText => _loc.Format("About_Version", AppInfo.Version);
+
+    public string TokenText => TokenStats.TotalTokens is { } tokens
+        ? _loc.Format("About_Tokens", _loc.Format("About_TokensMillion", (tokens / 1_000_000d).ToString("0.0", _loc.Culture)))
+        : string.Empty;
+
+    public bool HasTokenText => TokenText.Length > 0;
+
+    [ObservableProperty]
+    public partial bool HasNoSources { get; set; }
+
+    [ObservableProperty]
+    public partial object? SelectedLanguage { get; set; }
+
+    [ObservableProperty]
+    public partial object? SelectedFormat { get; set; }
+
+    [ObservableProperty]
+    public partial object? SelectedClock { get; set; }
+
+    [ObservableProperty]
+    public partial object? SelectedTheme { get; set; }
+
+    [ObservableProperty]
+    public partial double GlassPercent { get; set; }
+
+    [ObservableProperty]
+    public partial double FontPercent { get; set; }
+
+    [ObservableProperty]
+    public partial double DaysAhead { get; set; }
+
+    [ObservableProperty]
+    public partial double RefreshMinutes { get; set; }
+
+    [ObservableProperty]
+    public partial bool ShowPastEvents { get; set; }
+
+    [ObservableProperty]
+    public partial bool Autostart { get; set; }
+
+    [ObservableProperty]
+    public partial string FormatPreview { get; set; } = string.Empty;
+
+    internal SettingsService Settings => _settings;
+
+    internal CalendarSyncService Sync => _sync;
+
+    public void Dispose() => _sync.SnapshotChanged -= OnSnapshotChanged;
+
+    /// <summary>Adds or edits a calendar. <paramref name="newUrl"/> <c>null</c> keeps the existing address.</summary>
+    internal void SaveSource(Guid? id, string name, string color, Uri? newUrl)
+    {
+        _settings.Update(s =>
+        {
+            var source = id is { } existingId ? s.Sources.FirstOrDefault(x => x.Id == existingId) : null;
+            if (source is null)
+            {
+                source = new CalendarSourceSettings();
+                s.Sources.Add(source);
+            }
+
+            source.Name = name;
+            source.Color = color;
+            if (newUrl is not null)
+            {
+                source.ProtectedUrl = _settings.ProtectUrl(newUrl);
+            }
+        });
+        RebuildSources();
+    }
+
+    internal void RemoveSource(Guid id)
+    {
+        _settings.Update(s => s.Sources.RemoveAll(x => x.Id == id));
+        RebuildSources();
+    }
+
+    internal void SetSourceEnabled(Guid id, bool enabled) =>
+        _settings.Update(s =>
+        {
+            if (s.Sources.FirstOrDefault(x => x.Id == id) is { } source)
+            {
+                source.Enabled = enabled;
+            }
+        });
+
+    internal string NextFreeColor()
+    {
+        var used = _settings.Current.Sources.Select(s => s.Color).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return Palette.Default.FirstOrDefault(c => !used.Contains(c)) ?? Palette.Default[0];
+    }
+
+    private void LoadFromSettings()
+    {
+        _loading = true;
+        var s = _settings.Current;
+        SelectedLanguage = LanguageOptions.FirstOrDefault(o => o.Value == s.Language) ?? LanguageOptions[0];
+        var format = FormatOptions.FirstOrDefault(o => o.Value == s.FormatCulture);
+        SelectedFormat = format;
+        if (format is null)
+        {
+            // A culture set by hand in settings.json that is not in our short list.
+            var custom = new OptionItem(s.FormatCulture, CultureInfo.GetCultureInfo(s.FormatCulture).NativeName);
+            FormatOptions.Add(custom);
+            SelectedFormat = custom;
+        }
+
+        SelectedClock = ClockOptions.First(o => o.Value == s.ClockFormat.ToString());
+        SelectedTheme = ThemeOptions.First(o => o.Value == s.Theme.ToString());
+        GlassPercent = Math.Round(s.GlassOpacity * 100);
+        FontPercent = Math.Round(s.FontScale * 100);
+        DaysAhead = s.DaysAhead;
+        RefreshMinutes = s.RefreshMinutes;
+        ShowPastEvents = s.ShowPastEventsToday;
+        Autostart = Services.Autostart.IsEnabled();
+        _loading = false;
+        UpdatePreview();
+        RebuildSources();
+    }
+
+    private void RebuildSources()
+    {
+        Sources.Clear();
+        foreach (var source in _settings.Current.Sources)
+        {
+            Sources.Add(new SourceItemViewModel(this, source));
+        }
+
+        HasNoSources = Sources.Count == 0;
+        UpdateSourceStatus();
+    }
+
+    private void OnSnapshotChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(UpdateSourceStatus);
+
+    private void UpdateSourceStatus()
+    {
+        var snapshot = _sync.Snapshot;
+        var formatter = _formatter();
+        foreach (var item in Sources)
+        {
+            var source = _settings.Current.Sources.FirstOrDefault(s => s.Id == item.Id);
+            if (source is null)
+            {
+                continue;
+            }
+
+            var url = _settings.TryGetUrl(source, out _);
+            var state = snapshot.Find(item.Id);
+            string status;
+            var isError = false;
+            if (state is null || (state.Status == SourceSyncStatus.Pending && state.LastSuccessUtc is null))
+            {
+                status = _loc["Calendars_StatusPending"];
+            }
+            else if (state.Status == SourceSyncStatus.Error)
+            {
+                status = _loc["SyncError_" + state.Error];
+                isError = true;
+            }
+            else
+            {
+                status = _loc.Format("Calendars_StatusOk", formatter.Timestamp(state.LastSuccessUtc!.Value.ToLocalTime().DateTime, DateTime.Now));
+            }
+
+            item.Update(source, url, status, isError);
+        }
+    }
+
+    private void UpdatePreview()
+    {
+        var f = _formatter();
+        var sample = DateTime.Now;
+        FormatPreview = _loc.Format("General_Preview", $"{f.MediumDate(DateOnly.FromDateTime(sample))} · {f.FormatTime(sample)}");
+    }
+
+    private void Apply(Action<AppSettings> mutate)
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _settings.Update(mutate);
+        UpdatePreview();
+    }
+
+    partial void OnSelectedLanguageChanged(object? value)
+    {
+        if (value is OptionItem option)
+        {
+            Apply(s => s.Language = option.Value);
+        }
+    }
+
+    partial void OnSelectedFormatChanged(object? value)
+    {
+        if (value is OptionItem option)
+        {
+            Apply(s => s.FormatCulture = option.Value);
+        }
+    }
+
+    partial void OnSelectedClockChanged(object? value)
+    {
+        if (value is OptionItem option && Enum.TryParse<ClockFormat>(option.Value, out var clock))
+        {
+            Apply(s => s.ClockFormat = clock);
+        }
+    }
+
+    partial void OnSelectedThemeChanged(object? value)
+    {
+        if (value is OptionItem option && Enum.TryParse<ThemeMode>(option.Value, out var theme))
+        {
+            Apply(s => s.Theme = theme);
+        }
+    }
+
+    partial void OnGlassPercentChanged(double value) => Apply(s => s.GlassOpacity = value / 100d);
+
+    partial void OnFontPercentChanged(double value) => Apply(s => s.FontScale = value / 100d);
+
+    partial void OnDaysAheadChanged(double value)
+    {
+        if (double.IsFinite(value))
+        {
+            Apply(s => s.DaysAhead = (int)Math.Round(value));
+        }
+    }
+
+    partial void OnRefreshMinutesChanged(double value)
+    {
+        if (double.IsFinite(value))
+        {
+            Apply(s => s.RefreshMinutes = (int)Math.Round(value));
+        }
+    }
+
+    partial void OnShowPastEventsChanged(bool value) => Apply(s => s.ShowPastEventsToday = value);
+
+    partial void OnAutostartChanged(bool value)
+    {
+        if (!_loading)
+        {
+            Services.Autostart.SetEnabled(value);
+        }
+    }
+}

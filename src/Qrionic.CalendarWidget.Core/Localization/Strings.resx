@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings. Keep keys identical in all Strings.*.resx files (a unit test enforces this). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>ql Calendar Widget</value></data>
+  <data name="App_Brand" xml:space="preserve"><value>qrionic labs</value></data>
+  <data name="Agenda_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Agenda_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Agenda_AllDay" xml:space="preserve"><value>All day</value></data>
+  <data name="Agenda_Until" xml:space="preserve"><value>until {0}</value></data>
+  <data name="Agenda_From" xml:space="preserve"><value>from {0}</value></data>
+  <data name="Agenda_DayOfDays" xml:space="preserve"><value>Day {0}/{1}</value></data>
+  <data name="Agenda_NoTitle" xml:space="preserve"><value>(No title)</value></data>
+  <data name="Agenda_Now" xml:space="preserve"><value>Now</value></data>
+  <data name="Agenda_Tentative" xml:space="preserve"><value>Tentative</value></data>
+  <data name="Agenda_Empty" xml:space="preserve"><value>No events in the next {0} days.</value></data>
+  <data name="Agenda_Loading" xml:space="preserve"><value>Loading calendar…</value></data>
+  <data name="Agenda_Setup_Title" xml:space="preserve"><value>Connect a calendar</value></data>
+  <data name="Agenda_Setup_Text" xml:space="preserve"><value>Add the private iCal address of your calendar to get started.</value></data>
+  <data name="Agenda_Setup_Button" xml:space="preserve"><value>Open settings</value></data>
+  <data name="Status_Offline" xml:space="preserve"><value>Offline · last updated {0}</value></data>
+  <data name="Status_SourceError" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Status_Updated" xml:space="preserve"><value>Updated {0}</value></data>
+  <data name="Status_Syncing" xml:space="preserve"><value>Updating…</value></data>
+  <data name="Toolbar_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Toolbar_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Toolbar_Lock" xml:space="preserve"><value>Lock position and size</value></data>
+  <data name="Toolbar_Unlock" xml:space="preserve"><value>Unlock position and size</value></data>
+  <data name="Details_OpenLink" xml:space="preserve"><value>Open link</value></data>
+  <data name="Details_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Tray_Tooltip" xml:space="preserve"><value>ql Calendar Widget</value></data>
+  <data name="Tray_ShowWidget" xml:space="preserve"><value>Show widget</value></data>
+  <data name="Tray_Refresh" xml:space="preserve"><value>Refresh now</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Settings…</value></data>
+  <data name="Tray_Lock" xml:space="preserve"><value>Lock position</value></data>
+  <data name="Tray_Autostart" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="SyncError_Network" xml:space="preserve"><value>No connection</value></data>
+  <data name="SyncError_Timeout" xml:space="preserve"><value>The server did not respond in time</value></data>
+  <data name="SyncError_NotFound" xml:space="preserve"><value>Calendar not found – the link may have been reset</value></data>
+  <data name="SyncError_AccessDenied" xml:space="preserve"><value>Access denied – please check the link</value></data>
+  <data name="SyncError_ServerError" xml:space="preserve"><value>Server error, retrying later</value></data>
+  <data name="SyncError_HttpError" xml:space="preserve"><value>Unexpected server response</value></data>
+  <data name="SyncError_TooLarge" xml:space="preserve"><value>The calendar is too large</value></data>
+  <data name="SyncError_InvalidContent" xml:space="preserve"><value>The link does not return an iCal calendar</value></data>
+  <data name="SyncError_ParseError" xml:space="preserve"><value>The calendar data could not be read</value></data>
+  <data name="SyncError_UrlMissing" xml:space="preserve"><value>No address configured</value></data>
+  <data name="SyncError_UrlUnreadable" xml:space="preserve"><value>Please re-enter the address on this PC</value></data>
+  <data name="SyncError_None" xml:space="preserve"><value>OK</value></data>
+  <data name="UrlError_Empty" xml:space="preserve"><value>Please enter an address.</value></data>
+  <data name="UrlError_TooLong" xml:space="preserve"><value>The address is too long.</value></data>
+  <data name="UrlError_Malformed" xml:space="preserve"><value>This is not a valid web address.</value></data>
+  <data name="UrlError_InsecureScheme" xml:space="preserve"><value>Only secure https:// addresses are supported.</value></data>
+  <data name="UrlError_UnsupportedScheme" xml:space="preserve"><value>Only https:// and webcal:// addresses are supported.</value></data>
+  <data name="UrlError_GoogleEmbedLink" xml:space="preserve"><value>This is a Google embed link. Please use the “Secret address in iCal format” from the calendar settings.</value></data>
+  <data name="UrlError_GooglePageLink" xml:space="preserve"><value>This is a Google Calendar page link. Please use the “Secret address in iCal format” from the calendar settings.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_Calendars" xml:space="preserve"><value>Calendars</value></data>
+  <data name="Nav_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Nav_General" xml:space="preserve"><value>General</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>About</value></data>
+  <data name="Calendars_Description" xml:space="preserve"><value>Calendars are connected through their private iCal address. The address is stored encrypted for your Windows account.</value></data>
+  <data name="Calendars_Add" xml:space="preserve"><value>Add calendar</value></data>
+  <data name="Calendars_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Calendars_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Calendars_RemoveConfirm" xml:space="preserve"><value>Remove the calendar “{0}”?</value></data>
+  <data name="Calendars_Enabled" xml:space="preserve"><value>Show in widget</value></data>
+  <data name="Calendars_StatusOk" xml:space="preserve"><value>Updated {0}</value></data>
+  <data name="Calendars_StatusPending" xml:space="preserve"><value>Waiting for first update</value></data>
+  <data name="Calendars_Empty" xml:space="preserve"><value>No calendars yet.</value></data>
+  <data name="Calendars_HowTo" xml:space="preserve"><value>Where do I find the address?</value></data>
+  <data name="Calendars_HowToText" xml:space="preserve"><value>Google Calendar on the web → Settings → select your calendar → “Integrate calendar” → “Secret address in iCal format”. Treat this link like a password.</value></data>
+  <data name="Source_DialogAddTitle" xml:space="preserve"><value>Add calendar</value></data>
+  <data name="Source_DialogEditTitle" xml:space="preserve"><value>Edit calendar</value></data>
+  <data name="Source_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Source_NamePlaceholder" xml:space="preserve"><value>e.g. Personal</value></data>
+  <data name="Source_DefaultName" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Source_Url" xml:space="preserve"><value>Private iCal address</value></data>
+  <data name="Source_UrlKeep" xml:space="preserve"><value>Leave empty to keep the current address</value></data>
+  <data name="Source_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Source_Test" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Source_Testing" xml:space="preserve"><value>Testing…</value></data>
+  <data name="Source_TestOk" xml:space="preserve"><value>Connected: {0} ({1} entries)</value></data>
+  <data name="Source_TestOkNoName" xml:space="preserve"><value>Connected ({0} entries)</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_System" xml:space="preserve"><value>System default</value></data>
+  <data name="Appearance_Theme" xml:space="preserve"><value>Color mode</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Appearance_Glass" xml:space="preserve"><value>Glass tint</value></data>
+  <data name="Appearance_GlassDescription" xml:space="preserve"><value>Lower values let more of the wallpaper shine through.</value></data>
+  <data name="Appearance_FontScale" xml:space="preserve"><value>Text size</value></data>
+  <data name="Appearance_DaysAhead" xml:space="preserve"><value>Days to show</value></data>
+  <data name="Appearance_ShowPast" xml:space="preserve"><value>Show past events of today</value></data>
+  <data name="General_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="General_DateFormat" xml:space="preserve"><value>Date format</value></data>
+  <data name="General_TimeFormat" xml:space="preserve"><value>Time format</value></data>
+  <data name="General_Preview" xml:space="preserve"><value>Preview: {0}</value></data>
+  <data name="Clock_System" xml:space="preserve"><value>Regional default</value></data>
+  <data name="Clock_H24" xml:space="preserve"><value>24-hour</value></data>
+  <data name="Clock_H12" xml:space="preserve"><value>12-hour</value></data>
+  <data name="General_Refresh" xml:space="preserve"><value>Refresh every (minutes)</value></data>
+  <data name="General_Autostart" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="About_By" xml:space="preserve"><value>by qrionic labs</value></data>
+  <data name="About_License" xml:space="preserve"><value>Open source under the MIT license.</value></data>
+  <data name="About_ThirdParty" xml:space="preserve"><value>Third-party notices</value></data>
+  <data name="About_Tokens" xml:space="preserve"><value>Crafted with the help of {0} Claude tokens.</value></data>
+  <data name="About_TokensMillion" xml:space="preserve"><value>{0} million</value></data>
+  <data name="About_OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="About_OpenData" xml:space="preserve"><value>Open settings folder</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>No telemetry. Your calendar data stays on this PC.</value></data>
+  <data name="Notice_SettingsReset" xml:space="preserve"><value>Your settings could not be read and were restored from a backup or reset.</value></data>
+</root>

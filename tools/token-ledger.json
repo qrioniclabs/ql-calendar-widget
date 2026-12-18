@@ -1,0 +1,27 @@
+{
+  "description": "Claude tokens used to build this project. Maintained by tools/count-claude-tokens.cs.",
+  "updatedUtc": "2026-12-18T20:46:21Z",
+  "totalTokens": 24813819,
+  "breakdown": {
+    "input": 288,
+    "cacheCreation": 511262,
+    "cacheRead": 23975475,
+    "output": 326794
+  },
+  "sessions": {
+    "653ea1aa-4966-4b40-a6ca-1fe5956946e8.jsonl": {
+      "input": 12,
+      "cacheCreation": 39978,
+      "cacheRead": 307719,
+      "output": 3484,
+      "total": 351193
+    },
+    "a36525a5-79d8-4fa9-9a2e-cce56881c761.jsonl": {
+      "input": 276,
+      "cacheCreation": 471284,
+      "cacheRead": 23667756,
+      "output": 323310,
+      "total": 24462626
+    }
+  }
+}

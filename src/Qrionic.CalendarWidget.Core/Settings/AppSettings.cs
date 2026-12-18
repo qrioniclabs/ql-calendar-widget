@@ -1,0 +1,128 @@
+namespace Qrionic.CalendarWidget.Core.Settings;
+
+/// <summary>Light/dark handling of the UI.</summary>
+public enum ThemeMode
+{
+    System,
+    Light,
+    Dark,
+}
+
+/// <summary>12/24-hour clock preference.</summary>
+public enum ClockFormat
+{
+    /// <summary>Use the pattern of the selected format culture (Windows regional settings by default).</summary>
+    System,
+    H24,
+    H12,
+}
+
+/// <summary>Kind of calendar source. Only <see cref="IcsUrl"/> is implemented in the MVP.</summary>
+public enum CalendarSourceKind
+{
+    IcsUrl,
+}
+
+/// <summary>
+/// Persisted user settings. Plain mutable POCO for System.Text.Json; always run
+/// <see cref="SettingsNormalizer.Normalize"/> after loading or editing.
+/// </summary>
+public sealed class AppSettings
+{
+    public const int CurrentSchemaVersion = 1;
+
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+
+    /// <summary><c>system</c>, <c>en</c> or <c>de</c>.</summary>
+    public string Language { get; set; } = LanguageSetting.System;
+
+    /// <summary><c>system</c> or a .NET culture name (e.g. <c>de-DE</c>) used for date/time formats.</summary>
+    public string FormatCulture { get; set; } = LanguageSetting.System;
+
+    public ClockFormat ClockFormat { get; set; } = ClockFormat.System;
+
+    public ThemeMode Theme { get; set; } = ThemeMode.System;
+
+    /// <summary>Identifier of the visual theme (design tokens). Only <c>default</c> ships today.</summary>
+    public string VisualTheme { get; set; } = "default";
+
+    /// <summary>Days shown including today.</summary>
+    public int DaysAhead { get; set; } = 14;
+
+    /// <summary>Automatic refresh interval in minutes.</summary>
+    public int RefreshMinutes { get; set; } = 10;
+
+    /// <summary>Strength of the glass tint, 0 (very transparent) .. 1 (almost opaque).</summary>
+    public double GlassOpacity { get; set; } = 0.6;
+
+    /// <summary>Text scale factor, 0.8 .. 1.5.</summary>
+    public double FontScale { get; set; } = 1.0;
+
+    public bool ShowPastEventsToday { get; set; } = true;
+
+    /// <summary>When locked, the widget can neither be moved nor resized.</summary>
+    public bool Locked { get; set; }
+
+    public WindowPlacement? Window { get; set; }
+
+    public List<CalendarSourceSettings> Sources { get; set; } = [];
+}
+
+/// <summary>Widget window bounds in physical screen pixels.</summary>
+public sealed class WindowPlacement
+{
+    public int X { get; set; }
+
+    public int Y { get; set; }
+
+    public int Width { get; set; }
+
+    public int Height { get; set; }
+}
+
+/// <summary>One configured calendar.</summary>
+public sealed class CalendarSourceSettings
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public CalendarSourceKind Kind { get; set; } = CalendarSourceKind.IcsUrl;
+
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>Calendar colour as <c>#RRGGBB</c>.</summary>
+    public string Color { get; set; } = Palette.Default[0];
+
+    public bool Enabled { get; set; } = true;
+
+    /// <summary>
+    /// The ICS URL, encrypted for the current Windows user (DPAPI). Private ICS links are
+    /// credentials: anyone holding them can read the calendar. Never store them in clear text.
+    /// </summary>
+    public string? ProtectedUrl { get; set; }
+}
+
+/// <summary>Constants for language-like settings.</summary>
+public static class LanguageSetting
+{
+    public const string System = "system";
+}
+
+/// <summary>Default calendar colours offered in the UI.</summary>
+public static class Palette
+{
+    public static readonly IReadOnlyList<string> Default =
+    [
+        "#3B82F6", // blue
+        "#10B981", // emerald
+        "#F59E0B", // amber
+        "#EF4444", // red
+        "#8B5CF6", // violet
+        "#EC4899", // pink
+        "#14B8A6", // teal
+        "#F97316", // orange
+        "#6366F1", // indigo
+        "#84CC16", // lime
+        "#06B6D4", // cyan
+        "#64748B", // slate
+    ];
+}
