@@ -43,7 +43,7 @@ planner sits on a real desk.
 2. The settings window opens on first start. Click **Add calendar** and paste your calendar's
    address.
 3. Updates are downloaded in the background and installed at the next start (can be turned off
-   in *About*).
+   in *General*).
 
 Prefer no installation? Use `ql-calendar-widget-win-Portable.zip`, unpack it anywhere and run
 `ql-calendar-widget.exe` (portable copies update themselves too).
@@ -119,4 +119,4 @@ support its development (a donation link will follow).
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 51 million Claude tokens.<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 53 million Claude tokens.<!-- claude-tokens:end -->

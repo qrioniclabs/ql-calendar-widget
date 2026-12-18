@@ -68,7 +68,7 @@ including DPAPI-protected data), and a compromised calendar provider.
   configured calendars and, in the installed app, an update check against the project's GitHub
   Releases (shortly after start, then every 12 hours). The update check sends nothing but a
   normal HTTPS request (IP address and user agent are visible to GitHub). It can be turned off
-  under *About → Check for updates automatically*.
+  under *General → Check for updates automatically*.
 - **Updates** come only from the project's own GitHub Releases over HTTPS and are applied by
   Velopack. Releases are built by GitHub Actions from the tagged source. Code signing is planned
   (see accepted risks).
@@ -81,7 +81,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 
 ## Review log
 
-### 2026.12.0 (2026-12-18)
+### 2026.12.0-beta.1 (2026-12-18)
 
 The review covered authentication/authorisation, input validation, secret ("password")
 handling and privacy across `Core` and `App`. Findings and fixes:

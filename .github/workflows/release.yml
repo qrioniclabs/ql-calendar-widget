@@ -1,11 +1,14 @@
 # Builds the installer and update packages (Velopack) and publishes them as a GitHub release.
 # Trigger: push a tag that equals <Version> in Directory.Build.props, e.g.
 #   git tag 2026.12.0 && git push origin 2026.12.0
+# A manual run (workflow_dispatch) only builds the installer and keeps it as a workflow
+# artifact for testing: no tag, no GitHub release.
 name: Release
 
 on:
   push:
     tags: ['20*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,12 +27,12 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Check tag matches version
+      - name: Read version (and check the tag)
         shell: pwsh
         run: |
           $props = [xml](Get-Content Directory.Build.props)
           $version = @($props.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
-          if ($version -ne $env:GITHUB_REF_NAME) {
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $version -ne $env:GITHUB_REF_NAME) {
             throw "Tag $env:GITHUB_REF_NAME does not match <Version>$version</Version> in Directory.Build.props."
           }
           "VERSION=$version" >> $env:GITHUB_ENV
@@ -44,6 +47,7 @@ jobs:
         run: dotnet tool install -g vpk --version ${{ env.VPK_VERSION }}
 
       - name: Download previous release (for delta updates)
+        if: github.event_name == 'push'
         continue-on-error: true
         run: vpk download github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir releases
 
@@ -59,7 +63,16 @@ jobs:
           --icon assets/app.ico
           --outputDir releases
 
+      - name: Keep installer as workflow artifact (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ql-calendar-widget-${{ env.VERSION }}-test
+          path: releases/
+          retention-days: 14
+
       - name: Upload to GitHub Releases
+        if: github.event_name == 'push'
         shell: pwsh
         run: |
           $extra = @()

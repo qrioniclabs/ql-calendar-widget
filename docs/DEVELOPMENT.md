@@ -57,11 +57,16 @@ packages, published as a GitHub release. The app checks these releases for updat
 The repository must be **public** for installed apps to see new releases (the app queries GitHub
 without a token).
 
+**Test installer without publishing:** run the *Release* workflow manually (*Actions → Release →
+Run workflow*). It builds and packs the current branch and attaches `Setup.exe`, the portable zip
+and the update packages as a workflow artifact (kept 14 days). It creates no tag and no release.
+Installed test copies will not find updates while the repository is private.
+
 Local packaging test (needs `dotnet tool install -g vpk`):
 
 ```powershell
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
-vpk pack --packId ql-calendar-widget --packVersion 2026.12.0 --packDir publish/win-x64 `
+vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.1 --packDir publish/win-x64 `
   --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
   --icon assets/app.ico --outputDir releases
 ```

@@ -241,6 +241,13 @@
                                 <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.Autostart, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{svc:Loc Key=Updates_Auto}" Style="{StaticResource SettingLabelStyle}" />
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.AutoCheckUpdates, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <!-- About -->
@@ -271,8 +278,6 @@
                                     <Button Content="{svc:Loc Key=Updates_Restart}" Command="{x:Bind ViewModel.RestartToUpdateCommand}"
                                             Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind ViewModel.IsUpdateReady, Mode=OneWay}" />
                                 </StackPanel>
-                                <ToggleSwitch Header="{svc:Loc Key=Updates_Auto}" IsOn="{x:Bind ViewModel.AutoCheckUpdates, Mode=TwoWay}"
-                                              Visibility="{x:Bind ViewModel.UpdatesSupported}" />
                             </StackPanel>
                         </Border>
 
