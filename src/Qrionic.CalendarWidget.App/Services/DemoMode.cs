@@ -18,6 +18,11 @@ internal static class DemoMode
 
     public static string Directory { get; } = Path.Combine(AppInfo.LocalDirectory, "demo");
 
+    /// <summary>Generate German sample titles (set from the UI language, for localized screenshots).</summary>
+    public static bool German { get; set; }
+
+    private static string T(string english, string german) => German ? german : english;
+
     public static HttpClient CreateClient() => new(new DemoHandler());
 
     private sealed class DemoHandler : HttpMessageHandler
@@ -41,13 +46,13 @@ internal static class DemoMode
     {
         var t = DateTime.Today;
         var b = new IcsBuilder("Personal");
-        b.Timed("run", "Morning run", t.AddHours(7).AddMinutes(30), t.AddHours(8));
-        b.Timed("lunch", "Lunch with Anna", t.AddHours(12).AddMinutes(30), t.AddHours(13).AddMinutes(30), location: "Café Central");
-        b.AllDay("bday", "Max's birthday", t.AddDays(1), 1);
-        b.AllDay("trip", "Weekend in Hamburg", t.AddDays(2), 3);
-        b.Timed("concert", "Concert", t.AddDays(3).AddHours(19), t.AddDays(3).AddHours(22), location: "Elbphilharmonie");
-        b.Timed("dentist", "Dentist", t.AddDays(5).AddHours(10), t.AddDays(5).AddHours(11));
-        b.Timed("party", "Summer party", t.AddDays(8).AddHours(18), t.AddDays(9).AddHours(2), location: "Rooftop Bar");
+        b.Timed("run", T("Morning run", "Morgenlauf"), t.AddHours(7).AddMinutes(30), t.AddHours(8));
+        b.Timed("lunch", T("Lunch with Anna", "Mittagessen mit Anna"), t.AddHours(12).AddMinutes(30), t.AddHours(13).AddMinutes(30), location: "Café Central");
+        b.AllDay("bday", T("Max's birthday", "Geburtstag Max"), t.AddDays(1), 1);
+        b.AllDay("trip", T("Weekend in Hamburg", "Wochenende in Hamburg"), t.AddDays(2), 3);
+        b.Timed("concert", T("Concert", "Konzert"), t.AddDays(3).AddHours(19), t.AddDays(3).AddHours(22), location: "Elbphilharmonie");
+        b.Timed("dentist", T("Dentist", "Zahnarzt"), t.AddDays(5).AddHours(10), t.AddDays(5).AddHours(11));
+        b.Timed("party", T("Summer party", "Sommerfest"), t.AddDays(8).AddHours(18), t.AddDays(9).AddHours(2), location: T("Rooftop Bar", "Dachterrasse"));
         b.Timed("yoga", "Yoga", t.AddDays(4).AddHours(18), t.AddDays(4).AddHours(19).AddMinutes(15), rrule: "FREQ=WEEKLY;COUNT=4");
         return b.Build();
     }
@@ -58,12 +63,12 @@ internal static class DemoMode
         var now = DateTime.Now;
         var hour = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0);
         var b = new IcsBuilder("Work");
-        b.Timed("standup", "Daily stand-up", t.AddHours(9), t.AddHours(9).AddMinutes(15), rrule: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=20");
-        b.Timed("workshop", "Product strategy workshop", hour.AddMinutes(-30), hour.AddMinutes(90), location: "Room 4.01",
+        b.Timed("standup", T("Daily stand-up", "Daily Stand-up"), t.AddHours(9), t.AddHours(9).AddMinutes(15), rrule: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;COUNT=20");
+        b.Timed("workshop", T("Product strategy workshop", "Workshop Produktstrategie"), hour.AddMinutes(-30), hour.AddMinutes(90), location: T("Room 4.01", "Raum 4.01"),
             description: "<p>Agenda:</p><ul><li>Vision</li><li>Roadmap Q1</li></ul>", url: "https://example.com/workshop");
-        b.Timed("one-on-one", "1:1 with Lisa", t.AddHours(16), t.AddHours(16).AddMinutes(30));
-        b.Timed("review", "Sprint review", t.AddDays(1).AddHours(14), t.AddDays(1).AddHours(15).AddMinutes(30), color: "orange");
-        b.Timed("customer", "Customer call (tentative)", t.AddDays(2).AddHours(11), t.AddDays(2).AddHours(12), tentative: true);
+        b.Timed("one-on-one", T("1:1 with Lisa", "1:1 mit Lisa"), t.AddHours(16), t.AddHours(16).AddMinutes(30));
+        b.Timed("review", T("Sprint review", "Sprint-Review"), t.AddDays(1).AddHours(14), t.AddDays(1).AddHours(15).AddMinutes(30), color: "orange");
+        b.Timed("customer", T("Customer call (tentative)", "Kundentermin (vorläufig)"), t.AddDays(2).AddHours(11), t.AddDays(2).AddHours(12), tentative: true);
         b.AllDay("release", "Release 2.0", t.AddDays(6), 1, color: "crimson");
         return b.Build();
     }

@@ -87,6 +87,7 @@ public partial class App : Application
         }
 
         Localizer = new Localizer(_settings.Current.Language, CultureInfo.CurrentUICulture);
+        DemoMode.German = Localizer.Culture.TwoLetterISOLanguageName == "de";
         _lastLanguage = Localizer.Culture.Name;
         _formatter = CreateFormatter();
 
