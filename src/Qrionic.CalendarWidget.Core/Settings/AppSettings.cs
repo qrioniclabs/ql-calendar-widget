@@ -63,6 +63,9 @@ public sealed class AppSettings
     /// <summary>When locked, the widget can neither be moved nor resized.</summary>
     public bool Locked { get; set; }
 
+    /// <summary>Look for new versions on GitHub Releases (installed app only).</summary>
+    public bool CheckForUpdates { get; set; } = true;
+
     public WindowPlacement? Window { get; set; }
 
     public List<CalendarSourceSettings> Sources { get; set; } = [];

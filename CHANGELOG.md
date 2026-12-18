@@ -9,6 +9,13 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 ## [Unreleased]
 
 ### Added
+- Installer and automatic updates (Velopack + GitHub Releases): updates download in the
+  background and are installed at the next start or via *Restart now*. Can be turned off in
+  *About*. Uninstalling removes the autostart entry.
+- About page: update status, *Check for updates*, link to the source code on GitHub.
+- Right-click on the toolbar: refresh, lock, settings and *Exit*.
+- Subtle hover highlight on appointment cards.
+- GitHub Actions: CI for every push and a release workflow for version tags.
 - Right-click menu on appointments: *Open in Google Calendar* (opens the event, or its day for
   invitations imported from other systems), open the event's link, copy, details.
 - AI assistant button in the toolbar with a prompt field (preview: nothing is sent yet).
@@ -16,6 +23,7 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   with *Show widget* appears, and the widget is shown once for the first calendar.
 
 ### Changed
+- The "now" line is softer, with the time centred in a small pill.
 - More compact layout: the month header and the date column are gone; the date is shown next to
   the day name ("Tomorrow  Sat, 19 Dec"). The toolbar moved to the bottom and appears on hover.
   The widget can be dragged by the toolbar or a day heading.
@@ -25,6 +33,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Demo mode (`--demo`) can run next to the normal instance and never touches the autostart entry.
 
 ### Fixed
+- No more permanently empty strip at the bottom of the agenda (the room for the toolbar is now
+  only added after the last day).
 - The agenda no longer flickers every minute when the "now" line or a progress bar updates:
   rows are now updated in place instead of being rebuilt.
 

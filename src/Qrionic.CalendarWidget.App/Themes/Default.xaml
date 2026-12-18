@@ -24,7 +24,10 @@
             <SolidColorBrush x:Key="Widget.ToolbarBackgroundBrush" Color="#F2F4F5F8" />
             <SolidColorBrush x:Key="Widget.TodayBrush" Color="#4F46E5" />
             <SolidColorBrush x:Key="Widget.TodayForegroundBrush" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="Widget.NowBrush" Color="#E5484D" />
+            <SolidColorBrush x:Key="Widget.NowBrush" Color="#C4373C" />
+            <SolidColorBrush x:Key="Widget.NowPillBrush" Color="#1FC4373C" />
+            <x:Double x:Key="Widget.NowLineOpacity">0.45</x:Double>
+            <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="#0A000000" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="#B45309" />
             <x:Double x:Key="Widget.EventTintOpacity">0.12</x:Double>
         </ResourceDictionary>
@@ -41,7 +44,10 @@
             <SolidColorBrush x:Key="Widget.ToolbarBackgroundBrush" Color="#F21E1F26" />
             <SolidColorBrush x:Key="Widget.TodayBrush" Color="#818CF8" />
             <SolidColorBrush x:Key="Widget.TodayForegroundBrush" Color="#0B0B1A" />
-            <SolidColorBrush x:Key="Widget.NowBrush" Color="#FF6369" />
+            <SolidColorBrush x:Key="Widget.NowBrush" Color="#E5676B" />
+            <SolidColorBrush x:Key="Widget.NowPillBrush" Color="#26E5484D" />
+            <x:Double x:Key="Widget.NowLineOpacity">0.45</x:Double>
+            <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="#0DFFFFFF" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="#FBBF24" />
             <x:Double x:Key="Widget.EventTintOpacity">0.18</x:Double>
         </ResourceDictionary>
@@ -59,6 +65,9 @@
             <SolidColorBrush x:Key="Widget.TodayBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="Widget.TodayForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
             <SolidColorBrush x:Key="Widget.NowBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Widget.NowPillBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <x:Double x:Key="Widget.NowLineOpacity">1</x:Double>
+            <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="Transparent" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <x:Double x:Key="Widget.EventTintOpacity">0</x:Double>
         </ResourceDictionary>

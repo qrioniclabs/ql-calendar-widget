@@ -41,14 +41,33 @@ autostart entry is never modified, and the demo has its own single-instance slot
 next to your normal widget. `--raise` additionally keeps the widget above other windows and
 the hover toolbar visible, so both can be captured.
 
-## Publish
+## Releasing
+
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) with
+[Velopack](https://velopack.io): installer (`…-Setup.exe`), portable ZIP, full and delta update
+packages, published as a GitHub release. The app checks these releases for updates.
+
+1. Set `<Version>` in `Directory.Build.props` (see [Versioning](#versioning)) and move the
+   *Unreleased* changelog entries under that version.
+2. Commit, then tag and push: `git tag 2027.1.0` and `git push origin main 2027.1.0`.
+3. The workflow checks that tag and `<Version>` match, runs the tests, publishes, packs and
+   uploads. Pre-release versions (`-beta.N`) become GitHub pre-releases and are only offered to
+   installed pre-release versions.
+
+The repository must be **public** for installed apps to see new releases (the app queries GitHub
+without a token).
+
+Local packaging test (needs `dotnet tool install -g vpk`):
 
 ```powershell
-dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64   -o publish/win-x64
-dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-arm64 -o publish/win-arm64
+dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
+vpk pack --packId ql-calendar-widget --packVersion 2026.12.0 --packDir publish/win-x64 `
+  --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
+  --icon assets/app.ico --outputDir releases
 ```
 
-Zip the output folder. It runs without installation. `ql-calendar-widget.exe` is the entry point.
+Updates only run in an installed copy. Dev builds (`dotnet run`) and `--demo` never check for
+updates and never change the autostart entry.
 
 ## Versioning
 
@@ -78,6 +97,7 @@ src/Qrionic.CalendarWidget.Core   UI-free logic (net10.0) – everything testabl
 src/Qrionic.CalendarWidget.App    WinUI 3 app (views, view models, Win32 interop)
 tests/…Core.Tests                 xUnit v3 tests for Core
 tools/                            generate-icon.cs, count-claude-tokens.cs, token-ledger.json
+.github/workflows/                ci.yml (build + test), release.yml (Velopack release on tag)
 assets/                           app.ico, logos (generated, original artwork)
 docs/                             documentation
 ```

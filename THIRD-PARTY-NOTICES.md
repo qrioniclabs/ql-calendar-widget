@@ -11,6 +11,7 @@ use under their terms.
 | Ical.Net | 5.2.4 | MIT | https://github.com/ical-org/ical.net |
 | NodaTime (dependency of Ical.Net) | 3.2.2 | Apache-2.0 | https://nodatime.org |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT | https://github.com/CommunityToolkit/dotnet |
+| Velopack (installer and updates) | 1.2.161 | MIT | https://github.com/velopack/velopack |
 | Microsoft.Extensions.Logging (and its dependencies) | 10.0 | MIT | https://github.com/dotnet/runtime |
 | System.Security.Cryptography.ProtectedData | 10.0 | MIT | https://github.com/dotnet/runtime |
 | .NET runtime (self-contained deployment) | 10.0 | MIT | https://github.com/dotnet/runtime |
@@ -42,9 +43,9 @@ Microsoft's, and that Microsoft's notices are kept. The full text ships in the p
 
 ---
 
-### MIT license (Ical.Net, CommunityToolkit.Mvvm, .NET libraries)
+### MIT license (Ical.Net, CommunityToolkit.Mvvm, Velopack, .NET libraries)
 
-Copyright notices: Ical.Net © 2007-2026 ical-org;
+Copyright notices: Ical.Net © 2007-2026 ical-org; Velopack © Velopack Ltd. and contributors;
 CommunityToolkit © .NET Foundation and Contributors; .NET © .NET Foundation and Contributors.
 
 ```

@@ -8,7 +8,7 @@
 │ Views: WidgetWindow · SettingsWindow · SourceDialog        Themes/Default.xaml (tokens)  │
 │ ViewModels: WidgetViewModel → DayViewModel → Event/NowMarker items · SettingsViewModel   │
 │ Interop: DesktopPinner (z-order) · TrayIcon (Shell_NotifyIcon) · GlassBackdrop (acrylic) │
-│ Services: SettingsService · AppInfo · Loc (XAML markup extension) · DemoMode             │
+│ Services: SettingsService · UpdateService (Velopack) · AppInfo · Loc · DemoMode          │
 └──────────────────────────────────────────┬───────────────────────────────────────────────┘
                                            │ plain .NET API, no UI types
 ┌──────────────────────────── Qrionic.CalendarWidget.Core (net10.0) ───────────────────────┐
@@ -93,6 +93,7 @@ language.
 | DPAPI (CurrentUser) for secrets | Built into Windows, no key management, protects copies/backups of settings |
 | Core library without UI | Testability, possible future frontends (e.g. other widget hosts) |
 | Own tray/z-order interop instead of packages | Small, auditable, no extra dependencies or licences |
+| Velopack + GitHub Releases for installer and updates | MIT, per-user install without admin rights, delta updates, works with unpackaged self-contained WinUI apps, release pipeline fully on GitHub; MSIX/Store remain possible as extra channels |
 | No DI container | The composition root is ~100 lines; a container adds no value yet |
 
 ## Extension points (planned)

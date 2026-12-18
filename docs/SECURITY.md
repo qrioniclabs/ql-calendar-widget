@@ -64,8 +64,14 @@ including DPAPI-protected data), and a compromised calendar provider.
 
 ## Privacy
 
-- **No telemetry**, no analytics, no crash upload, no update pings. The only network traffic is
-  the download of your configured calendars.
+- **No telemetry**, no analytics, no crash upload. Network traffic: the download of your
+  configured calendars and, in the installed app, an update check against the project's GitHub
+  Releases (shortly after start, then every 12 hours). The update check sends nothing but a
+  normal HTTPS request (IP address and user agent are visible to GitHub). It can be turned off
+  under *About → Check for updates automatically*.
+- **Updates** come only from the project's own GitHub Releases over HTTPS and are applied by
+  Velopack. Releases are built by GitHub Actions from the tagged source. Code signing is planned
+  (see accepted risks).
 - The **cache** (last successful download, for offline use) is DPAPI-encrypted in
   `%LOCALAPPDATA%`.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or

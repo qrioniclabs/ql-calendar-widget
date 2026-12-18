@@ -128,4 +128,16 @@
   <data name="Settings_AutoSave" xml:space="preserve"><value>Änderungen werden automatisch gespeichert.</value></data>
   <data name="Calendars_AddedTitle" xml:space="preserve"><value>Kalender hinzugefügt</value></data>
   <data name="Calendars_AddedText" xml:space="preserve"><value>Deine Agenda liegt jetzt auf dem Desktop, hinter deinen Fenstern. Mit Win+D siehst du sie jederzeit.</value></data>
+  <data name="Updates_Title" xml:space="preserve"><value>Updates</value></data>
+  <data name="Updates_Check" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="Updates_Checking" xml:space="preserve"><value>Suche nach Updates…</value></data>
+  <data name="Updates_UpToDate" xml:space="preserve"><value>ql Calendar Widget ist auf dem neuesten Stand.</value></data>
+  <data name="Updates_Downloading" xml:space="preserve"><value>Version {0} wird heruntergeladen… {1} %</value></data>
+  <data name="Updates_Ready" xml:space="preserve"><value>Version {0} ist bereit und wird beim nächsten Start installiert.</value></data>
+  <data name="Updates_Restart" xml:space="preserve"><value>Jetzt neu starten</value></data>
+  <data name="Updates_Failed" xml:space="preserve"><value>Updates konnten nicht geprüft werden. Die App versucht es später erneut.</value></data>
+  <data name="Updates_NotInstalled" xml:space="preserve"><value>Automatische Updates gibt es, wenn die App mit dem Setup von GitHub Releases installiert wurde.</value></data>
+  <data name="Updates_Auto" xml:space="preserve"><value>Automatisch nach Updates suchen</value></data>
+  <data name="About_Repository" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
+  <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Neu starten und auf {0} aktualisieren</value></data>
 </root>

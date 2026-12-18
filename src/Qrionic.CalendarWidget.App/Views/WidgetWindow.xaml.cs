@@ -343,6 +343,37 @@ public sealed partial class WidgetWindow : Window
         e.Handled = true;
     }
 
+    private void OnToolbarRightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement element)
+        {
+            return;
+        }
+
+        var locked = _settings.Current.Locked;
+        var menu = new MenuFlyout();
+        menu.Items.Add(MenuItem(_loc["Tray_Refresh"], "\uE72C", () => ViewModel.RefreshCommand.Execute(null)));
+        menu.Items.Add(MenuItem(_loc[locked ? "Toolbar_Unlock" : "Toolbar_Lock"], locked ? "\uE785" : "\uE72E", () => ViewModel.ToggleLockCommand.Execute(null)));
+        menu.Items.Add(MenuItem(_loc["Tray_Settings"], "\uE713", () => ViewModel.OpenSettingsCommand.Execute(null)));
+        menu.Items.Add(new MenuFlyoutSeparator());
+        menu.Items.Add(MenuItem(_loc["Tray_Exit"], "\uE7E8", () => ViewModel.ExitCommand.Execute(null)));
+        menu.ShowAt(element, e.GetPosition(element));
+        e.Handled = true;
+    }
+
+    // Very light hover feedback on appointment cards.
+    private void OnCardPointerEntered(object sender, PointerRoutedEventArgs e) => SetHover(sender, 1);
+
+    private void OnCardPointerExited(object sender, PointerRoutedEventArgs e) => SetHover(sender, 0);
+
+    private static void SetHover(object sender, double opacity)
+    {
+        if (sender is Panel panel && panel.Children.OfType<Border>().FirstOrDefault(b => "hover".Equals(b.Tag)) is { } overlay)
+        {
+            overlay.Opacity = opacity;
+        }
+    }
+
     private static MenuFlyoutItem MenuItem(string text, string glyph, Action action)
     {
         var item = new MenuFlyoutItem { Text = text, Icon = new FontIcon { Glyph = glyph } };

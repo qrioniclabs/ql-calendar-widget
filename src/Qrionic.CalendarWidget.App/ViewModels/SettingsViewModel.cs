@@ -82,18 +82,20 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     private readonly SettingsService _settings;
     private readonly CalendarSyncService _sync;
+    private readonly UpdateService _updates;
     private readonly Localizer _loc;
     private readonly Func<DisplayFormatter> _formatter;
     private readonly DispatcherQueue _dispatcher;
     private bool _loading;
 
-    internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
+    internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, UpdateService updates, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
     {
         _settings = settings;
         _sync = sync;
         _loc = loc;
         _formatter = formatter;
         _dispatcher = dispatcher;
+        _updates = updates;
 
         LanguageOptions =
         [
@@ -125,6 +127,8 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
         LoadFromSettings();
         _sync.SnapshotChanged += OnSnapshotChanged;
+        _updates.StateChanged += OnUpdateStateChanged;
+        UpdateUpdateTexts();
     }
 
     public ObservableCollection<SourceItemViewModel> Sources { get; } = [];
@@ -185,7 +189,62 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     internal CalendarSyncService Sync => _sync;
 
-    public void Dispose() => _sync.SnapshotChanged -= OnSnapshotChanged;
+    public void Dispose()
+    {
+        _sync.SnapshotChanged -= OnSnapshotChanged;
+        _updates.StateChanged -= OnUpdateStateChanged;
+    }
+
+    // --- Updates ---
+
+    private readonly Uri? _repository = AppInfo.RepositoryUrl;
+
+    public bool HasRepository => _repository is not null;
+
+    public bool UpdatesSupported => _updates.IsSupported;
+
+    [ObservableProperty]
+    public partial string UpdateStatusText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool CanCheckForUpdates { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsUpdateReady { get; set; }
+
+    [ObservableProperty]
+    public partial bool AutoCheckUpdates { get; set; }
+
+    partial void OnAutoCheckUpdatesChanged(bool value) => Apply(s => s.CheckForUpdates = value);
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private Task CheckForUpdatesAsync() => _updates.CheckAsync(userInitiated: true);
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void RestartToUpdate() => _updates.RestartToApply();
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenRepository() => AppInfo.TryOpenWebLink(_repository);
+
+    private void OnUpdateStateChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(UpdateUpdateTexts);
+
+    private void UpdateUpdateTexts()
+    {
+        var state = _updates.State;
+        var version = _updates.PendingVersion ?? string.Empty;
+        UpdateStatusText = state switch
+        {
+            UpdateState.Unsupported => _loc["Updates_NotInstalled"],
+            UpdateState.Checking => _loc["Updates_Checking"],
+            UpdateState.UpToDate => _loc["Updates_UpToDate"],
+            UpdateState.Downloading => _loc.Format("Updates_Downloading", version, _updates.Progress),
+            UpdateState.ReadyToRestart => _loc.Format("Updates_Ready", version),
+            UpdateState.Failed => _loc["Updates_Failed"],
+            _ => string.Empty,
+        };
+        CanCheckForUpdates = state is UpdateState.Idle or UpdateState.UpToDate or UpdateState.Failed;
+        IsUpdateReady = state == UpdateState.ReadyToRestart;
+    }
 
     /// <summary>Adds or edits a calendar. <paramref name="newUrl"/> <c>null</c> keeps the existing address.</summary>
     internal void SaveSource(Guid? id, string name, string color, Uri? newUrl)
@@ -253,6 +312,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         RefreshMinutes = s.RefreshMinutes;
         ShowPastEvents = s.ShowPastEventsToday;
         Autostart = Services.Autostart.IsEnabled();
+        AutoCheckUpdates = s.CheckForUpdates;
         _loading = false;
         UpdatePreview();
         RebuildSources();

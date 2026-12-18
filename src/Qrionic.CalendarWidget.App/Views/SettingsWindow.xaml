@@ -232,9 +232,28 @@
                             </StackPanel>
                         </StackPanel>
                         <TextBlock Text="{svc:Loc Key=About_License}" TextWrapping="Wrap" />
+                        <HyperlinkButton Content="{svc:Loc Key=About_Repository}" Command="{x:Bind ViewModel.OpenRepositoryCommand}"
+                                         Visibility="{x:Bind ViewModel.HasRepository}" Padding="0" Margin="0,-4,0,0" />
                         <TextBlock Text="{svc:Loc Key=About_Privacy}" TextWrapping="Wrap" />
                         <TextBlock Text="{x:Bind ViewModel.TokenText}" Visibility="{x:Bind ViewModel.HasTokenText}" TextWrapping="Wrap"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontStyle="Italic" />
+                        <!-- Updates -->
+                        <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{svc:Loc Key=Updates_Title}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind ViewModel.UpdateStatusText, Mode=OneWay}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.UpdatesSupported}">
+                                    <Button Content="{svc:Loc Key=Updates_Check}" Command="{x:Bind ViewModel.CheckForUpdatesCommand}"
+                                            IsEnabled="{x:Bind ViewModel.CanCheckForUpdates, Mode=OneWay}" />
+                                    <Button Content="{svc:Loc Key=Updates_Restart}" Command="{x:Bind ViewModel.RestartToUpdateCommand}"
+                                            Style="{StaticResource AccentButtonStyle}" Visibility="{x:Bind ViewModel.IsUpdateReady, Mode=OneWay}" />
+                                </StackPanel>
+                                <ToggleSwitch Header="{svc:Loc Key=Updates_Auto}" IsOn="{x:Bind ViewModel.AutoCheckUpdates, Mode=TwoWay}"
+                                              Visibility="{x:Bind ViewModel.UpdatesSupported}" />
+                            </StackPanel>
+                        </Border>
+
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                             <Button Content="{svc:Loc Key=About_OpenLogs}" Click="OnOpenLogs" />
                             <Button Content="{svc:Loc Key=About_OpenData}" Click="OnOpenData" />

@@ -1,6 +1,7 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Qrionic.CalendarWidget.App.Services;
+using Velopack;
 
 namespace Qrionic.CalendarWidget.App;
 
@@ -10,6 +11,11 @@ public static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        // Velopack install/update/uninstall hooks run (and exit) here, before anything else.
+        VelopackApp.Build()
+            .OnBeforeUninstallFastCallback(_ => RemoveAutostart())
+            .Run();
+
         // Demo mode has its own instance slot so it can run next to the real widget.
         var demo = args.Any(a => string.Equals(a, "--demo", StringComparison.OrdinalIgnoreCase));
         using var instance = SingleInstance.Acquire(demo ? ".demo" : string.Empty);
@@ -28,5 +34,17 @@ public static class Program
             _ = new App(instance, args);
         });
         return 0;
+    }
+
+    private static void RemoveAutostart()
+    {
+        try
+        {
+            Autostart.SetEnabled(false);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
+        {
+            // Uninstall must not fail because of the Run key.
+        }
     }
 }

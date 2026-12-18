@@ -29,24 +29,30 @@ planner sits on a real desk.
   or can be overridden (12/24-hour clock).
 - **Works offline**: the last successful download is kept encrypted on disk.
 - **Private by design**: the calendar address is encrypted with Windows DPAPI. There is no
-  telemetry and no account, and no data leaves your PC except the calendar download itself.
+  telemetry and no account. The only network requests are the calendar downloads and the update
+  check against GitHub Releases (can be turned off).
 
 ## Install
 
-1. Download the latest release `.zip` (or build it yourself, see below) and unpack it anywhere,
-   for example `%LOCALAPPDATA%\Programs\ql Calendar Widget`.
-2. Run `ql-calendar-widget.exe`. Nothing else needs to be installed: the .NET runtime and the
-   Windows App SDK are bundled.
-3. The settings window opens on first start. Click **Add calendar** and paste your calendar's
+1. Download `ql-calendar-widget-win-Setup.exe` from the
+   [latest release](https://github.com/qrioniclabs/ql-calendar-widget/releases/latest) and run it.
+   It installs for your Windows user only (no admin rights) and adds a Start menu entry.
+   Nothing else is needed: the .NET runtime and the Windows App SDK are bundled.
+2. The settings window opens on first start. Click **Add calendar** and paste your calendar's
    address.
+3. Updates are downloaded in the background and installed at the next start (can be turned off
+   in *About*).
+
+Prefer no installation? Use `ql-calendar-widget-win-Portable.zip`, unpack it anywhere and run
+`ql-calendar-widget.exe` (portable copies update themselves too).
 
 > Windows SmartScreen may warn about an unrecognised app because releases are not code-signed
 > yet. Choose *More info → Run anyway* only if you downloaded the file from the official
 > repository.
 
-To uninstall, turn off **Start with Windows** (or right-click the tray icon), exit the app and
-delete the folder. Settings live in `%APPDATA%\qrionic labs\ql Calendar Widget` and the cache
-and logs in `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget`. Delete those folders too if you
+To uninstall, use *Settings → Apps → Installed apps → ql Calendar Widget → Uninstall*; the
+autostart entry is removed too. Settings stay in `%APPDATA%\qrionic labs\ql Calendar Widget`, the
+cache and logs in `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget`. Delete those folders if you
 want nothing left behind.
 
 ### Getting your Google Calendar address
@@ -109,4 +115,4 @@ support its development (a donation link will follow).
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 37 million Claude tokens.<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 47 million Claude tokens.<!-- claude-tokens:end -->

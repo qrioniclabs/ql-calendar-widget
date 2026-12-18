@@ -55,6 +55,8 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
 
     public event EventHandler? SettingsRequested;
 
+    public event EventHandler? ExitRequested;
+
     public ObservableCollection<DayViewModel> Days { get; } = [];
 
     public TypographyViewModel Typography { get; } = new();
@@ -139,6 +141,9 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
 
     [RelayCommand]
     private void OpenSettings() => SettingsRequested?.Invoke(this, EventArgs.Empty);
+
+    [RelayCommand]
+    private void Exit() => ExitRequested?.Invoke(this, EventArgs.Empty);
 
     [RelayCommand]
     private void ToggleLock() => _settings.Update(s => s.Locked = !s.Locked);

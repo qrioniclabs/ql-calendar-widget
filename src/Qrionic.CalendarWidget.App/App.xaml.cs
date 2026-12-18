@@ -36,6 +36,7 @@ public partial class App : Application
     private WidgetViewModel _widgetViewModel = null!;
     private WidgetWindow _widget = null!;
     private TrayIcon? _tray;
+    private UpdateService _updates = null!;
     private SettingsWindow? _settingsWindow;
     private DispatcherQueue _dispatcher = null!;
     private string _lastLanguage = string.Empty;
@@ -95,8 +96,13 @@ public partial class App : Application
             new CalendarCache(cacheDirectory, protector, _loggerFactory.CreateLogger<CalendarCache>()),
             logger: _loggerFactory.CreateLogger<CalendarSyncService>());
 
+        // Updates only for the installed app, never in demo mode.
+        _updates = new UpdateService(_loggerFactory.CreateLogger<UpdateService>(), () => _settings.Current.CheckForUpdates, enabled: !_demo);
+        _updates.ExitRequested += (_, _) => _dispatcher.TryEnqueue(Exit);
+
         _widgetViewModel = new WidgetViewModel(_sync, _settings, Localizer, () => _formatter, _dispatcher, _loggerFactory.CreateLogger<WidgetViewModel>());
         _widgetViewModel.SettingsRequested += (_, _) => OpenSettings();
+        _widgetViewModel.ExitRequested += (_, _) => Exit();
         _widget = new WidgetWindow(_widgetViewModel, _settings, Localizer);
         _widget.ApplySettings();
         _widget.Activate();
@@ -108,6 +114,7 @@ public partial class App : Application
         _sync.Configure(_settings.BuildSourceDefinitions(), TimeSpan.FromMinutes(_settings.Current.RefreshMinutes));
         _widgetViewModel.Start();
         _sync.Start();
+        _updates.Start();
 
         if (!_demo)
         {
@@ -145,7 +152,7 @@ public partial class App : Application
             return;
         }
 
-        var viewModel = new SettingsViewModel(_settings, _sync, Localizer, () => _formatter, _dispatcher);
+        var viewModel = new SettingsViewModel(_settings, _sync, _updates, Localizer, () => _formatter, _dispatcher);
         _settingsWindow = new SettingsWindow(viewModel, _settings, Localizer, page);
         _settingsWindow.ShowWidgetRequested += (_, _) => _widget.ShowTemporarily();
         _settingsWindow.Closed += (s, _) =>
@@ -216,8 +223,12 @@ public partial class App : Application
     {
         var locked = _settings.Current.Locked;
         var autostart = Autostart.IsEnabled();
+        List<TrayMenuItem> update = _updates.State == UpdateState.ReadyToRestart
+            ? [new(Localizer.Format("Tray_RestartToUpdate", _updates.PendingVersion ?? string.Empty), _updates.RestartToApply), TrayMenuItem.Separator]
+            : [];
         return
         [
+            .. update,
             new(Localizer["Tray_ShowWidget"], () => _widget.ShowTemporarily()),
             new(Localizer["Tray_Refresh"], () => _sync.RequestRefresh()),
             new(Localizer["Tray_Settings"], () => OpenSettings()),
@@ -269,6 +280,7 @@ public partial class App : Application
             _widget.CloseForExit();
             _settings.Dispose();
             _tray?.Dispose();
+            _updates.Dispose();
 
             // Stop the sync loop; never block the UI thread for long on shutdown.
             Task.Run(async () => await _sync.DisposeAsync()).Wait(TimeSpan.FromSeconds(3));

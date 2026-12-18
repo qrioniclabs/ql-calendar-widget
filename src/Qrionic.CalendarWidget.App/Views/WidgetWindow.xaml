@@ -24,8 +24,14 @@
             <!-- Timed event: [stripe] [time] [title / meta] -->
             <DataTemplate x:Key="TimedTemplate" x:DataType="vm:EventItemViewModel">
                 <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}"
+                      PointerEntered="OnCardPointerEntered" PointerExited="OnCardPointerExited" PointerCanceled="OnCardPointerExited"
                       Background="{ThemeResource Widget.CardBackgroundBrush}" BorderBrush="{ThemeResource Widget.CardBorderBrush}" BorderThickness="1">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
+                    <Border Tag="hover" Background="{ThemeResource Widget.CardHoverBrush}" Opacity="0">
+                        <Border.OpacityTransition>
+                            <ScalarTransition Duration="0:0:0.12" />
+                        </Border.OpacityTransition>
+                    </Border>
                     <Grid Padding="0,5,10,5" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -51,9 +57,15 @@
 
             <!-- All-day event: compact single line. -->
             <DataTemplate x:Key="AllDayTemplate" x:DataType="vm:EventItemViewModel">
-                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}" MinHeight="24">
+                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}" MinHeight="24"
+                      PointerEntered="OnCardPointerEntered" PointerExited="OnCardPointerExited" PointerCanceled="OnCardPointerExited">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
                     <Border Background="{x:Bind ColorBrush}" Opacity="0.10" />
+                    <Border Tag="hover" Background="{ThemeResource Widget.CardHoverBrush}" Opacity="0">
+                        <Border.OpacityTransition>
+                            <ScalarTransition Duration="0:0:0.12" />
+                        </Border.OpacityTransition>
+                    </Border>
                     <Grid Padding="0,3,8,3" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -70,19 +82,20 @@
                 </Grid>
             </DataTemplate>
 
-            <!-- "Now" marker. -->
+            <!-- "Now" marker: soft line with the time in a small pill in the middle. -->
             <DataTemplate x:Key="NowTemplate" x:DataType="vm:NowMarkerViewModel">
-                <Grid ColumnSpacing="6" Margin="2,0,0,0" Height="14">
+                <Grid ColumnSpacing="6" Height="16" Margin="0,1">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                        <Ellipse Width="7" Height="7" Fill="{ThemeResource Widget.NowBrush}" />
+                    <Rectangle Height="1" Fill="{ThemeResource Widget.NowBrush}" Opacity="{ThemeResource Widget.NowLineOpacity}" VerticalAlignment="Center" />
+                    <Border Grid.Column="1" Background="{ThemeResource Widget.NowPillBrush}" CornerRadius="8" Padding="7,0,7,1" VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind TimeText, Mode=OneWay}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}" FontWeight="SemiBold"
                                    Foreground="{ThemeResource Widget.NowBrush}" />
-                    </StackPanel>
-                    <Rectangle Grid.Column="1" Height="1.5" Fill="{ThemeResource Widget.NowBrush}" VerticalAlignment="Center" Opacity="0.8" />
+                    </Border>
+                    <Rectangle Grid.Column="2" Height="1" Fill="{ThemeResource Widget.NowBrush}" Opacity="{ThemeResource Widget.NowLineOpacity}" VerticalAlignment="Center" />
                 </Grid>
             </DataTemplate>
 
@@ -124,8 +137,8 @@
         </Grid.RowDefinitions>
 
         <!-- Agenda. Bottom padding leaves room for the hover toolbar. -->
-        <ScrollViewer Padding="10,10,12,40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False">
+        <ScrollViewer Padding="10,0,12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False" Margin="0,10,0,40">
                 <ItemsControl.ItemContainerTransitions>
                     <TransitionCollection>
                         <ContentThemeTransition VerticalOffset="8" />
@@ -162,7 +175,8 @@
         <Grid x:Name="Toolbar" VerticalAlignment="Bottom" Height="36" Padding="12,0,4,0" Opacity="0" ColumnSpacing="6"
               Background="{ThemeResource Widget.ToolbarBackgroundBrush}" BorderBrush="{ThemeResource Widget.DividerBrush}" BorderThickness="0,1,0,0"
               PointerPressed="OnDragPointerPressed" PointerMoved="OnDragPointerMoved"
-              PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost">
+              PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost"
+              RightTapped="OnToolbarRightTapped">
             <Grid.OpacityTransition>
                 <ScalarTransition Duration="0:0:0.18" />
             </Grid.OpacityTransition>

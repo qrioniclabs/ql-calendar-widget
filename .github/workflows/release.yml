@@ -1,0 +1,68 @@
+# Builds the installer and update packages (Velopack) and publishes them as a GitHub release.
+# Trigger: push a tag that equals <Version> in Directory.Build.props, e.g.
+#   git tag 2026.12.0 && git push origin 2026.12.0
+name: Release
+
+on:
+  push:
+    tags: ['20*']
+
+permissions:
+  contents: write
+
+env:
+  VPK_VERSION: 1.2.161
+  PACK_ID: ql-calendar-widget
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Check tag matches version
+        shell: pwsh
+        run: |
+          $props = [xml](Get-Content Directory.Build.props)
+          $version = @($props.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
+          if ($version -ne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME does not match <Version>$version</Version> in Directory.Build.props."
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test --project tests/Qrionic.CalendarWidget.Core.Tests -c Release
+
+      - name: Publish (self-contained, win-x64)
+        run: dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
+
+      - name: Install vpk
+        run: dotnet tool install -g vpk --version ${{ env.VPK_VERSION }}
+
+      - name: Download previous release (for delta updates)
+        continue-on-error: true
+        run: vpk download github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir releases
+
+      - name: Pack
+        run: >
+          vpk pack
+          --packId ${{ env.PACK_ID }}
+          --packVersion ${{ env.VERSION }}
+          --packDir publish/win-x64
+          --mainExe ql-calendar-widget.exe
+          --packTitle "ql Calendar Widget"
+          --packAuthors "qrionic labs"
+          --icon assets/app.ico
+          --outputDir releases
+
+      - name: Upload to GitHub Releases
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ($env:VERSION.Contains('-')) { $extra += '--pre' }
+          vpk upload github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} `
+            --outputDir releases --tag $env:VERSION --releaseName "ql Calendar Widget $env:VERSION" --publish @extra

@@ -10,7 +10,8 @@ internal static class AppInfo
     public const string Brand = "qrionic labs";
 
     /// <summary>Public links; <c>null</c> hides the corresponding button until they exist.</summary>
-    public static Uri? RepositoryUrl => null;
+    public static Uri? RepositoryUrl { get; } = new("https://github.com/qrioniclabs/ql-calendar-widget");
+
     public static Uri? SupportUrl => null;
 
     public static string RoamingDirectory { get; } = Path.Combine(

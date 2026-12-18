@@ -47,6 +47,12 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 | Refresh every | 10 minutes | 1–1440 minutes. Also refreshes after the PC wakes from sleep, when the network comes back, and on demand. |
 | Start with Windows | off | Per user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `ql Calendar Widget`). No admin rights needed. |
 
+### About
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Check for updates automatically | on | Installed app only. Checks GitHub Releases shortly after start and every 12 hours, downloads in the background, installs at the next start. *Check for updates* and *Restart now* work regardless. |
+
 The widget's position and size are remembered. **Lock** (widget toolbar or tray menu) prevents
 moving and resizing by accident.
 
@@ -79,6 +85,7 @@ Example (abbreviated):
   "fontScale": 1.0,
   "showPastEventsToday": true,
   "locked": false,
+  "checkForUpdates": true,
   "window": { "x": 1500, "y": 80, "width": 360, "height": 640 },
   "sources": [
     {
