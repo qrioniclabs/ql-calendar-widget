@@ -299,7 +299,8 @@ public sealed partial class WidgetWindow : Window
 
     private void OnEventTapped(object sender, TappedRoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { DataContext: EventItemViewModel item } element)
+        if (sender is not FrameworkElement { DataContext: EventItemViewModel item } element
+            || e.OriginalSource is DependencyObject source && IsInsideButton(source))
         {
             return;
         }
@@ -368,9 +369,65 @@ public sealed partial class WidgetWindow : Window
 
     private static void SetHover(object sender, double opacity)
     {
-        if (sender is Panel panel && panel.Children.OfType<Border>().FirstOrDefault(b => "hover".Equals(b.Tag)) is { } overlay)
+        if (sender is not Panel panel)
         {
-            overlay.Opacity = opacity;
+            return;
+        }
+
+        foreach (var child in panel.Children)
+        {
+            if (child is FrameworkElement { Tag: "hover" or "edit" } element)
+            {
+                element.Opacity = opacity;
+            }
+        }
+    }
+
+    // The day "+" appears while the pointer is anywhere over that day.
+    private void OnDayPointerEntered(object sender, PointerRoutedEventArgs e) => SetDayAddOpacity(sender, 1);
+
+    private void OnDayPointerExited(object sender, PointerRoutedEventArgs e) => SetDayAddOpacity(sender, 0);
+
+    private static void SetDayAddOpacity(object sender, double opacity)
+    {
+        if (sender is DependencyObject root && FindTagged(root, "dayadd", depth: 5) is { } button)
+        {
+            button.Opacity = opacity;
+        }
+    }
+
+    private static FrameworkElement? FindTagged(DependencyObject parent, string tag, int depth)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is FrameworkElement element && tag.Equals(element.Tag))
+            {
+                return element;
+            }
+
+            if (depth > 0 && child is not ItemsControl && FindTagged(child, tag, depth - 1) is { } found)
+            {
+                return found;
+            }
+        }
+
+        return null;
+    }
+
+    private void OnDayAddClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: DayViewModel day })
+        {
+            ViewModel.NewEventOn(day.Date);
+        }
+    }
+
+    private void OnEditClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: EventItemViewModel { WebLink: { } link } })
+        {
+            AppInfo.TryOpenWebLink(link);
         }
     }
 

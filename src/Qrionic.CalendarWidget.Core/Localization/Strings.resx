@@ -140,4 +140,11 @@
   <data name="Updates_Auto" xml:space="preserve"><value>Check for updates automatically</value></data>
   <data name="About_Repository" xml:space="preserve"><value>Source code on GitHub</value></data>
   <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Restart to update to {0}</value></data>
+  <data name="Toolbar_NewEvent" xml:space="preserve"><value>New appointment (opens Google Calendar)</value></data>
+  <data name="Day_Add" xml:space="preserve"><value>New appointment on this day (opens Google Calendar)</value></data>
+  <data name="Card_Edit" xml:space="preserve"><value>Edit in Google Calendar</value></data>
+  <data name="Google_Title" xml:space="preserve"><value>Google account</value></data>
+  <data name="Google_Text" xml:space="preserve"><value>Sign in with Google to create and edit appointments directly in the widget. Until then, new appointments and edits open in Google Calendar in your browser.</value></data>
+  <data name="Google_Connect" xml:space="preserve"><value>Connect Google account</value></data>
+  <data name="Common_ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
 </root>

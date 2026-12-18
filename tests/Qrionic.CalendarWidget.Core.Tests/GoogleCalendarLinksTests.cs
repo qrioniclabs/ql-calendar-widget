@@ -122,6 +122,30 @@ public class GoogleCalendarLinksTests
             "https://calendar.google.com/calendar/r/day/2026/12/18",
             GoogleCalendarLinks.BuildDayLink(new DateOnly(2026, 12, 18), "abc@group.calendar.google.com").AbsoluteUri);
 
+    [Fact]
+    public void Default_slot_is_next_full_hour_today_and_nine_otherwise()
+    {
+        var today = GoogleCalendarLinks.DefaultSlot(DateOnly.FromDateTime(Now), Now); // Now = 13:42
+        var later = GoogleCalendarLinks.DefaultSlot(new DateOnly(2026, 12, 21), Now);
+
+        Assert.Equal((new DateTime(2026, 12, 18, 14, 0, 0), new DateTime(2026, 12, 18, 15, 0, 0)), today);
+        Assert.Equal((new DateTime(2026, 12, 21, 9, 0, 0), new DateTime(2026, 12, 21, 10, 0, 0)), later);
+    }
+
+    [Fact]
+    public void New_event_link_uses_utc_and_account()
+    {
+        var link = GoogleCalendarLinks.BuildNewEventLink(new DateTime(2026, 12, 21, 9, 0, 0), new DateTime(2026, 12, 21, 10, 0, 0), Berlin, "someone@gmail.com");
+
+        Assert.Equal(
+            "https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20261221T080000Z%2F20261221T090000Z&authuser=someone%40gmail.com",
+            link.OriginalString);
+    }
+
+    [Fact]
+    public void Account_is_the_first_personal_calendar() =>
+        Assert.Equal("me@example.org", GoogleCalendarLinks.PickAccount([null, "x@group.calendar.google.com", "me@example.org", "other@gmail.com"]));
+
     private static List<Model.EventOccurrence> Occurrences() =>
         IcsCalendar.Parse(Ics, SourceId).GetOccurrences(Now.Date, Now.Date.AddDays(14), Berlin).ToList();
 

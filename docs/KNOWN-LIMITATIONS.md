@@ -8,8 +8,11 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
   to single events in Google Calendar. Events use their calendar's colour, unless the feed
   carries the standard `COLOR` property (some providers and tools do). Real event colours
   need the Google API, which is planned with sign-in.
-- **Read-only.** Creating, editing, duplicating appointments and reminders need sign-in and are
-  planned.
+- **Read-only.** Creating, editing, duplicating appointments and reminders inside the widget need
+  sign-in and are planned (*Settings → Calendars → Google account*, shown as "coming soon"). Until
+  then, the **+** buttons open Google Calendar's "new event" form for the chosen day in the browser,
+  and the pencil on an appointment opens it there for editing. These buttons only appear for
+  Google calendars.
 - **Google updates the secret address feed with a delay.** It can take from several minutes to a
   few hours for changes to show up, independent of the widget's refresh interval. This is a
   Google-side behaviour.

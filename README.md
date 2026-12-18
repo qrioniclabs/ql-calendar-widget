@@ -18,6 +18,8 @@ planner sits on a real desk.
   `https://` or `webcal://` iCalendar (`.ics`) feed works too: Outlook.com, Nextcloud, iCloud
   public calendars and others.
 - **Right-click an appointment** to open it in Google Calendar, open its link or copy it.
+- **New appointments and edits** open Google Calendar in the browser (with the day already set),
+  until sign-in with Google arrives.
 - **Several calendars**, each with its own colour. Event colours from the feed (the
   `COLOR` property) are respected.
 - **Native Windows 10/11 look**: translucent acrylic glass, light and dark mode follow Windows,
@@ -72,7 +74,9 @@ More in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 | Where | What |
 | --- | --- |
-| Toolbar (hover, bottom) | AI assistant (preview), refresh, lock/unlock position, settings |
+| Toolbar (hover, bottom) | New appointment, AI assistant (preview), refresh, lock/unlock position, settings |
+| **+** on a day heading (hover) | New appointment on that day (opens Google Calendar) |
+| Pencil on an appointment (hover) | Edit it in Google Calendar |
 | Drag toolbar or a day heading | Move the widget (when unlocked). Resize it from the edges. |
 | Click an appointment | Details: time, location, description, link |
 | Right-click an appointment | Open in Google Calendar, open link, copy, details |
@@ -115,4 +119,4 @@ support its development (a donation link will follow).
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 47 million Claude tokens.<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 51 million Claude tokens.<!-- claude-tokens:end -->

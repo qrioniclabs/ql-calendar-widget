@@ -59,6 +59,7 @@ public sealed partial class EventItemViewModel : AgendaItemViewModel
         Description = TextSanitizer.ToPlainText(info.Description);
         Url = info.Url is { Scheme: "https" or "http" } ? info.Url : null;
         WebLink = webLink;
+        EditTooltip = loc["Card_Edit"];
         CalendarName = calendarName;
         ColorHex = info.ColorHex ?? calendarColor;
         ColorBrush = GetBrush(ColorHex);
@@ -97,7 +98,7 @@ public sealed partial class EventItemViewModel : AgendaItemViewModel
         DetailWhen = BuildDetailWhen(occ, formatter, loc);
         Key = $"{occ.Key}|{entry.Part}";
         StaticSignature = string.Join('|', Title, TimeText, MetaText, ColorHex, DayBadge, CalendarName, IsTentative,
-            Location, Description, Url, WebLink, DetailWhen);
+            Location, Description, Url, WebLink, DetailWhen, EditTooltip);
     }
 
     public string Title { get; }
@@ -123,6 +124,11 @@ public sealed partial class EventItemViewModel : AgendaItemViewModel
     public Uri? WebLink { get; }
 
     public string CalendarName { get; }
+
+    /// <summary>The hover pencil opens the event in the provider's web UI (no own editor yet).</summary>
+    public Visibility EditVisibility => WebLink is null ? Visibility.Collapsed : Visibility.Visible;
+
+    public string EditTooltip { get; }
 
     public string ColorHex { get; }
 

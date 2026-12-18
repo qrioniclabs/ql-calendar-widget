@@ -9,7 +9,7 @@ namespace Qrionic.CalendarWidget.App.ViewModels;
 /// <summary>One day block of the agenda: a header line ("Today Fr, 18. Dez.") and its rows.</summary>
 public sealed class DayViewModel
 {
-    public DayViewModel(AgendaDay day, DateOnly today, bool isFirst, DisplayFormatter formatter, IReadOnlyList<AgendaItemViewModel> items, TypographyViewModel typography)
+    public DayViewModel(AgendaDay day, DateOnly today, bool isFirst, DisplayFormatter formatter, IReadOnlyList<AgendaItemViewModel> items, TypographyViewModel typography, string? addTooltip)
     {
         Date = day.Date;
         IsToday = day.IsToday;
@@ -18,7 +18,9 @@ public sealed class DayViewModel
         Items = new ObservableCollection<AgendaItemViewModel>(items);
         Typography = typography;
         DividerVisibility = isFirst ? Visibility.Collapsed : Visibility.Visible;
-        StaticSignature = string.Join('#', Date.DayNumber, IsToday, Title, Subtitle, isFirst);
+        AddTooltip = addTooltip ?? string.Empty;
+        AddVisibility = addTooltip is null ? Visibility.Collapsed : Visibility.Visible;
+        StaticSignature = string.Join('#', Date.DayNumber, IsToday, Title, Subtitle, isFirst, AddTooltip);
     }
 
     public DateOnly Date { get; }
@@ -34,6 +36,11 @@ public sealed class DayViewModel
     public string Subtitle { get; }
 
     public Visibility DividerVisibility { get; }
+
+    /// <summary>The "+" next to the day heading (only when appointments can be created).</summary>
+    public Visibility AddVisibility { get; }
+
+    public string AddTooltip { get; }
 
     public ObservableCollection<AgendaItemViewModel> Items { get; }
 

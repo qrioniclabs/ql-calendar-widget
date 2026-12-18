@@ -19,6 +19,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Right-click menu on appointments: *Open in Google Calendar* (opens the event, or its day for
   invitations imported from other systems), open the event's link, copy, details.
 - AI assistant button in the toolbar with a prompt field (preview: nothing is sent yet).
+- **+** buttons for new appointments: in the toolbar (today, next full hour) and on each day
+  heading on hover (09:00). They open Google Calendar's "new event" form with the date filled in.
+  A pencil on an appointment (on hover) opens it in Google Calendar for editing. Shown only for
+  Google calendars.
+- Settings → Calendars: *Google account* card, marked "coming soon".
 - Settings: hint that changes are saved automatically. After adding a calendar a confirmation
   with *Show widget* appears, and the widget is shown once for the first calendar.
 
@@ -31,6 +36,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - The executable is now `ql-calendar-widget.exe`. Windows shows "ql Calendar Widget" as its
   name. An existing autostart entry is updated automatically on the next start.
 - Demo mode (`--demo`) can run next to the normal instance and never touches the autostart entry.
+- Smaller download: only the WinUI and Foundation parts of the Windows App SDK are shipped
+  (the unused AI/ML runtimes are gone; about 60 MB less).
 
 ### Fixed
 - No more permanently empty strip at the bottom of the agenda (the room for the toolbar is now

@@ -10,6 +10,18 @@
     <Grid x:Name="Root" PointerEntered="OnRootPointerEntered" PointerExited="OnRootPointerExited">
         <Grid.Resources>
 
+            <!-- Tiny icon buttons that appear on hover (day "+", card pencil). -->
+            <Style x:Key="MiniButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="5,3" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Opacity" Value="0" />
+                <Setter Property="Foreground" Value="{ThemeResource Widget.TextSecondaryBrush}" />
+            </Style>
+
             <Style x:Key="ToolbarButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderBrush" Value="Transparent" />
@@ -50,6 +62,14 @@
                                        TextTrimming="CharacterEllipsis" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
                         </StackPanel>
                     </Grid>
+                    <Button Tag="edit" Style="{StaticResource MiniButtonStyle}" Visibility="{x:Bind EditVisibility}" Click="OnEditClick"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3"
+                            ToolTipService.ToolTip="{x:Bind EditTooltip}" AutomationProperties.Name="{x:Bind EditTooltip}">
+                        <Button.OpacityTransition>
+                            <ScalarTransition Duration="0:0:0.12" />
+                        </Button.OpacityTransition>
+                        <FontIcon Glyph="&#xE70F;" FontSize="11" />
+                    </Button>
                     <ProgressBar Value="{x:Bind Progress, Mode=OneWay}" Maximum="1" Visibility="{x:Bind ProgressVisibility, Mode=OneWay}" VerticalAlignment="Bottom"
                                  MinHeight="2" Height="2" Margin="8,0,8,1" Foreground="{x:Bind ColorBrush}" Background="Transparent" />
                 </Grid>
@@ -106,12 +126,13 @@
 
             <!-- One day: header line ("Today  Fr, 18. Dez.") and its rows. The header doubles as drag handle. -->
             <DataTemplate x:Key="DayTemplate" x:DataType="vm:DayViewModel">
-                <StackPanel>
+                <StackPanel Background="Transparent" PointerEntered="OnDayPointerEntered" PointerExited="OnDayPointerExited" PointerCanceled="OnDayPointerExited">
                     <Rectangle Height="1" Fill="{ThemeResource Widget.DividerBrush}" Margin="2,2,2,8" Visibility="{x:Bind DividerVisibility}" />
                     <StackPanel Spacing="4" Margin="0,0,0,8">
-                        <StackPanel Orientation="Horizontal" Spacing="6" Padding="2,0,0,1" Background="Transparent"
-                                    PointerPressed="OnDragPointerPressed" PointerMoved="OnDragPointerMoved"
-                                    PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost">
+                        <Grid Background="Transparent"
+                              PointerPressed="OnDragPointerPressed" PointerMoved="OnDragPointerMoved"
+                              PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost">
+                        <StackPanel Orientation="Horizontal" Spacing="6" Padding="2,0,0,1" VerticalAlignment="Center">
                             <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind TodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
                                        FontWeight="SemiBold" Foreground="{ThemeResource Widget.TodayBrush}" />
                             <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind NotTodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
@@ -119,6 +140,15 @@
                             <TextBlock Text="{x:Bind Subtitle}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
                                        Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
                         </StackPanel>
+                        <Button Tag="dayadd" Style="{StaticResource MiniButtonStyle}" Visibility="{x:Bind AddVisibility}" Click="OnDayAddClick"
+                                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,-3,0,-3"
+                                ToolTipService.ToolTip="{x:Bind AddTooltip}" AutomationProperties.Name="{x:Bind AddTooltip}">
+                            <Button.OpacityTransition>
+                                <ScalarTransition Duration="0:0:0.12" />
+                            </Button.OpacityTransition>
+                            <FontIcon Glyph="&#xE710;" FontSize="11" />
+                        </Button>
+                        </Grid>
                         <ItemsControl ItemsSource="{x:Bind Items}" ItemTemplateSelector="{StaticResource ItemSelector}" IsTabStop="False">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -191,6 +221,11 @@
                            Foreground="{ThemeResource Widget.TextTertiaryBrush}" VerticalAlignment="Center" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
+                <Button Style="{StaticResource ToolbarButtonStyle}" Command="{x:Bind ViewModel.NewEventCommand}"
+                        Visibility="{x:Bind ViewModel.CanCreateEvents, Mode=OneWay}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.NewEventTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.NewEventTooltip, Mode=OneWay}">
+                    <FontIcon Glyph="&#xE710;" FontSize="13" />
+                </Button>
                 <Button x:Name="AiButton" Style="{StaticResource ToolbarButtonStyle}"
                         ToolTipService.ToolTip="{x:Bind ViewModel.AiTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.AiTooltip, Mode=OneWay}">
                     <FontIcon Glyph="&#xE99A;" FontSize="14" />

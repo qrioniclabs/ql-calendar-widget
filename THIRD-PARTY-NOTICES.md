@@ -15,7 +15,7 @@ use under their terms.
 | Microsoft.Extensions.Logging (and its dependencies) | 10.0 | MIT | https://github.com/dotnet/runtime |
 | System.Security.Cryptography.ProtectedData | 10.0 | MIT | https://github.com/dotnet/runtime |
 | .NET runtime (self-contained deployment) | 10.0 | MIT | https://github.com/dotnet/runtime |
-| Windows App SDK / WinUI 3 (incl. its bundled sub-packages) | 2.7.2 | Microsoft Software License Terms (redistributable) | https://github.com/microsoft/WindowsAppSDK |
+| Windows App SDK / WinUI 3 (only the WinUI and Foundation component packages are shipped) | 2.7.2 | Microsoft Software License Terms (redistributable) | https://github.com/microsoft/WindowsAppSDK |
 | Microsoft.Web.WebView2 (dependency of the Windows App SDK) | 1.0.3719.77 | BSD-3-Clause-style Microsoft license | https://aka.ms/webview2 |
 
 **Note on the Windows App SDK:** its source repository is MIT licensed, but the NuGet binaries

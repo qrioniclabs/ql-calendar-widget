@@ -133,6 +133,28 @@
                         <Expander Header="{svc:Loc Key=Calendars_HowTo}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,12,0,0">
                             <TextBlock Text="{svc:Loc Key=Calendars_HowToText}" TextWrapping="Wrap" />
                         </Expander>
+
+                        <!-- Google sign-in (OAuth) is planned; shown disabled so the roadmap is visible. -->
+                        <Border Style="{StaticResource CardStyle}" Margin="0,12,0,0">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="4">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{svc:Loc Key=Google_Title}" FontWeight="SemiBold" />
+                                        <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="8" Padding="7,1" VerticalAlignment="Center">
+                                            <TextBlock Text="{svc:Loc Key=Common_ComingSoon}" FontSize="11"
+                                                       Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{svc:Loc Key=Google_Text}" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="{svc:Loc Key=Google_Connect}" IsEnabled="False" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <!-- Appearance -->

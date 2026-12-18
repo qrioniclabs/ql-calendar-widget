@@ -140,4 +140,11 @@
   <data name="Updates_Auto" xml:space="preserve"><value>Automatisch nach Updates suchen</value></data>
   <data name="About_Repository" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
   <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Neu starten und auf {0} aktualisieren</value></data>
+  <data name="Toolbar_NewEvent" xml:space="preserve"><value>Neuer Termin (öffnet Google Kalender)</value></data>
+  <data name="Day_Add" xml:space="preserve"><value>Neuer Termin an diesem Tag (öffnet Google Kalender)</value></data>
+  <data name="Card_Edit" xml:space="preserve"><value>In Google Kalender bearbeiten</value></data>
+  <data name="Google_Title" xml:space="preserve"><value>Google-Konto</value></data>
+  <data name="Google_Text" xml:space="preserve"><value>Melde dich mit Google an, um Termine direkt im Widget anzulegen und zu bearbeiten. Bis dahin öffnen sich neue Termine und Änderungen in Google Kalender im Browser.</value></data>
+  <data name="Google_Connect" xml:space="preserve"><value>Google-Konto verbinden</value></data>
+  <data name="Common_ComingSoon" xml:space="preserve"><value>Demnächst</value></data>
 </root>

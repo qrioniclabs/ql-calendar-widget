@@ -69,6 +69,15 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     public partial string AiTooltip { get; set; } = string.Empty;
 
     [ObservableProperty]
+    public partial string NewEventTooltip { get; set; } = string.Empty;
+
+    /// <summary>True when at least one Google calendar is configured (new appointments open there).</summary>
+    [ObservableProperty]
+    public partial bool CanCreateEvents { get; set; }
+
+    private string? _newEventAccount;
+
+    [ObservableProperty]
     public partial string StatusText { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -143,6 +152,21 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     private void OpenSettings() => SettingsRequested?.Invoke(this, EventArgs.Empty);
 
     [RelayCommand]
+    private void NewEvent() => NewEventOn(DateOnly.FromDateTime(DateTime.Now));
+
+    /// <summary>Opens the provider's "new appointment" form for <paramref name="date"/>.</summary>
+    public void NewEventOn(DateOnly date)
+    {
+        if (!CanCreateEvents)
+        {
+            return;
+        }
+
+        var (start, end) = GoogleCalendarLinks.DefaultSlot(date, DateTime.Now);
+        AppInfo.TryOpenWebLink(GoogleCalendarLinks.BuildNewEventLink(start, end, TimeZoneInfo.Local, _newEventAccount));
+    }
+
+    [RelayCommand]
     private void Exit() => ExitRequested?.Invoke(this, EventArgs.Empty);
 
     [RelayCommand]
@@ -213,6 +237,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         RefreshTooltip = _loc["Toolbar_Refresh"];
         SettingsTooltip = _loc["Toolbar_Settings"];
         AiTooltip = _loc["Toolbar_Ai"];
+        NewEventTooltip = _loc["Toolbar_NewEvent"];
         SetupTitle = _loc["Agenda_Setup_Title"];
         SetupText = _loc["Agenda_Setup_Text"];
         SetupButtonText = _loc["Agenda_Setup_Button"];
@@ -244,6 +269,10 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
             _expandedWindow = window;
             _expandedZone = zone.Id;
         }
+
+        var calendarIds = snapshot.Sources.Where(s => s.Source.Enabled).Select(s => GetGoogleCalendarId(s.Source)).ToList();
+        CanCreateEvents = calendarIds.Any(id => id is not null);
+        _newEventAccount = GoogleCalendarLinks.PickAccount(calendarIds);
 
         var days = AgendaBuilder.Build(_occurrences, now, options);
         var today = DateOnly.FromDateTime(now);
@@ -288,7 +317,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
             items.Add(new NowMarkerViewModel(Typography, formatter.FormatTime(now)));
         }
 
-        return new DayViewModel(day, today, isFirst, formatter, items, Typography);
+        return new DayViewModel(day, today, isFirst, formatter, items, Typography, CanCreateEvents ? _loc["Day_Add"] : null);
     }
 
     private EventItemViewModel CreateItem(AgendaEntry entry, SyncSnapshot snapshot, DisplayFormatter formatter)

@@ -11,8 +11,10 @@ namespace Qrionic.CalendarWidget.App.Services;
 /// </summary>
 internal static class DemoMode
 {
-    public const string PersonalUrl = "https://demo.invalid/personal.ics";
-    public const string WorkUrl = "https://demo.invalid/work.ics";
+    // Shaped like Google "secret address" feeds so demo mode also exercises the Google links and
+    // the "+" buttons. Requests never leave the process (see DemoHandler).
+    public const string PersonalUrl = "https://calendar.google.com/calendar/ical/demo%40example.com/private-demo/basic.ics";
+    public const string WorkUrl = "https://calendar.google.com/calendar/ical/demo-work%40group.calendar.google.com/private-demo/basic.ics";
 
     public static string Directory { get; } = Path.Combine(AppInfo.LocalDirectory, "demo");
 
@@ -23,12 +25,10 @@ internal static class DemoMode
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var path = request.RequestUri?.AbsolutePath ?? string.Empty;
-            string? body = path switch
-            {
-                "/personal.ics" => Personal(),
-                "/work.ics" => Work(),
-                _ => null,
-            };
+            string? body =
+                path.Contains("demo-work", StringComparison.Ordinal) || path.EndsWith("/work.ics", StringComparison.Ordinal) ? Work()
+                : path.Contains("demo%40", StringComparison.Ordinal) || path.EndsWith("/personal.ics", StringComparison.Ordinal) ? Personal()
+                : null;
 
             var response = body is null
                 ? new HttpResponseMessage(HttpStatusCode.NotFound)

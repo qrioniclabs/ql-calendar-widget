@@ -67,6 +67,50 @@ public static class GoogleCalendarLinks
         return new Uri($"https://calendar.google.com/calendar/event?eid={eid}{AuthUserQuery(calendarId, '&')}");
     }
 
+    /// <summary>
+    /// Default time slot for a new appointment on <paramref name="date"/>: the next full hour
+    /// today, 09:00 on other days; one hour long.
+    /// </summary>
+    public static (DateTime Start, DateTime End) DefaultSlot(DateOnly date, DateTime now)
+    {
+        var start = date == DateOnly.FromDateTime(now)
+            ? now.Date.AddHours(now.Hour + 1)
+            : date.ToDateTime(new TimeOnly(9, 0));
+        return (start, start.AddHours(1));
+    }
+
+    /// <summary>
+    /// Opens Google Calendar's "new event" form pre-filled with the given time (wall clock in
+    /// <paramref name="timeZone"/>; sent as UTC so Google shows it correctly in any account time
+    /// zone). <paramref name="accountId"/> picks the signed-in account when several are open.
+    /// </summary>
+    public static Uri BuildNewEventLink(DateTime start, DateTime end, TimeZoneInfo timeZone, string? accountId = null)
+    {
+        ArgumentNullException.ThrowIfNull(timeZone);
+        var startUtc = ToUtc(start, timeZone);
+        var endUtc = ToUtc(end > start ? end : start.AddHours(1), timeZone);
+        return new Uri(string.Create(CultureInfo.InvariantCulture,
+            $"https://calendar.google.com/calendar/render?action=TEMPLATE&dates={startUtc:yyyyMMdd'T'HHmmss'Z'}%2F{endUtc:yyyyMMdd'T'HHmmss'Z'}{AuthUserQuery(accountId, '&')}"));
+    }
+
+    /// <summary>
+    /// The account to use for links that are not tied to one event: the first personal calendar
+    /// id (an account address) among <paramref name="calendarIds"/>.
+    /// </summary>
+    public static string? PickAccount(IEnumerable<string?> calendarIds) =>
+        calendarIds.FirstOrDefault(id => id is not null && !id.EndsWith(".calendar.google.com", StringComparison.OrdinalIgnoreCase));
+
+    private static DateTime ToUtc(DateTime wallClock, TimeZoneInfo tz)
+    {
+        var unspecified = DateTime.SpecifyKind(wallClock, DateTimeKind.Unspecified);
+        if (tz.IsInvalidTime(unspecified))
+        {
+            unspecified = unspecified.AddHours(1); // inside a DST gap
+        }
+
+        return TimeZoneInfo.ConvertTimeToUtc(unspecified, tz);
+    }
+
     /// <summary>Link to the day view of Google Calendar.</summary>
     public static Uri BuildDayLink(DateOnly date, string? calendarId = null) =>
         new(string.Create(CultureInfo.InvariantCulture,
