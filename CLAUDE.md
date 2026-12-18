@@ -22,7 +22,7 @@ dotnet run tools/count-claude-tokens.cs                            # update toke
 dotnet run tools/generate-icon.cs                                  # regenerate icon/logos
 ```
 
-To stop a test instance: `Get-Process QlCalendarWidget | Where-Object Path -like "$PWD\*" | Stop-Process` (from the repo root).
+To stop a test instance: `Get-Process ql-calendar-widget | Where-Object Path -like "$PWD\*" | Stop-Process` (from the repo root).
 A second start of the exe only signals the running instance, which opens its settings.
 
 ## Architecture rules

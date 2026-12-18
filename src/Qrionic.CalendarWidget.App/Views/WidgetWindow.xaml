@@ -23,10 +23,10 @@
 
             <!-- Timed event: [stripe] [time] [title / meta] -->
             <DataTemplate x:Key="TimedTemplate" x:DataType="vm:EventItemViewModel">
-                <Grid Opacity="{x:Bind ItemOpacity}" Tapped="OnEventTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}"
+                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}"
                       Background="{ThemeResource Widget.CardBackgroundBrush}" BorderBrush="{ThemeResource Widget.CardBorderBrush}" BorderThickness="1">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
-                    <Grid Padding="0,6,10,6" ColumnSpacing="8">
+                    <Grid Padding="0,5,10,5" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -44,17 +44,17 @@
                                        TextTrimming="CharacterEllipsis" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
                         </StackPanel>
                     </Grid>
-                    <ProgressBar Value="{x:Bind Progress}" Maximum="1" Visibility="{x:Bind ProgressVisibility}" VerticalAlignment="Bottom"
+                    <ProgressBar Value="{x:Bind Progress, Mode=OneWay}" Maximum="1" Visibility="{x:Bind ProgressVisibility, Mode=OneWay}" VerticalAlignment="Bottom"
                                  MinHeight="2" Height="2" Margin="8,0,8,1" Foreground="{x:Bind ColorBrush}" Background="Transparent" />
                 </Grid>
             </DataTemplate>
 
             <!-- All-day event: compact single line. -->
             <DataTemplate x:Key="AllDayTemplate" x:DataType="vm:EventItemViewModel">
-                <Grid Opacity="{x:Bind ItemOpacity}" Tapped="OnEventTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}" MinHeight="26">
+                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}" MinHeight="24">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
                     <Border Background="{x:Bind ColorBrush}" Opacity="0.10" />
-                    <Grid Padding="0,4,8,4" ColumnSpacing="8">
+                    <Grid Padding="0,3,8,3" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
@@ -79,7 +79,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                         <Ellipse Width="7" Height="7" Fill="{ThemeResource Widget.NowBrush}" />
-                        <TextBlock Text="{x:Bind TimeText}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}" FontWeight="SemiBold"
+                        <TextBlock Text="{x:Bind TimeText, Mode=OneWay}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}" FontWeight="SemiBold"
                                    Foreground="{ThemeResource Widget.NowBrush}" />
                     </StackPanel>
                     <Rectangle Grid.Column="1" Height="1.5" Fill="{ThemeResource Widget.NowBrush}" VerticalAlignment="Center" Opacity="0.8" />
@@ -91,77 +91,115 @@
                 AllDayTemplate="{StaticResource AllDayTemplate}"
                 NowTemplate="{StaticResource NowTemplate}" />
 
-            <!-- One day: date tile on the left, label + rows on the right. -->
+            <!-- One day: header line ("Today  Fr, 18. Dez.") and its rows. The header doubles as drag handle. -->
             <DataTemplate x:Key="DayTemplate" x:DataType="vm:DayViewModel">
                 <StackPanel>
-                    <Rectangle Height="1" Fill="{ThemeResource Widget.DividerBrush}" Margin="4,2,4,10" Visibility="{x:Bind DividerVisibility}" />
-                    <Grid ColumnSpacing="10" Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Date tile -->
-                        <Grid Width="{x:Bind Typography.DateColumnWidth, Mode=OneWay}" VerticalAlignment="Top">
-                            <Border Visibility="{x:Bind TodayVisibility}" Background="{ThemeResource Widget.TodayBrush}" CornerRadius="8" Padding="0,3,0,4">
-                                <StackPanel>
-                                    <TextBlock Text="{x:Bind DayNumber}" FontFamily="{StaticResource Widget.DisplayFontFamily}" HorizontalAlignment="Center"
-                                               FontSize="{x:Bind Typography.DayNumberSize, Mode=OneWay}" FontWeight="SemiBold" LineHeight="0"
-                                               Foreground="{ThemeResource Widget.TodayForegroundBrush}" />
-                                    <TextBlock Text="{x:Bind MonthShort}" HorizontalAlignment="Center" FontWeight="SemiBold" CharacterSpacing="40"
-                                               FontSize="{x:Bind Typography.DayCaptionSize, Mode=OneWay}" Foreground="{ThemeResource Widget.TodayForegroundBrush}" />
-                                </StackPanel>
-                            </Border>
-                            <StackPanel Visibility="{x:Bind NotTodayVisibility}" Padding="0,3,0,4">
-                                <TextBlock Text="{x:Bind DayNumber}" FontFamily="{StaticResource Widget.DisplayFontFamily}" HorizontalAlignment="Center"
-                                           FontSize="{x:Bind Typography.DayNumberSize, Mode=OneWay}" FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
-                                <TextBlock Text="{x:Bind MonthShort}" HorizontalAlignment="Center" FontWeight="SemiBold" CharacterSpacing="40"
-                                           FontSize="{x:Bind Typography.DayCaptionSize, Mode=OneWay}" Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
-                            </StackPanel>
-                        </Grid>
-
-                        <StackPanel Grid.Column="1" Spacing="5">
-                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="2,2,0,1">
-                                <TextBlock Text="{x:Bind Title}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}" FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
-                                <TextBlock Text="{x:Bind Subtitle}" Visibility="{x:Bind HasSubtitle}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
-                                           Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
-                            </StackPanel>
-                            <ItemsControl ItemsSource="{x:Bind Items}" ItemTemplateSelector="{StaticResource ItemSelector}" IsTabStop="False">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Spacing="4" />
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                            </ItemsControl>
+                    <Rectangle Height="1" Fill="{ThemeResource Widget.DividerBrush}" Margin="2,2,2,8" Visibility="{x:Bind DividerVisibility}" />
+                    <StackPanel Spacing="4" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal" Spacing="6" Padding="2,0,0,1" Background="Transparent"
+                                    PointerPressed="OnDragPointerPressed" PointerMoved="OnDragPointerMoved"
+                                    PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost">
+                            <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind TodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
+                                       FontWeight="SemiBold" Foreground="{ThemeResource Widget.TodayBrush}" />
+                            <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind NotTodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
+                                       FontWeight="SemiBold" Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
+                            <TextBlock Text="{x:Bind Subtitle}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
+                                       Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
                         </StackPanel>
-                    </Grid>
+                        <ItemsControl ItemsSource="{x:Bind Items}" ItemTemplateSelector="{StaticResource ItemSelector}" IsTabStop="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Spacing="4" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
                 </StackPanel>
             </DataTemplate>
         </Grid.Resources>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Header: drag handle + toolbar (toolbar fades in on hover). -->
-        <Grid x:Name="HeaderBar" Padding="16,10,8,6" Background="Transparent"
-              PointerPressed="OnHeaderPointerPressed" PointerMoved="OnHeaderPointerMoved"
-              PointerReleased="OnHeaderPointerReleased" PointerCaptureLost="OnHeaderPointerCaptureLost">
-            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <TextBlock Text="{x:Bind ViewModel.HeaderTitle, Mode=OneWay}" FontFamily="{StaticResource Widget.DisplayFontFamily}"
-                           FontSize="{x:Bind ViewModel.Typography.HeaderSize, Mode=OneWay}" FontWeight="SemiBold"
-                           Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
+        <!-- Agenda. Bottom padding leaves room for the hover toolbar. -->
+        <ScrollViewer Padding="10,10,12,40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False">
+                <ItemsControl.ItemContainerTransitions>
+                    <TransitionCollection>
+                        <ContentThemeTransition VerticalOffset="8" />
+                    </TransitionCollection>
+                </ItemsControl.ItemContainerTransitions>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- First run: no calendar configured. -->
+        <StackPanel Spacing="10" VerticalAlignment="Center" Padding="28" Visibility="{x:Bind ViewModel.NeedsSetup, Mode=OneWay}">
+            <FontIcon Glyph="&#xE787;" FontSize="32" Foreground="{ThemeResource Widget.TodayBrush}" HorizontalAlignment="Center" />
+            <TextBlock Text="{x:Bind ViewModel.SetupTitle, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
+                       Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.SetupText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
+                       Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+            <Button Content="{x:Bind ViewModel.SetupButtonText, Mode=OneWay}" Command="{x:Bind ViewModel.OpenSettingsCommand}"
+                    Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <!-- First sync in progress. -->
+        <StackPanel Spacing="12" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}">
+            <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" HorizontalAlignment="Center" />
+            <TextBlock Text="{x:Bind ViewModel.LoadingText, Mode=OneWay}" HorizontalAlignment="Center" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Nothing scheduled. -->
+        <StackPanel Spacing="10" VerticalAlignment="Center" Padding="28" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
+            <FontIcon Glyph="&#xE8F4;" FontSize="28" Foreground="{ThemeResource Widget.TextTertiaryBrush}" HorizontalAlignment="Center" />
+            <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
+                       Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Toolbar: fades in on hover; its empty area is the drag handle. -->
+        <Grid x:Name="Toolbar" VerticalAlignment="Bottom" Height="36" Padding="12,0,4,0" Opacity="0" ColumnSpacing="6"
+              Background="{ThemeResource Widget.ToolbarBackgroundBrush}" BorderBrush="{ThemeResource Widget.DividerBrush}" BorderThickness="0,1,0,0"
+              PointerPressed="OnDragPointerPressed" PointerMoved="OnDragPointerMoved"
+              PointerReleased="OnDragPointerReleased" PointerCaptureLost="OnDragPointerCaptureLost">
+            <Grid.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.18" />
+            </Grid.OpacityTransition>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                 <ProgressRing IsActive="{x:Bind ViewModel.IsSyncing, Mode=OneWay}" Width="12" Height="12" MinWidth="12" MinHeight="12"
                               Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.FooterText, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis"
+                           Foreground="{ThemeResource Widget.TextTertiaryBrush}" VerticalAlignment="Center" />
             </StackPanel>
-            <StackPanel x:Name="Toolbar" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="0" Opacity="0">
-                <StackPanel.OpacityTransition>
-                    <ScalarTransition Duration="0:0:0.18" />
-                </StackPanel.OpacityTransition>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
+                <Button x:Name="AiButton" Style="{StaticResource ToolbarButtonStyle}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.AiTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.AiTooltip, Mode=OneWay}">
+                    <FontIcon Glyph="&#xE99A;" FontSize="14" />
+                    <Button.Flyout>
+                        <Flyout x:Name="AiFlyout" Placement="TopEdgeAlignedRight" Opening="OnAiFlyoutOpening">
+                            <StackPanel Width="290" Spacing="10">
+                                <TextBlock x:Name="AiTitle" FontWeight="SemiBold" />
+                                <Grid ColumnSpacing="6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="AiPrompt" MaxLength="500" TextWrapping="Wrap" KeyDown="OnAiPromptKeyDown" />
+                                    <Button x:Name="AiSend" Grid.Column="1" Style="{StaticResource AccentButtonStyle}" Click="OnAiSend" VerticalAlignment="Top">
+                                        <FontIcon Glyph="&#xE724;" FontSize="14" />
+                                    </Button>
+                                </Grid>
+                                <TextBlock x:Name="AiNotice" Visibility="Collapsed" TextWrapping="Wrap" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
                 <Button Style="{StaticResource ToolbarButtonStyle}" Command="{x:Bind ViewModel.RefreshCommand}"
                         ToolTipService.ToolTip="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.RefreshTooltip, Mode=OneWay}">
                     <FontIcon Glyph="&#xE72C;" FontSize="13" />
@@ -177,43 +215,8 @@
             </StackPanel>
         </Grid>
 
-        <!-- Agenda -->
-        <ScrollViewer Grid.Row="1" Padding="10,2,12,10" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False">
-                <ItemsControl.ItemContainerTransitions>
-                    <TransitionCollection>
-                        <ContentThemeTransition VerticalOffset="8" />
-                    </TransitionCollection>
-                </ItemsControl.ItemContainerTransitions>
-            </ItemsControl>
-        </ScrollViewer>
-
-        <!-- First run: no calendar configured. -->
-        <StackPanel Grid.Row="1" Spacing="10" VerticalAlignment="Center" Padding="28" Visibility="{x:Bind ViewModel.NeedsSetup, Mode=OneWay}">
-            <FontIcon Glyph="&#xE787;" FontSize="32" Foreground="{ThemeResource Widget.TodayBrush}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Bind ViewModel.SetupTitle, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"
-                       Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
-            <TextBlock Text="{x:Bind ViewModel.SetupText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
-                       Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
-            <Button Content="{x:Bind ViewModel.SetupButtonText, Mode=OneWay}" Command="{x:Bind ViewModel.OpenSettingsCommand}"
-                    Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Margin="0,6,0,0" />
-        </StackPanel>
-
-        <!-- First sync in progress. -->
-        <StackPanel Grid.Row="1" Spacing="12" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}">
-            <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Bind ViewModel.LoadingText, Mode=OneWay}" HorizontalAlignment="Center" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
-        </StackPanel>
-
-        <!-- Nothing scheduled. -->
-        <StackPanel Grid.Row="1" Spacing="10" VerticalAlignment="Center" Padding="28" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
-            <FontIcon Glyph="&#xE8F4;" FontSize="28" Foreground="{ThemeResource Widget.TextTertiaryBrush}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
-                       Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
-        </StackPanel>
-
         <!-- Sync problems / offline. -->
-        <Grid Grid.Row="2" Padding="14,6,14,8" ColumnSpacing="8" Visibility="{x:Bind ViewModel.HasStatus, Mode=OneWay}">
+        <Grid Grid.Row="1" Padding="14,6,14,8" ColumnSpacing="8" Visibility="{x:Bind ViewModel.HasStatus, Mode=OneWay}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />

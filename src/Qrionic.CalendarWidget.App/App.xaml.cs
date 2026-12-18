@@ -109,7 +109,11 @@ public partial class App : Application
         _widgetViewModel.Start();
         _sync.Start();
 
-        TryRepairAutostart();
+        if (!_demo)
+        {
+            // Never let a demo/dev run redirect the user's autostart entry to itself.
+            TryRepairAutostart();
+        }
 
         if (_settings.WasReset)
         {
@@ -123,6 +127,7 @@ public partial class App : Application
 
         if (_raiseOnStart)
         {
+            _widget.KeepToolbarVisible = true;
             _widget.ShowTemporarily();
         }
     }
@@ -142,6 +147,7 @@ public partial class App : Application
 
         var viewModel = new SettingsViewModel(_settings, _sync, Localizer, () => _formatter, _dispatcher);
         _settingsWindow = new SettingsWindow(viewModel, _settings, Localizer, page);
+        _settingsWindow.ShowWidgetRequested += (_, _) => _widget.ShowTemporarily();
         _settingsWindow.Closed += (s, _) =>
         {
             if (ReferenceEquals(_settingsWindow, s))

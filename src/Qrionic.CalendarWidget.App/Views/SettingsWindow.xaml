@@ -59,6 +59,15 @@
                 </NavigationViewItem>
             </NavigationView.MenuItems>
 
+            <!-- Like Windows Settings: no save button, every change applies immediately. -->
+            <NavigationView.PaneFooter>
+                <StackPanel Orientation="Horizontal" Spacing="8" Padding="16,0,12,14">
+                    <FontIcon Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                    <TextBlock Text="{svc:Loc Key=Settings_AutoSave}" TextWrapping="Wrap" MaxWidth="170" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </NavigationView.PaneFooter>
+
             <ScrollViewer Padding="32,28,32,32">
                 <Grid MaxWidth="760" HorizontalAlignment="Stretch">
 
@@ -66,6 +75,13 @@
                     <StackPanel x:Name="CalendarsPage" Spacing="12">
                         <TextBlock Text="{svc:Loc Key=Nav_Calendars}" Style="{StaticResource PageTitleStyle}" />
                         <TextBlock Text="{svc:Loc Key=Calendars_Description}" Style="{StaticResource HintStyle}" FontSize="13" />
+
+                        <InfoBar x:Name="AddedInfo" Severity="Success" IsOpen="False" Title="{svc:Loc Key=Calendars_AddedTitle}"
+                                 Message="{svc:Loc Key=Calendars_AddedText}">
+                            <InfoBar.ActionButton>
+                                <Button Content="{svc:Loc Key=Tray_ShowWidget}" Click="OnShowWidget" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
 
                         <TextBlock Text="{svc:Loc Key=Calendars_Empty}" Visibility="{x:Bind ViewModel.HasNoSources, Mode=OneWay}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,8" />

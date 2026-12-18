@@ -2,6 +2,7 @@ using Microsoft.UI;
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
@@ -18,8 +19,8 @@ using Windows.UI;
 namespace Qrionic.CalendarWidget.App.Views;
 
 /// <summary>
-/// The desktop widget: borderless, acrylic, pinned to the desktop layer, movable via its header
-/// and resizable at its edges unless locked.
+/// The desktop widget: borderless, acrylic, pinned to the desktop layer, movable via the toolbar
+/// and the day headers, and resizable at its edges unless locked.
 /// </summary>
 public sealed partial class WidgetWindow : Window
 {
@@ -34,6 +35,8 @@ public sealed partial class WidgetWindow : Window
     private readonly DispatcherTimerLike _placementDebounce;
 
     private bool _dragging;
+    private UIElement? _dragElement;
+    private bool _keepToolbarVisible;
     private Win32.POINT _dragStartCursor;
     private PointInt32 _dragStartWindow;
     private bool _allowClose;
@@ -203,27 +206,38 @@ public sealed partial class WidgetWindow : Window
         }
     }
 
+    /// <summary>Screenshot aid (<c>--raise</c>): keeps the hover toolbar visible.</summary>
+    internal bool KeepToolbarVisible
+    {
+        get => _keepToolbarVisible;
+        set
+        {
+            _keepToolbarVisible = value;
+            Toolbar.Opacity = value ? 1 : 0;
+        }
+    }
+
     private void OnRootPointerEntered(object sender, PointerRoutedEventArgs e) => Toolbar.Opacity = 1;
 
     private void OnRootPointerExited(object sender, PointerRoutedEventArgs e)
     {
-        if (!ViewModel.NeedsSetup)
+        if (!ViewModel.NeedsSetup && !_keepToolbarVisible)
         {
             Toolbar.Opacity = 0;
         }
     }
 
-    // --- Dragging via the header (physical pixels, DPI-independent) ---
+    // --- Dragging via toolbar and day headers (physical pixels, DPI-independent) ---
 
-    private void OnHeaderPointerPressed(object sender, PointerRoutedEventArgs e)
+    private void OnDragPointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (_settings.Current.Locked || e.Pointer.PointerDeviceType != PointerDeviceType.Mouse && e.Pointer.PointerDeviceType != PointerDeviceType.Pen
-            && e.Pointer.PointerDeviceType != PointerDeviceType.Touch)
+        if (sender is not UIElement element || _settings.Current.Locked
+            || e.Pointer.PointerDeviceType is not (PointerDeviceType.Mouse or PointerDeviceType.Pen or PointerDeviceType.Touch))
         {
             return;
         }
 
-        var point = e.GetCurrentPoint(HeaderBar);
+        var point = e.GetCurrentPoint(element);
         if (!point.Properties.IsLeftButtonPressed || e.OriginalSource is DependencyObject source && IsInsideButton(source))
         {
             return;
@@ -232,13 +246,15 @@ public sealed partial class WidgetWindow : Window
         if (Win32.GetCursorPos(out _dragStartCursor))
         {
             _dragStartWindow = AppWindow.Position;
-            _dragging = HeaderBar.CapturePointer(e.Pointer);
+            _dragging = element.CapturePointer(e.Pointer);
+            _dragElement = _dragging ? element : null;
+            e.Handled = _dragging;
         }
     }
 
-    private void OnHeaderPointerMoved(object sender, PointerRoutedEventArgs e)
+    private void OnDragPointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (_dragging && Win32.GetCursorPos(out var cursor))
+        if (_dragging && ReferenceEquals(sender, _dragElement) && Win32.GetCursorPos(out var cursor))
         {
             AppWindow.Move(new PointInt32(
                 _dragStartWindow.X + cursor.X - _dragStartCursor.X,
@@ -246,17 +262,25 @@ public sealed partial class WidgetWindow : Window
         }
     }
 
-    private void OnHeaderPointerReleased(object sender, PointerRoutedEventArgs e)
+    private void OnDragPointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        if (_dragging)
+        if (_dragging && ReferenceEquals(sender, _dragElement))
         {
             _dragging = false;
-            HeaderBar.ReleasePointerCapture(e.Pointer);
+            _dragElement?.ReleasePointerCapture(e.Pointer);
+            _dragElement = null;
             _placementDebounce.Restart();
         }
     }
 
-    private void OnHeaderPointerCaptureLost(object sender, PointerRoutedEventArgs e) => _dragging = false;
+    private void OnDragPointerCaptureLost(object sender, PointerRoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, _dragElement))
+        {
+            _dragging = false;
+            _dragElement = null;
+        }
+    }
 
     private static bool IsInsideButton(DependencyObject element)
     {
@@ -280,14 +304,54 @@ public sealed partial class WidgetWindow : Window
             return;
         }
 
-        var flyout = new Flyout
-        {
-            Content = BuildDetails(item),
-            Placement = FlyoutPlacementMode.Bottom,
-        };
-        flyout.ShowAt(element);
+        ShowDetails(item, element);
         e.Handled = true;
     }
+
+    private void OnEventRightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: EventItemViewModel item } element)
+        {
+            return;
+        }
+
+        var menu = new MenuFlyout();
+        if (item.WebLink is { } webLink)
+        {
+            menu.Items.Add(MenuItem(_loc["Menu_OpenInGoogle"], "\uE774", () => AppInfo.TryOpenWebLink(webLink)));
+        }
+
+        if (item.Url is { } url)
+        {
+            menu.Items.Add(MenuItem($"{_loc["Details_OpenLink"]} ({url.IdnHost})", "\uE71B", () => AppInfo.TryOpenWebLink(url)));
+        }
+
+        if (menu.Items.Count > 0)
+        {
+            menu.Items.Add(new MenuFlyoutSeparator());
+        }
+
+        menu.Items.Add(MenuItem(_loc["Menu_Copy"], "\uE8C8", () =>
+        {
+            var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            package.SetText(item.ToClipboardText());
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+        }));
+        menu.Items.Add(MenuItem(_loc["Menu_Details"], "\uE946", () => ShowDetails(item, element)));
+
+        menu.ShowAt(element, e.GetPosition(element));
+        e.Handled = true;
+    }
+
+    private static MenuFlyoutItem MenuItem(string text, string glyph, Action action)
+    {
+        var item = new MenuFlyoutItem { Text = text, Icon = new FontIcon { Glyph = glyph } };
+        item.Click += (_, _) => action();
+        return item;
+    }
+
+    private void ShowDetails(EventItemViewModel item, FrameworkElement anchor) =>
+        new Flyout { Content = BuildDetails(item), Placement = FlyoutPlacementMode.Bottom }.ShowAt(anchor);
 
     private StackPanel BuildDetails(EventItemViewModel item)
     {
@@ -325,6 +389,13 @@ public sealed partial class WidgetWindow : Window
             });
         }
 
+        if (item.WebLink is { } webLink)
+        {
+            var google = new HyperlinkButton { Content = _loc["Menu_OpenInGoogle"], Padding = new Thickness(0) };
+            google.Click += (_, _) => AppInfo.TryOpenWebLink(webLink);
+            panel.Children.Add(google);
+        }
+
         if (item.Url is { } url)
         {
             // Show the target host so links from shared invitations cannot hide where they lead.
@@ -335,6 +406,39 @@ public sealed partial class WidgetWindow : Window
         }
 
         return panel;
+    }
+
+    // --- AI prompt (UI only; the assistant itself is not implemented yet) ---
+
+    private void OnAiFlyoutOpening(object sender, object e)
+    {
+        AiTitle.Text = _loc["Ai_Title"];
+        AiPrompt.PlaceholderText = _loc["Ai_Placeholder"];
+        ToolTipService.SetToolTip(AiSend, _loc["Ai_Send"]);
+        AutomationProperties.SetName(AiSend, _loc["Ai_Send"]);
+        AutomationProperties.SetName(AiPrompt, _loc["Ai_Title"]);
+        AiNotice.Visibility = Visibility.Collapsed;
+        AiPrompt.Text = string.Empty;
+    }
+
+    private void OnAiPromptKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Enter)
+        {
+            OnAiSend(sender, new RoutedEventArgs());
+            e.Handled = true;
+        }
+    }
+
+    private void OnAiSend(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(AiPrompt.Text))
+        {
+            return;
+        }
+
+        AiNotice.Text = _loc["Ai_ComingSoon"];
+        AiNotice.Visibility = Visibility.Visible;
     }
 
     private static StackPanel DetailRow(string glyph, string text, bool selectable = false)

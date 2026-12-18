@@ -18,6 +18,13 @@ public sealed record EventOccurrence
     /// <summary>Exclusive end (wall clock, display time zone). Never earlier than <see cref="Start"/>.</summary>
     public required DateTime End { get; init; }
 
+    /// <summary>
+    /// For instances of recurring events: the original start of this instance (its
+    /// RECURRENCE-ID), as UTC <c>yyyyMMddTHHmmssZ</c> or, for all-day events, <c>yyyyMMdd</c>.
+    /// <see langword="null"/> for single events. Used to build links to the provider's web UI.
+    /// </summary>
+    public string? RecurrenceInstance { get; init; }
+
     /// <summary>Stable identity of this occurrence, e.g. for UI diffing.</summary>
     public string Key => $"{Event.SourceId:N}|{Event.Uid}|{Start:yyyyMMddTHHmm}";
 }

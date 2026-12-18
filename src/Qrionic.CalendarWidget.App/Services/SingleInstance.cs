@@ -22,10 +22,11 @@ internal sealed class SingleInstance : IDisposable
 
     public bool IsFirst { get; }
 
-    public static SingleInstance Acquire()
+    /// <param name="suffix">Separates independent instance slots (e.g. demo mode).</param>
+    public static SingleInstance Acquire(string suffix)
     {
-        var mutex = new Mutex(initiallyOwned: true, MutexName, out var createdNew);
-        var activateEvent = new EventWaitHandle(false, EventResetMode.AutoReset, EventName);
+        var mutex = new Mutex(initiallyOwned: true, MutexName + suffix, out var createdNew);
+        var activateEvent = new EventWaitHandle(false, EventResetMode.AutoReset, EventName + suffix);
         return new SingleInstance(mutex, activateEvent, createdNew);
     }
 

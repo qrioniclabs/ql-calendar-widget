@@ -15,6 +15,10 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
   Google-side behaviour.
 - **Workspace accounts:** administrators can disable secret addresses. Then the widget cannot
   read that calendar until sign-in is supported.
+- **Open in Google Calendar** works for events created in Google. For invitations that were
+  imported from other systems (Outlook, iCloud, …), Google uses an internal id that the iCal
+  feed does not contain. For those the day view opens instead. With several Google accounts
+  signed in, links of shared (group) calendars open in the browser's default account.
 - **Attendee status** (accepted/declined) and conferencing details are not shown.
 - Floating times (without a time zone) are shown as local time, as the standard specifies.
 

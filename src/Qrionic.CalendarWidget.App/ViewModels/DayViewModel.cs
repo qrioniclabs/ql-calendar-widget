@@ -1,25 +1,24 @@
+using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Qrionic.CalendarWidget.Core.Agenda;
+using Qrionic.CalendarWidget.Core.Collections;
 using Qrionic.CalendarWidget.Core.Formatting;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
 
-/// <summary>One day block of the agenda: date tile, label and its rows.</summary>
+/// <summary>One day block of the agenda: a header line ("Today Fr, 18. Dez.") and its rows.</summary>
 public sealed class DayViewModel
 {
     public DayViewModel(AgendaDay day, DateOnly today, bool isFirst, DisplayFormatter formatter, IReadOnlyList<AgendaItemViewModel> items, TypographyViewModel typography)
     {
         Date = day.Date;
         IsToday = day.IsToday;
-        DayNumber = formatter.DayNumber(day.Date);
-        MonthShort = formatter.MonthShort(day.Date).ToUpper(formatter.FormatCulture);
         Title = formatter.DayTitle(day.Date, today);
-        Subtitle = day.Date == today || day.Date == today.AddDays(1) ? formatter.WeekdayLong(day.Date) : string.Empty;
-        Items = items;
+        Subtitle = formatter.DaySubtitle(day.Date, today);
+        Items = new ObservableCollection<AgendaItemViewModel>(items);
         Typography = typography;
         DividerVisibility = isFirst ? Visibility.Collapsed : Visibility.Visible;
-        Signature = string.Join('#', Date.DayNumber, IsToday, Title, Subtitle, MonthShort, isFirst)
-            + "#" + string.Join('#', items.Select(i => i.Signature));
+        StaticSignature = string.Join('#', Date.DayNumber, IsToday, Title, Subtitle, isFirst);
     }
 
     public DateOnly Date { get; }
@@ -30,21 +29,39 @@ public sealed class DayViewModel
 
     public Visibility NotTodayVisibility => IsToday ? Visibility.Collapsed : Visibility.Visible;
 
-    public string DayNumber { get; }
-
-    public string MonthShort { get; }
-
     public string Title { get; }
 
     public string Subtitle { get; }
 
-    public bool HasSubtitle => Subtitle.Length > 0;
-
     public Visibility DividerVisibility { get; }
 
-    public IReadOnlyList<AgendaItemViewModel> Items { get; }
+    public ObservableCollection<AgendaItemViewModel> Items { get; }
 
     public TypographyViewModel Typography { get; }
 
-    public string Signature { get; }
+    public string Key => Date.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>Header-related values; if they differ the whole day is replaced.</summary>
+    public string StaticSignature { get; }
+
+    /// <summary>Takes over the rows of a freshly built day with the same header, changing as little as possible.</summary>
+    public bool TryMerge(DayViewModel next)
+    {
+        if (StaticSignature != next.StaticSignature)
+        {
+            return false;
+        }
+
+        ListMerge.Apply(Items, next.Items, static i => i.Key, static (current, fresh) =>
+        {
+            if (current.StaticSignature != fresh.StaticSignature)
+            {
+                return false;
+            }
+
+            current.UpdateLiveFrom(fresh);
+            return true;
+        });
+        return true;
+    }
 }

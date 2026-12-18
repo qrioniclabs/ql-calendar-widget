@@ -56,6 +56,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 | Calendar download | 30 s timeout, 25 MB limit enforced on the *decompressed* stream (protects against decompression bombs), HTML error pages detected, parser errors contained per calendar |
 | Calendar content | Event text is plain text: HTML is converted to text, control and bidirectional-override characters are removed, length is capped. Nothing is rendered as HTML or executed. |
 | Links in events | Only `http`/`https` are opened, only on an explicit click, and the target host is shown on the button. `file:`, `javascript:` and custom protocols are ignored. |
+| Google Calendar links | Built from the calendar id (the account address in the feed's path) and the event UID. The secret part of the feed address is never put into the link (unit-tested). |
 | Colours | Parsed strictly (`#RGB`, `#RRGGBB`, `#RRGGBBAA`, CSS colour names). Anything else falls back to the calendar colour. |
 | Recurrences | Expansion is limited to the visible window and to 5000 occurrences |
 | `settings.json` | Strict JSON. Values are clamped to valid ranges; at most 50 calendars; corrupt files are quarantined and the backup is used |

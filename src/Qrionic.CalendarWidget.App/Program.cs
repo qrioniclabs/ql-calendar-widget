@@ -10,7 +10,9 @@ public static class Program
     [STAThread]
     public static int Main(string[] args)
     {
-        using var instance = SingleInstance.Acquire();
+        // Demo mode has its own instance slot so it can run next to the real widget.
+        var demo = args.Any(a => string.Equals(a, "--demo", StringComparison.OrdinalIgnoreCase));
+        using var instance = SingleInstance.Acquire(demo ? ".demo" : string.Empty);
         if (!instance.IsFirst)
         {
             // Already running: ask the running instance to show its settings, then quit.

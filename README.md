@@ -17,6 +17,7 @@ planner sits on a real desk.
 - **Google Calendar via its secret iCal address.** Any other calendar that publishes an
   `https://` or `webcal://` iCalendar (`.ics`) feed works too: Outlook.com, Nextcloud, iCloud
   public calendars and others.
+- **Right-click an appointment** to open it in Google Calendar, open its link or copy it.
 - **Several calendars**, each with its own colour. Event colours from the feed (the
   `COLOR` property) are respected.
 - **Native Windows 10/11 look**: translucent acrylic glass, light and dark mode follow Windows,
@@ -34,7 +35,7 @@ planner sits on a real desk.
 
 1. Download the latest release `.zip` (or build it yourself, see below) and unpack it anywhere,
    for example `%LOCALAPPDATA%\Programs\ql Calendar Widget`.
-2. Run `QlCalendarWidget.exe`. Nothing else needs to be installed: the .NET runtime and the
+2. Run `ql-calendar-widget.exe`. Nothing else needs to be installed: the .NET runtime and the
    Windows App SDK are bundled.
 3. The settings window opens on first start. Click **Add calendar** and paste your calendar's
    address.
@@ -65,9 +66,10 @@ More in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 | Where | What |
 | --- | --- |
-| Header (drag) | Move the widget (when unlocked). Resize it from the edges. |
-| Header toolbar (hover) | Refresh, lock/unlock position, settings |
+| Toolbar (hover, bottom) | AI assistant (preview), refresh, lock/unlock position, settings |
+| Drag toolbar or a day heading | Move the widget (when unlocked). Resize it from the edges. |
 | Click an appointment | Details: time, location, description, link |
+| Right-click an appointment | Open in Google Calendar, open link, copy, details |
 | Tray icon | Show widget, refresh now, settings, lock, start with Windows, exit |
 
 ## Documentation
@@ -107,4 +109,4 @@ support its development (a donation link will follow).
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 25 million Claude tokens.<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 37 million Claude tokens.<!-- claude-tokens:end -->

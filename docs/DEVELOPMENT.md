@@ -36,8 +36,10 @@ rather than suppress them. Project-wide exceptions live in `.editorconfig`, each
 - an in-process HTTP handler (`https://demo.invalid/…`), so there is no network access;
 - separate settings and cache under `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget\demo`.
 
-Use it for screenshots, UI work and manual testing. Your real settings are never touched.
-`--raise` additionally keeps the widget above other windows so it can be captured.
+Use it for screenshots, UI work and manual testing. Your real settings are never touched, the
+autostart entry is never modified, and the demo has its own single-instance slot, so it runs
+next to your normal widget. `--raise` additionally keeps the widget above other windows and
+the hover toolbar visible, so both can be captured.
 
 ## Publish
 
@@ -46,7 +48,7 @@ dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64   -o publish
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-arm64 -o publish/win-arm64
 ```
 
-Zip the output folder. It runs without installation. `QlCalendarWidget.exe` is the entry point.
+Zip the output folder. It runs without installation. `ql-calendar-widget.exe` is the entry point.
 
 ## Versioning
 

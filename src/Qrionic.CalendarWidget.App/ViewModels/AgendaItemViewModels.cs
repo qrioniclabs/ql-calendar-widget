@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -10,48 +11,58 @@ using Windows.UI;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
 
-/// <summary>Base type of the rows inside a day.</summary>
-public abstract class AgendaItemViewModel
+/// <summary>
+/// Base type of the rows inside a day. Rows are updated in place when only "live" values change
+/// (now line, progress, past/ongoing), so the list does not re-create elements every minute.
+/// </summary>
+public abstract partial class AgendaItemViewModel(TypographyViewModel typography) : ObservableObject
 {
-    protected AgendaItemViewModel(TypographyViewModel typography) => Typography = typography;
+    public TypographyViewModel Typography { get; } = typography;
 
-    public TypographyViewModel Typography { get; }
+    /// <summary>Identity across renders.</summary>
+    public abstract string Key { get; }
 
-    /// <summary>Everything that influences rendering; used to skip unchanged days.</summary>
-    public abstract string Signature { get; }
+    /// <summary>Everything that shapes the row except live values. Equal → update in place.</summary>
+    public abstract string StaticSignature { get; }
+
+    /// <summary>Copies the live values of a freshly built row with the same key and static signature.</summary>
+    public abstract void UpdateLiveFrom(AgendaItemViewModel next);
 }
 
 /// <summary>The red "now" line between today's events.</summary>
-public sealed class NowMarkerViewModel(TypographyViewModel typography, string timeText) : AgendaItemViewModel(typography)
+public sealed partial class NowMarkerViewModel(TypographyViewModel typography, string timeText) : AgendaItemViewModel(typography)
 {
-    public string TimeText { get; } = timeText;
+    [ObservableProperty]
+    public partial string TimeText { get; set; } = timeText;
 
-    public override string Signature => "now|" + TimeText;
+    public override string Key => "now";
+
+    public override string StaticSignature => "now";
+
+    public override void UpdateLiveFrom(AgendaItemViewModel next) => TimeText = ((NowMarkerViewModel)next).TimeText;
 }
 
 /// <summary>One event row (timed or all-day).</summary>
-public sealed class EventItemViewModel : AgendaItemViewModel
+public sealed partial class EventItemViewModel : AgendaItemViewModel
 {
     private static readonly Dictionary<string, SolidColorBrush> BrushCache = new(StringComparer.Ordinal);
 
-    public EventItemViewModel(AgendaEntry entry, string calendarName, string calendarColor, DisplayFormatter formatter, Localizer loc, TypographyViewModel typography)
+    public EventItemViewModel(AgendaEntry entry, string calendarName, string calendarColor, Uri? webLink, DisplayFormatter formatter, Localizer loc, TypographyViewModel typography)
         : base(typography)
     {
         var occ = entry.Occurrence;
         var info = occ.Event;
-        Entry = entry;
         Title = string.IsNullOrWhiteSpace(info.Title) ? loc["Agenda_NoTitle"] : info.Title;
         IsAllDay = entry.ShowsAsAllDay;
         IsTentative = info.Status == EventStatus.Tentative;
         Location = info.Location;
         Description = TextSanitizer.ToPlainText(info.Description);
         Url = info.Url is { Scheme: "https" or "http" } ? info.Url : null;
+        WebLink = webLink;
         CalendarName = calendarName;
         ColorHex = info.ColorHex ?? calendarColor;
         ColorBrush = GetBrush(ColorHex);
-        ItemOpacity = entry.IsPast ? 0.5 : 1.0;
-        IsOngoing = entry.IsOngoing;
-        Progress = entry.Progress;
+        ApplyLive(entry);
         DayBadge = entry.DayCount > 1 ? loc.Format("Agenda_DayOfDays", entry.DayIndex, entry.DayCount) : null;
 
         switch (entry.Part)
@@ -84,11 +95,10 @@ public sealed class EventItemViewModel : AgendaItemViewModel
 
         MetaText = string.Join(" · ", meta);
         DetailWhen = BuildDetailWhen(occ, formatter, loc);
-        Signature = string.Join('|', occ.Key, Title, TimeText, MetaText, ColorHex, entry.IsPast, entry.IsOngoing,
-            Math.Round(entry.Progress * 50), DayBadge, CalendarName, IsTentative);
+        Key = $"{occ.Key}|{entry.Part}";
+        StaticSignature = string.Join('|', Title, TimeText, MetaText, ColorHex, DayBadge, CalendarName, IsTentative,
+            Location, Description, Url, WebLink, DetailWhen);
     }
-
-    public AgendaEntry Entry { get; }
 
     public string Title { get; }
 
@@ -106,7 +116,11 @@ public sealed class EventItemViewModel : AgendaItemViewModel
 
     public string? Description { get; }
 
+    /// <summary>Link from the event itself (URL property), http(s) only.</summary>
     public Uri? Url { get; }
+
+    /// <summary>Link to the event in the provider's web UI (e.g. Google Calendar), if known.</summary>
+    public Uri? WebLink { get; }
 
     public string CalendarName { get; }
 
@@ -114,11 +128,14 @@ public sealed class EventItemViewModel : AgendaItemViewModel
 
     public SolidColorBrush ColorBrush { get; }
 
-    public double ItemOpacity { get; }
+    [ObservableProperty]
+    public partial double ItemOpacity { get; set; }
 
-    public bool IsOngoing { get; }
+    [ObservableProperty]
+    public partial double Progress { get; set; }
 
-    public double Progress { get; }
+    [ObservableProperty]
+    public partial Visibility ProgressVisibility { get; set; }
 
     public string? DayBadge { get; }
 
@@ -128,9 +145,28 @@ public sealed class EventItemViewModel : AgendaItemViewModel
 
     public Windows.UI.Text.FontStyle TitleStyle => IsTentative ? Windows.UI.Text.FontStyle.Italic : Windows.UI.Text.FontStyle.Normal;
 
-    public Visibility ProgressVisibility => IsOngoing ? Visibility.Visible : Visibility.Collapsed;
+    public override string Key { get; }
 
-    public override string Signature { get; }
+    public override string StaticSignature { get; }
+
+    /// <summary>Plain-text summary for the clipboard.</summary>
+    public string ToClipboardText() =>
+        string.Join(Environment.NewLine, new[] { Title, DetailWhen, Location }.Where(s => !string.IsNullOrWhiteSpace(s)));
+
+    public override void UpdateLiveFrom(AgendaItemViewModel next)
+    {
+        var other = (EventItemViewModel)next;
+        ItemOpacity = other.ItemOpacity;
+        Progress = other.Progress;
+        ProgressVisibility = other.ProgressVisibility;
+    }
+
+    private void ApplyLive(AgendaEntry entry)
+    {
+        ItemOpacity = entry.IsPast ? 0.5 : 1.0;
+        Progress = Math.Round(entry.Progress, 3);
+        ProgressVisibility = entry.IsOngoing ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     private static string BuildDetailWhen(EventOccurrence occ, DisplayFormatter f, Localizer loc)
     {

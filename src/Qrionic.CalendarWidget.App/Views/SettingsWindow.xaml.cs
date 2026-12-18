@@ -45,6 +45,9 @@ public sealed partial class SettingsWindow : Window
 
     public SettingsViewModel ViewModel { get; }
 
+    /// <summary>Raised when the user asks to see the widget (it normally sits behind all windows).</summary>
+    internal event EventHandler? ShowWidgetRequested;
+
     /// <summary>Tag of the visible page; used to restore it after a language switch.</summary>
     internal string CurrentPage => (Nav.SelectedItem as NavigationViewItem)?.Tag as string ?? "calendars";
 
@@ -103,9 +106,18 @@ public sealed partial class SettingsWindow : Window
 
         if (await dialog.ShowAsync() == ContentDialogResult.Primary)
         {
+            var wasFirst = ViewModel.HasNoSources;
             ViewModel.SaveSource(null, dialog.ResultName, dialog.ResultColor, dialog.ResultUrl);
+            AddedInfo.IsOpen = true;
+            if (wasFirst)
+            {
+                // First calendar: show where the agenda lives right away.
+                ShowWidgetRequested?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
+
+    private void OnShowWidget(object sender, RoutedEventArgs e) => ShowWidgetRequested?.Invoke(this, EventArgs.Empty);
 
     private async void OnEditSource(object sender, RoutedEventArgs e)
     {

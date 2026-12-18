@@ -1,3 +1,4 @@
+using System.Globalization;
 using Ical.Net;
 using Ical.Net.CalendarComponents;
 using Ical.Net.DataTypes;
@@ -260,7 +261,27 @@ public sealed class IcsCalendar
             end = start;
         }
 
-        return new EventOccurrence { Event = info, IsAllDay = isAllDay, Start = start, End = end };
+        return new EventOccurrence
+        {
+            Event = info,
+            IsAllDay = isAllDay,
+            Start = start,
+            End = end,
+            RecurrenceInstance = GetRecurrenceInstance(occurrence.Source as CalendarEvent, startCal),
+        };
+    }
+
+    private static string? GetRecurrenceInstance(CalendarEvent? evt, CalDateTime occurrenceStart)
+    {
+        if (evt is null || (evt.RecurrenceRule is null && evt.RecurrenceIdentifier is null))
+        {
+            return null;
+        }
+
+        var original = evt.RecurrenceIdentifier?.StartTime ?? occurrenceStart;
+        return original.HasTime
+            ? SafeUtc(original).ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture)
+            : original.Date.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
     }
 
     private static CalDateTime? SafeEffectiveEnd(Period period)

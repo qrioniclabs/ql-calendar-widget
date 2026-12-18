@@ -15,14 +15,15 @@ than a code change.
 | `Widget.CardBackgroundBrush` / `Widget.CardBorderBrush` | Brush | Event card surface |
 | `Widget.EventTintOpacity` | Double | How strongly the event colour tints its card |
 | `Widget.DividerBrush` | Brush | Line between days |
+| `Widget.ToolbarBackgroundBrush` | Brush | Background of the hover toolbar at the bottom |
 | `Widget.TodayBrush` / `Widget.TodayForegroundBrush` | Brush | Today's date tile |
 | `Widget.NowBrush` | Brush | "Now" line and dot |
 | `Widget.WarningBrush` | Brush | Sync problems in the status line |
 | `Widget.CardCornerRadius` / `Widget.DayBadgeCornerRadius` | CornerRadius | Shapes |
 | `Widget.StripeWidth` | Double | Colour bar at the left of each event |
 | `Widget.DisplayFontFamily` / `Widget.TextFontFamily` | FontFamily | Headline and body fonts |
-| `Widget.Size.Header`, `.DayNumber`, `.DayLabel`, `.DayCaption`, `.Title`, `.Meta` | Double | Font sizes at 100 % (multiplied by the *Text size* setting) |
-| `Widget.Size.DateColumn`, `.TimeColumn24h`, `.TimeColumn12h` | Double | Column widths |
+| `Widget.Size.DayLabel`, `.Title`, `.Meta` | Double | Font sizes at 100 % (multiplied by the *Text size* setting) |
+| `Widget.Size.TimeColumn24h`, `.TimeColumn12h` | Double | Width of the time column |
 
 Colour tokens are defined three times in `ThemeDictionaries`: `Light`, `Dark` and
 `HighContrast`. The high-contrast variant maps to system colours (`SystemColorWindowColor`, …)
@@ -42,7 +43,11 @@ never logic, so themes stay safe to share.
 
 ## Design principles
 
-- Calm hierarchy: one strong element per day (the date), everything else quiet.
+- Calm hierarchy: one strong element per day (the day heading), everything else quiet. No chrome
+  that is only decoration: controls appear on hover.
+- Text sizes are deliberately compact (titles 12 px, meta 10.5 px at 100 %). Windows'
+  *Accessibility → Text size* setting scales them on top, and the widget's own *Text size*
+  setting goes up to 150 %.
 - The event colour is information, so it appears as a bar plus a subtle tint, never as a full
   saturated background.
 - Use system typography (Segoe UI Variable), Fluent spacing (4-px grid) and Windows' own materials.

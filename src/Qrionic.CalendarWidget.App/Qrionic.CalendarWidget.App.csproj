@@ -6,7 +6,9 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <RootNamespace>Qrionic.CalendarWidget.App</RootNamespace>
-    <AssemblyName>QlCalendarWidget</AssemblyName>
+    <!-- Lowercase like the brand; the description is what Windows shows in Task Manager and the taskbar. -->
+    <AssemblyName>ql-calendar-widget</AssemblyName>
+    <AssemblyTitle>ql Calendar Widget</AssemblyTitle>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
     <Platforms>x64;ARM64</Platforms>

@@ -5,7 +5,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
 using Qrionic.CalendarWidget.App.Services;
 using Qrionic.CalendarWidget.Core.Agenda;
+using Qrionic.CalendarWidget.Core.Collections;
 using Qrionic.CalendarWidget.Core.Formatting;
+using Qrionic.CalendarWidget.Core.Links;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Model;
 using Qrionic.CalendarWidget.Core.Sync;
@@ -34,6 +36,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     private string _expandedZone = string.Empty;
     private int _renderVersion;
     private bool _renderQueued;
+    private readonly Dictionary<(Guid, int), string?> _calendarIds = [];
 
     internal WidgetViewModel(CalendarSyncService sync, SettingsService settings, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher, ILogger<WidgetViewModel> logger)
     {
@@ -56,8 +59,12 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
 
     public TypographyViewModel Typography { get; } = new();
 
+    /// <summary>Small line in the toolbar: "Updated 21:36" or "Updating…".</summary>
     [ObservableProperty]
-    public partial string HeaderTitle { get; set; } = string.Empty;
+    public partial string FooterText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string AiTooltip { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial string StatusText { get; set; } = string.Empty;
@@ -200,6 +207,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         LockTooltip = _loc[settings.Locked ? "Toolbar_Unlock" : "Toolbar_Lock"];
         RefreshTooltip = _loc["Toolbar_Refresh"];
         SettingsTooltip = _loc["Toolbar_Settings"];
+        AiTooltip = _loc["Toolbar_Ai"];
         SetupTitle = _loc["Agenda_Setup_Title"];
         SetupText = _loc["Agenda_Setup_Text"];
         SetupButtonText = _loc["Agenda_Setup_Button"];
@@ -242,8 +250,8 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
 
         ApplyDays(next);
 
-        HeaderTitle = formatter.MonthYear(today);
         IsSyncing = snapshot.IsSyncing;
+        FooterText = BuildFooterText(snapshot, formatter, now);
         NeedsSetup = !snapshot.HasConfiguredSources;
         var hasData = snapshot.Sources.Any(s => s.Calendar is not null);
         IsLoading = !NeedsSetup && !hasData && snapshot.Sources.Any(s => s.Source.Enabled && s.Status == SourceSyncStatus.Pending);
@@ -281,31 +289,40 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     private EventItemViewModel CreateItem(AgendaEntry entry, SyncSnapshot snapshot, DisplayFormatter formatter)
     {
         var source = snapshot.Find(entry.Occurrence.Event.SourceId)?.Source;
-        return new EventItemViewModel(entry, source?.Name ?? string.Empty, source?.Color ?? "#64748B", formatter, _loc, Typography);
+        var calendarId = source is null ? null : GetGoogleCalendarId(source);
+        var webLink = calendarId is null ? null : GoogleCalendarLinks.BuildEventLink(calendarId, entry.Occurrence);
+        return new EventItemViewModel(entry, source?.Name ?? string.Empty, source?.Color ?? "#64748B", webLink, formatter, _loc, Typography);
     }
 
-    /// <summary>Replaces only days whose content changed: keeps scroll position and avoids flicker.</summary>
-    private void ApplyDays(List<DayViewModel> next)
+    /// <summary>Calendar id of a Google feed (cached per source and address; the address itself is not kept).</summary>
+    private string? GetGoogleCalendarId(SourceDefinition source)
     {
-        for (var i = 0; i < next.Count; i++)
+        var cacheKey = (source.Id, source.Url?.GetHashCode() ?? 0);
+        if (!_calendarIds.TryGetValue(cacheKey, out var id))
         {
-            if (i < Days.Count)
-            {
-                if (Days[i].Signature != next[i].Signature)
-                {
-                    Days[i] = next[i];
-                }
-            }
-            else
-            {
-                Days.Add(next[i]);
-            }
+            id = GoogleCalendarLinks.TryGetCalendarId(source.Url);
+            _calendarIds[cacheKey] = id;
         }
 
-        while (Days.Count > next.Count)
+        return id;
+    }
+
+    /// <summary>
+    /// Updates the list in place: unchanged days and rows stay, live values (now line, progress)
+    /// are updated on the existing objects. Keeps scroll position and avoids flicker.
+    /// </summary>
+    private void ApplyDays(List<DayViewModel> next) =>
+        ListMerge.Apply(Days, next, static d => d.Key, static (current, fresh) => current.TryMerge(fresh));
+
+    private string BuildFooterText(SyncSnapshot snapshot, DisplayFormatter formatter, DateTime now)
+    {
+        if (snapshot.IsSyncing)
         {
-            Days.RemoveAt(Days.Count - 1);
+            return _loc["Status_Syncing"];
         }
+
+        var last = snapshot.Sources.Where(s => s.Source.Enabled && s.LastSuccessUtc is not null).Select(s => s.LastSuccessUtc!.Value).DefaultIfEmpty().Max();
+        return last == default ? string.Empty : _loc.Format("Status_Updated", formatter.Timestamp(last.ToLocalTime().DateTime, now));
     }
 
     private void UpdateStatus(SyncSnapshot snapshot, DisplayFormatter formatter, DateTime now)

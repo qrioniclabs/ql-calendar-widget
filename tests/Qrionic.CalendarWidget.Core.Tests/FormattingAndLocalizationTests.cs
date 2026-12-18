@@ -63,9 +63,9 @@ public class FormattingAndLocalizationTests
         var de = Formatter(German, language: "de");
         var us = Formatter(Us);
 
-        Assert.Equal("Freitag, 18. Dezember", de.DaySubtitle(Today, Today));
-        Assert.Equal("21. Dezember", de.DaySubtitle(new DateOnly(2026, 12, 21), Today));
-        Assert.Equal("December 21", us.DaySubtitle(new DateOnly(2026, 12, 21), Today));
+        Assert.Equal("Fr, 18. Dez.", de.DaySubtitle(Today, Today));
+        Assert.Equal("21. Dez.", de.DaySubtitle(new DateOnly(2026, 12, 21), Today));
+        Assert.Equal("Dec 21", us.DaySubtitle(new DateOnly(2026, 12, 21), Today));
         Assert.Equal("Dezember 2026", de.MonthYear(Today));
         Assert.Contains("2027", de.DaySubtitle(new DateOnly(2027, 1, 4), Today), StringComparison.Ordinal);
         Assert.DoesNotContain("Montag", de.DaySubtitle(new DateOnly(2027, 1, 4), Today), StringComparison.Ordinal);

@@ -8,6 +8,26 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+### Added
+- Right-click menu on appointments: *Open in Google Calendar* (opens the event, or its day for
+  invitations imported from other systems), open the event's link, copy, details.
+- AI assistant button in the toolbar with a prompt field (preview: nothing is sent yet).
+- Settings: hint that changes are saved automatically. After adding a calendar a confirmation
+  with *Show widget* appears, and the widget is shown once for the first calendar.
+
+### Changed
+- More compact layout: the month header and the date column are gone; the date is shown next to
+  the day name ("Tomorrow  Sat, 19 Dec"). The toolbar moved to the bottom and appears on hover.
+  The widget can be dragged by the toolbar or a day heading.
+- Text is about 10 % smaller at 100 % text size.
+- The executable is now `ql-calendar-widget.exe`. Windows shows "ql Calendar Widget" as its
+  name. An existing autostart entry is updated automatically on the next start.
+- Demo mode (`--demo`) can run next to the normal instance and never touches the autostart entry.
+
+### Fixed
+- The agenda no longer flickers every minute when the "now" line or a progress bar updates:
+  rows are now updated in place instead of being rebuilt.
+
 ## [2026.12.0] - 2026-12-18
 
 First public preview (MVP).

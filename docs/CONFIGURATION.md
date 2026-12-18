@@ -1,7 +1,9 @@
 # Configuration
 
 Everything can be configured in the settings window: tray icon → **Settings…**, the gear in
-the widget's header, or simply start `QlCalendarWidget.exe` a second time.
+the widget's toolbar (appears at the bottom on hover), or simply start `ql-calendar-widget.exe` a
+second time. There is no save button: like in Windows Settings, every change applies and is saved
+immediately.
 
 ## Calendars
 
@@ -45,7 +47,7 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 | Refresh every | 10 minutes | 1–1440 minutes. Also refreshes after the PC wakes from sleep, when the network comes back, and on demand. |
 | Start with Windows | off | Per user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `ql Calendar Widget`). No admin rights needed. |
 
-The widget's position and size are remembered. **Lock** (widget header or tray menu) prevents
+The widget's position and size are remembered. **Lock** (widget toolbar or tray menu) prevents
 moving and resizing by accident.
 
 ## Files and folders
@@ -101,6 +103,6 @@ Copy everything else freely.
 | --- | --- |
 | `--autostart` | Set by the autostart entry. Suppresses the first-run settings window. |
 | `--demo` | Demo mode with generated sample calendars and separate settings. See [DEVELOPMENT.md](DEVELOPMENT.md). |
-| `--raise` | Development aid: keeps the widget above other windows for screenshots. |
+| `--raise` | Development aid: keeps the widget above other windows and the toolbar visible, for screenshots. |
 
 Starting the app while it already runs opens the settings of the running instance.

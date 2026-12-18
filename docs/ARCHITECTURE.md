@@ -15,6 +15,7 @@
 │ Sync: CalendarSyncService ─► IcsFetcher (HTTP) ─► CalendarCache (DPAPI)                  │
 │ Ics: IcsCalendar (Ical.Net wrapper, recurrence expansion, COLOR) · CssColor              │
 │ Agenda: AgendaBuilder (occurrences → days/entries, multi-day parts, now marker)          │
+│ Links: GoogleCalendarLinks (event → web UI link) · Collections: ListMerge                │
 │ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
 │ Security: SecretProtector (DPAPI) · IcsUrlValidator · Redaction                          │
 │ Formatting: DisplayFormatter (culture/12h/24h) · TextSanitizer                           │
@@ -40,8 +41,10 @@ view models and Win32 interop.
    as an immutable `SyncSnapshot` (`SnapshotChanged` event, read-latest semantics).
 5. `WidgetViewModel` expands occurrences for the visible window (cached per snapshot, window
    and time zone), runs `AgendaBuilder.Build` and applies the result to the
-   `ObservableCollection` **by diff** (per-day signature), so the list does not flicker or lose
-   scroll position. A 30-second clock re-renders "now".
+   observable collections **in place** (`Core/Collections/ListMerge`): days and rows are matched
+   by key; rows whose content is unchanged only get their live values updated (now line,
+   progress, past/ongoing). Nothing is re-created when only time passes, so the list does not
+   flicker or lose its scroll position. A 30-second clock re-renders "now".
 
 ## Time model
 
