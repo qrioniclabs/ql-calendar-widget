@@ -17,6 +17,19 @@ public enum ClockFormat
     H12,
 }
 
+/// <summary>How a running event shows how far it has progressed.</summary>
+public enum ProgressStyle
+{
+    /// <summary>The colour stripe fills from the top; the rest of it stays faded.</summary>
+    Stripe,
+
+    /// <summary>The card fills lightly with the event colour from the left.</summary>
+    Fill,
+
+    /// <summary>No progress indicator.</summary>
+    Off,
+}
+
 /// <summary>Kind of calendar source. Only <see cref="IcsUrl"/> is implemented in the MVP.</summary>
 public enum CalendarSourceKind
 {
@@ -43,7 +56,10 @@ public sealed class AppSettings
 
     public ThemeMode Theme { get; set; } = ThemeMode.System;
 
-    /// <summary>Identifier of the visual theme (design tokens). Only <c>default</c> ships today.</summary>
+    /// <summary>
+    /// Visual theme (fonts, colours, shapes): <c>default</c>, a built-in theme (<c>hacker</c>,
+    /// <c>matrix</c>, <c>desert</c>) or <c>user:</c> plus the name of a file in the themes folder.
+    /// </summary>
     public string VisualTheme { get; set; } = "default";
 
     /// <summary>Days shown including today.</summary>
@@ -62,6 +78,9 @@ public sealed class AppSettings
 
     /// <summary>Compact view: one line per event (time and title), no end time or place.</summary>
     public bool CompactView { get; set; }
+
+    /// <summary>Progress indicator of running events.</summary>
+    public ProgressStyle ProgressStyle { get; set; } = ProgressStyle.Stripe;
 
     /// <summary>When locked, the widget can neither be moved nor resized.</summary>
     public bool Locked { get; set; }

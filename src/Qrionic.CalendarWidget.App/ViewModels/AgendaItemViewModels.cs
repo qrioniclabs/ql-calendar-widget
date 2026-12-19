@@ -7,6 +7,7 @@ using Qrionic.CalendarWidget.Core.Formatting;
 using Qrionic.CalendarWidget.Core.Ics;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Model;
+using Qrionic.CalendarWidget.Core.Settings;
 using Windows.UI;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
@@ -140,8 +141,17 @@ public sealed partial class EventItemViewModel : AgendaItemViewModel
     [ObservableProperty]
     public partial double Progress { get; set; }
 
+    /// <summary>Vertical scale of the colour stripe: 1, or the elapsed part while it shows progress.</summary>
     [ObservableProperty]
-    public partial Visibility ProgressVisibility { get; set; }
+    public partial double StripeScale { get; set; } = 1;
+
+    /// <summary>The faded full-height stripe behind the elapsed part (progress style "stripe").</summary>
+    [ObservableProperty]
+    public partial Visibility StripeTrackVisibility { get; set; } = Visibility.Collapsed;
+
+    /// <summary>The light colour fill from the left (progress style "fill").</summary>
+    [ObservableProperty]
+    public partial Visibility FillVisibility { get; set; } = Visibility.Collapsed;
 
     public string? DayBadge { get; }
 
@@ -164,14 +174,19 @@ public sealed partial class EventItemViewModel : AgendaItemViewModel
         var other = (EventItemViewModel)next;
         ItemOpacity = other.ItemOpacity;
         Progress = other.Progress;
-        ProgressVisibility = other.ProgressVisibility;
+        StripeScale = other.StripeScale;
+        StripeTrackVisibility = other.StripeTrackVisibility;
+        FillVisibility = other.FillVisibility;
     }
 
     private void ApplyLive(AgendaEntry entry)
     {
         ItemOpacity = entry.IsPast ? 0.5 : 1.0;
         Progress = Math.Round(entry.Progress, 3);
-        ProgressVisibility = entry.IsOngoing ? Visibility.Visible : Visibility.Collapsed;
+        var style = entry.IsOngoing && !IsAllDay ? Typography.ProgressStyle : ProgressStyle.Off;
+        StripeScale = style == ProgressStyle.Stripe ? Progress : 1;
+        StripeTrackVisibility = style == ProgressStyle.Stripe ? Visibility.Visible : Visibility.Collapsed;
+        FillVisibility = style == ProgressStyle.Fill ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private static string BuildDetailWhen(EventOccurrence occ, DisplayFormatter f, Localizer loc)

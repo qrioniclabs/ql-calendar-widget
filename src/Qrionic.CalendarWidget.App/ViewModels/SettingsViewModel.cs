@@ -9,6 +9,7 @@ using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Security;
 using Qrionic.CalendarWidget.Core.Settings;
 using Qrionic.CalendarWidget.Core.Sync;
+using Qrionic.CalendarWidget.Core.Theming;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
 
@@ -87,11 +88,13 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly Localizer _loc;
     private readonly Func<DisplayFormatter> _formatter;
     private readonly DispatcherQueue _dispatcher;
+    private readonly string _themesDirectory;
     private bool _loading;
 
     internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, UpdateService updates, ReminderService reminders,
-        Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
+        ThemeLibrary themes, string themesDirectory, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
     {
+        _themesDirectory = themesDirectory;
         _reminders = reminders;
         _settings = settings;
         _sync = sync;
@@ -128,6 +131,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             new(nameof(ThemeMode.Dark), loc["Theme_Dark"]),
         ];
 
+        StyleOptions = [new(ThemeLibrary.DefaultId, loc["Style_Default"])];
+        StyleOptions.AddRange(themes.Themes.Select(t => new OptionItem(t.Id, t.Name)));
+
+        ProgressOptions =
+        [
+            new(nameof(ProgressStyle.Stripe), loc["Progress_Stripe"]),
+            new(nameof(ProgressStyle.Fill), loc["Progress_Fill"]),
+            new(nameof(ProgressStyle.Off), loc["Progress_Off"]),
+        ];
+
         LoadFromSettings();
         _sync.SnapshotChanged += OnSnapshotChanged;
         _updates.StateChanged += OnUpdateStateChanged;
@@ -143,6 +156,48 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public List<OptionItem> ClockOptions { get; }
 
     public List<OptionItem> ThemeOptions { get; }
+
+    /// <summary>Visual themes: standard, built-in, then the user's theme files.</summary>
+    public List<OptionItem> StyleOptions { get; }
+
+    public List<OptionItem> ProgressOptions { get; }
+
+    [ObservableProperty]
+    public partial object? SelectedStyle { get; set; }
+
+    [ObservableProperty]
+    public partial object? SelectedProgress { get; set; }
+
+    partial void OnSelectedStyleChanged(object? value)
+    {
+        if (value is OptionItem option)
+        {
+            Apply(s => s.VisualTheme = option.Value);
+        }
+    }
+
+    partial void OnSelectedProgressChanged(object? value)
+    {
+        if (value is OptionItem option && Enum.TryParse<ProgressStyle>(option.Value, out var style))
+        {
+            Apply(s => s.ProgressStyle = style);
+        }
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenThemesFolder()
+    {
+        try
+        {
+            ThemeLibrary.PrepareFolder(_themesDirectory);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Explorer still opens what exists.
+        }
+
+        AppInfo.OpenInExplorer(_themesDirectory);
+    }
 
     public string VersionText => _loc.Format("About_Version", AppInfo.Version);
 
@@ -211,6 +266,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public bool HasRepository => _repository is not null;
 
+    private readonly Uri? _payPal = AppInfo.PayPalUrl;
+    private readonly Uri? _koFi = AppInfo.KoFiUrl;
+
+    public bool HasPayPal => _payPal is not null;
+
+    public bool HasKoFi => _koFi is not null;
+
+    /// <summary>The "Support" card appears once at least one link is set.</summary>
+    public bool HasSupportLinks => HasPayPal || HasKoFi;
+
     public bool UpdatesSupported => _updates.IsSupported;
 
     [ObservableProperty]
@@ -269,6 +334,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private void OpenRepository() => AppInfo.TryOpenWebLink(_repository);
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenPayPal() => AppInfo.TryOpenWebLink(_payPal);
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenKoFi() => AppInfo.TryOpenWebLink(_koFi);
 
     private void OnUpdateStateChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(UpdateUpdateTexts);
 
@@ -350,6 +421,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
         SelectedClock = ClockOptions.First(o => o.Value == s.ClockFormat.ToString());
         SelectedTheme = ThemeOptions.First(o => o.Value == s.Theme.ToString());
+
+        // A missing theme file shows as the standard theme (which is what the widget falls back to).
+        SelectedStyle = StyleOptions.FirstOrDefault(o => string.Equals(o.Value, s.VisualTheme, StringComparison.OrdinalIgnoreCase)) ?? StyleOptions[0];
+        SelectedProgress = ProgressOptions.First(o => o.Value == s.ProgressStyle.ToString());
         GlassPercent = Math.Round(s.GlassOpacity * 100);
         FontPercent = Math.Round(s.FontScale * 100);
         DaysAhead = s.DaysAhead;

@@ -168,4 +168,33 @@
   <data name="General_TrayIconHint" xml:space="preserve"><value>Without it, right-click the bar at the bottom of the widget for the same menu, including Exit.</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quit ql Calendar Widget?</value></data>
   <data name="Exit_ConfirmText" xml:space="preserve"><value>The widget leaves the desktop, and reminders pause until you start it again.</value></data>
+  <data name="About_SupportTitle" xml:space="preserve"><value>Support the project</value></data>
+  <data name="About_SupportText" xml:space="preserve"><value>Like the widget? A small contribution helps it grow. Opens in your browser.</value></data>
+  <data name="Appearance_Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Appearance_StyleDescription" xml:space="preserve">
+    <value>Fonts, colours and shapes. Your own themes are XML files in the themes folder; new ones appear when you reopen the settings.</value>
+  </data>
+  <data name="Appearance_StyleFolder" xml:space="preserve">
+    <value>Open themes folder</value>
+  </data>
+  <data name="Style_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Appearance_Progress" xml:space="preserve">
+    <value>Progress of running events</value>
+  </data>
+  <data name="Appearance_ProgressDescription" xml:space="preserve">
+    <value>Shows how much of an event has already passed.</value>
+  </data>
+  <data name="Progress_Stripe" xml:space="preserve">
+    <value>Colour stripe fills up</value>
+  </data>
+  <data name="Progress_Fill" xml:space="preserve">
+    <value>Card fills up</value>
+  </data>
+  <data name="Progress_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
 </root>

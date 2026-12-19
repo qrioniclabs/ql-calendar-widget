@@ -61,6 +61,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 | Recurrences | Expansion is limited to the visible window and to 5000 occurrences |
 | `settings.json` | Strict JSON. Values are clamped to valid ranges; at most 50 calendars; corrupt files are quarantined and the backup is used |
 | Cache files | Bound to the address via a hash; unreadable or foreign cache files are ignored |
+| Theme files (`themes\*.xml`) | Not XAML: a fixed whitelist of tokens with typed, range-checked values. DTDs and external entities are prohibited (no XXE, no entity expansion), 64 KB and 50 files at most, font values must be plain font names (no `ms-appx:`, paths or `#`), names are stripped of control characters. Bad entries are skipped and logged without their values. Details in [THEMING.md](THEMING.md#security). |
 
 ## Privacy
 
@@ -78,6 +79,8 @@ including DPAPI-protected data), and a compromised calendar provider.
   name) is plain text, never markup. `reminders.json` stores only hashed keys and times, no
   calendar text. Whether reminder text appears on the lock screen follows the Windows
   notification settings.
+- **Support links** (*About*: PayPal, Ko-fi) only open the respective page in your browser; the
+  app itself makes no request to these services.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or
   descriptions.
 - Removing a calendar deletes its cache. Uninstalling means deleting the app folder and the

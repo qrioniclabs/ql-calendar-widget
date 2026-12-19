@@ -13,8 +13,8 @@ planner sits on a real desk.
 ## Features (2026.12)
 
 - **Agenda view**: the next 1 to 90 days (default 14), grouped by day. All-day events, multi-day
-  events ("Day 2/3"), a live "now" line and progress for running appointments. A compact view
-  shows one line per appointment.
+  events ("Day 2/3"), a live "now" line, and running appointments fill their colour stripe as
+  time passes. A compact view shows one line per appointment.
 - **Google Calendar via its secret iCal address.** Any other calendar that publishes an
   `https://` or `webcal://` iCalendar (`.ics`) feed works too: Outlook.com, Nextcloud, iCloud
   public calendars and others.
@@ -28,6 +28,8 @@ planner sits on a real desk.
   `COLOR` property) are respected.
 - **Native Windows 10/11 look**: translucent acrylic glass, light and dark mode follow Windows,
   high-contrast support.
+- **Styles**: *Standard*, *Hacker*, *Matrix* and *Desert*, each light and dark, plus your own
+  themes as small XML files (fonts, colours, shapes). See [docs/THEMING.md](docs/THEMING.md).
 - **Lives on the desktop**: stays behind your windows, stays visible with *Show desktop*
   (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon (can be hidden). It can be locked in place and started
   with Windows.
@@ -110,7 +112,7 @@ dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/w
 
 Planned, roughly in this order: Google sign-in (OAuth) for real per-event colours and write
 access; creating and duplicating appointments; an optional AI prompt button
-(any OpenAI-compatible endpoint) that turns a sentence into an appointment; more themes and
+(any OpenAI-compatible endpoint) that turns a sentence into an appointment; more
 views. Suggestions are welcome.
 
 ## Support

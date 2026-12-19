@@ -18,6 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Built-in visual themes, in the same format as user theme files. -->
+    <EmbeddedResource Include="Theming\BuiltIn\*.xml" LogicalName="Qrionic.CalendarWidget.Core.Theming.BuiltIn.%(Filename).xml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="Qrionic.CalendarWidget.Core.Tests" />
   </ItemGroup>
 

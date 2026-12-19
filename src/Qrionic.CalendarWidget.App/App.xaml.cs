@@ -13,6 +13,7 @@ using Qrionic.CalendarWidget.Core.Logging;
 using Qrionic.CalendarWidget.Core.Security;
 using Qrionic.CalendarWidget.Core.Settings;
 using Qrionic.CalendarWidget.Core.Sync;
+using Qrionic.CalendarWidget.Core.Theming;
 
 namespace Qrionic.CalendarWidget.App;
 
@@ -40,6 +41,10 @@ public partial class App : Application
     private UpdateService _updates = null!;
     private ReminderService _reminders = null!;
     private SettingsWindow? _settingsWindow;
+    private ThemeApplier _themeApplier = null!;
+    private ThemeLibrary _themeLibrary = null!;
+    private string _themesDirectory = string.Empty;
+    private string _appliedVisualTheme = string.Empty;
     private DispatcherQueue _dispatcher = null!;
     private string _lastLanguage = string.Empty;
     private bool _exiting;
@@ -105,6 +110,12 @@ public partial class App : Application
         _updates = new UpdateService(_loggerFactory.CreateLogger<UpdateService>(), () => _settings.Current.CheckForUpdates, enabled: !_demo);
         _updates.ExitRequested += (_, _) => _dispatcher.TryEnqueue(Exit);
 
+        // The visual theme goes into the resources before any view reads them.
+        _themesDirectory = Path.Combine(settingsDirectory, "themes");
+        _themeApplier = new ThemeApplier(Resources);
+        _themeLibrary = ThemeLibrary.Load(_themesDirectory, _loggerFactory.CreateLogger<ThemeLibrary>());
+        ApplyVisualTheme();
+
         _widgetViewModel = new WidgetViewModel(_sync, _settings, Localizer, () => _formatter, _dispatcher, _loggerFactory.CreateLogger<WidgetViewModel>());
         _widgetViewModel.SettingsRequested += (_, _) => OpenSettings();
         _widgetViewModel.ExitRequested += (_, _) => RequestExit();
@@ -162,7 +173,16 @@ public partial class App : Application
             return;
         }
 
-        var viewModel = new SettingsViewModel(_settings, _sync, _updates, _reminders, Localizer, () => _formatter, _dispatcher);
+        // New or edited theme files show up whenever the settings window opens.
+        _themeLibrary = ThemeLibrary.Load(_themesDirectory, _loggerFactory.CreateLogger<ThemeLibrary>());
+        if (_settings.Current.VisualTheme.StartsWith(ThemeLibrary.UserPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            ApplyVisualTheme();
+            _widgetViewModel.ReloadVisuals();
+            _widget.ApplySettings();
+        }
+
+        var viewModel = new SettingsViewModel(_settings, _sync, _updates, _reminders, _themeLibrary, _themesDirectory, Localizer, () => _formatter, _dispatcher);
         _settingsWindow = new SettingsWindow(viewModel, _settings, Localizer, page);
         _settingsWindow.ShowWidgetRequested += (_, _) => _widget.ShowTemporarily();
         _settingsWindow.Closed += (s, _) =>
@@ -184,6 +204,12 @@ public partial class App : Application
         var s = _settings.Current;
         Localizer.SetLanguage(s.Language);
         _formatter = CreateFormatter();
+        if (!string.Equals(s.VisualTheme, _appliedVisualTheme, StringComparison.Ordinal))
+        {
+            ApplyVisualTheme();
+            _widgetViewModel.ReloadVisuals();
+        }
+
         _widget.ApplySettings();
         _settingsWindow?.ApplySettings();
         _sync.Configure(_settings.BuildSourceDefinitions(), TimeSpan.FromMinutes(s.RefreshMinutes));
@@ -195,6 +221,19 @@ public partial class App : Application
             _lastLanguage = Localizer.Culture.Name;
             ReopenSettingsForLanguage();
         }
+    }
+
+    private void ApplyVisualTheme()
+    {
+        var id = _settings.Current.VisualTheme;
+        var theme = _themeLibrary.Find(id);
+        if (theme is null && id != ThemeLibrary.DefaultId)
+        {
+            _logger.LogWarning("Visual theme {Id} not found; using the standard theme.", id);
+        }
+
+        _themeApplier.Apply(theme);
+        _appliedVisualTheme = id;
     }
 
     /// <summary>Static texts are resolved when a view is built, so the settings window is rebuilt.</summary>

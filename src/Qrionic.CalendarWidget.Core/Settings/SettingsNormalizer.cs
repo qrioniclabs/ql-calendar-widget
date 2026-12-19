@@ -16,6 +16,7 @@ public static class SettingsNormalizer
     public const int MaxRefreshMinutes = 24 * 60;
     public const int MaxSources = 50;
     public const int MaxNameLength = 100;
+    public const int MaxVisualThemeLength = 120;
 
     public static readonly IReadOnlyList<string> SupportedLanguages = ["en", "de"];
 
@@ -58,9 +59,23 @@ public static class SettingsNormalizer
             fixes.Add("Invalid theme reset.");
         }
 
-        if (string.IsNullOrWhiteSpace(settings.VisualTheme))
+        var visualTheme = settings.VisualTheme?.Trim();
+        if (string.IsNullOrEmpty(visualTheme) || visualTheme.Length > MaxVisualThemeLength || visualTheme.Any(char.IsControl))
         {
-            settings.VisualTheme = "default";
+            if (!string.IsNullOrEmpty(visualTheme))
+            {
+                fixes.Add("Invalid visual theme reset to default.");
+            }
+
+            visualTheme = "default";
+        }
+
+        settings.VisualTheme = visualTheme;
+
+        if (!Enum.IsDefined(settings.ProgressStyle))
+        {
+            settings.ProgressStyle = ProgressStyle.Stripe;
+            fixes.Add("Invalid progress style reset.");
         }
 
         settings.DaysAhead = Clamp(settings.DaysAhead, MinDays, MaxDays, nameof(settings.DaysAhead), fixes);

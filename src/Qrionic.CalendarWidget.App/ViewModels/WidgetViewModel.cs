@@ -203,6 +203,17 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
 
     private void OnSnapshotChanged(object? sender, EventArgs e) => RequestRender();
 
+    /// <summary>
+    /// After a visual theme change: re-reads the tokens and builds every row anew, so values that
+    /// rows take from the theme when they are created (opacities, shapes) are refreshed too.
+    /// </summary>
+    internal void ReloadVisuals()
+    {
+        ApplyStaticTexts();
+        Days.Clear();
+        RequestRender();
+    }
+
     private void OnSettingsChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(() =>
     {
         ApplyStaticTexts();
@@ -246,7 +257,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         SetupText = _loc["Agenda_Setup_Text"];
         SetupButtonText = _loc["Agenda_Setup_Button"];
         LoadingText = _loc["Agenda_Loading"];
-        Typography.Apply(settings.FontScale, _formatter().Uses12HourClock, settings.CompactView);
+        Typography.Apply(settings.FontScale, _formatter().Uses12HourClock, settings.CompactView, settings.ProgressStyle);
     }
 
     private async Task RenderAsync()

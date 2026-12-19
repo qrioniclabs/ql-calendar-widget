@@ -32,6 +32,8 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 | Setting | Default | Range |
 | --- | --- | --- |
 | Colour mode | Use Windows setting | Windows / Light / Dark. High contrast is always honoured. |
+| Style | Standard | Fonts, colours and shapes: *Standard*, *Hacker*, *Matrix*, *Desert*, or your own themes from the themes folder (*Open themes folder*). Each style has a light and a dark variant. New theme files appear when the settings window is opened again. See [THEMING.md](THEMING.md). |
+| Progress of running events | Colour stripe fills up | *Colour stripe fills up*: the elapsed part of the stripe is solid, the rest faded. *Card fills up*: the elapsed part of the card is lightly tinted. *Off*. |
 | Glass tint | 60 % | 0–100 %: how much the background is tinted. Lower values let more wallpaper through. |
 | Text size | 100 % | 80–150 % |
 | Days to show | 14 | 1–90 |
@@ -103,6 +105,7 @@ Example (abbreviated):
   "fontScale": 1.0,
   "showPastEventsToday": true,
   "compactView": false,
+  "progressStyle": "Stripe",
   "locked": false,
   "checkForUpdates": true,
   "showTrayIcon": true,

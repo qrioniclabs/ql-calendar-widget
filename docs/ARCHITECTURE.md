@@ -8,6 +8,7 @@
 │ Views: WidgetWindow · SettingsWindow · SourceDialog        Themes/Default.xaml (tokens)  │
 │ ViewModels: WidgetViewModel → DayViewModel → Event/NowMarker items · SettingsViewModel   │
 │ Interop: DesktopPinner (z-order) · TrayIcon (Shell_NotifyIcon) · GlassBackdrop (acrylic) │
+│ Theming: AppTheme (light/dark) · ThemeApplier (theme values → Widget.* tokens)           │
 │ Services: SettingsService · UpdateService (Velopack) · ReminderService (toasts)          │
 │           AppInfo · Loc · DemoMode                                                       │
 └──────────────────────────────────────────┬───────────────────────────────────────────────┘
@@ -19,6 +20,7 @@
 │ Links: GoogleCalendarLinks (event → web UI link) · Collections: ListMerge                │
 │ Reminders: ReminderPlanner (alarms → due reminders) · ReminderStateStore (JSON)          │
 │ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
+│ Theming: ThemeTokens (whitelist) · ThemeParser (safe XML) · ThemeLibrary (built-in+user) │
 │ Security: SecretProtector (DPAPI) · IcsUrlValidator · Redaction                          │
 │ Formatting: DisplayFormatter (culture/12h/24h) · TextSanitizer                           │
 │ Localization: Localizer + Strings.resx / Strings.de.resx · Logging: FileLoggerProvider   │
@@ -107,13 +109,15 @@ language.
 | Velopack + GitHub Releases for installer and updates | MIT, per-user install without admin rights, delta updates, works with unpackaged self-contained WinUI apps, release pipeline fully on GitHub; MSIX/Store remain possible as extra channels |
 | Windows notifications for reminders | Native look, stays until acted on, respects Do not disturb and the notification centre, part of the Windows App SDK already used (no new package); an own popup would duplicate all of that |
 | Reminder state in its own `reminders.json` (LocalAppData) | Changes often and belongs to this PC, unlike the roaming settings; tiny, readable, no database package |
+| Visual themes as a small XML token format, not XAML files | User themes are shareable and therefore untrusted: loading XAML from disk could pull in arbitrary objects, resources and URIs. A validated whitelist keeps themes to looks only, and the same format serves built-in themes |
 | No DI container | The composition root is ~100 lines; a container adds no value yet |
 
 ## Extension points (planned)
 
 - `CalendarSourceKind` is an enum so that new source types (Google API, CalDAV, Microsoft
   Graph) can sit next to `IcsUrl`; `SourceDefinition` is what the sync service consumes.
-- `VisualTheme` in settings plus the token dictionary (see [THEMING.md](THEMING.md)).
+- Visual themes: more tokens can be added to `ThemeTokens` (Core) and `Default.xaml`; built-in
+  and user themes pick them up without format changes (see [THEMING.md](THEMING.md)).
 - The AI prompt feature will live in Core (`IEventDraftService` against any OpenAI-compatible
   endpoint), with the API key protected by DPAPI and explicit confirmation before an
   appointment is created.

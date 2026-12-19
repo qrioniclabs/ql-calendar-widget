@@ -168,4 +168,33 @@
   <data name="General_TrayIconHint" xml:space="preserve"><value>Ohne Symbol öffnet ein Rechtsklick auf die Leiste unten im Widget dasselbe Menü, auch mit Beenden.</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>ql Calendar Widget beenden?</value></data>
   <data name="Exit_ConfirmText" xml:space="preserve"><value>Das Widget verschwindet vom Desktop, und Erinnerungen pausieren bis zum nächsten Start.</value></data>
+  <data name="About_SupportTitle" xml:space="preserve"><value>Projekt unterstützen</value></data>
+  <data name="About_SupportText" xml:space="preserve"><value>Gefällt dir das Widget? Ein kleiner Beitrag hilft bei der Weiterentwicklung. Öffnet sich im Browser.</value></data>
+  <data name="Appearance_Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Appearance_StyleDescription" xml:space="preserve">
+    <value>Schriften, Farben und Formen. Eigene Themes sind XML-Dateien im Themes-Ordner; neue erscheinen, wenn du die Einstellungen neu öffnest.</value>
+  </data>
+  <data name="Appearance_StyleFolder" xml:space="preserve">
+    <value>Themes-Ordner öffnen</value>
+  </data>
+  <data name="Style_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Appearance_Progress" xml:space="preserve">
+    <value>Fortschritt laufender Termine</value>
+  </data>
+  <data name="Appearance_ProgressDescription" xml:space="preserve">
+    <value>Zeigt, wie viel eines Termins schon vorbei ist.</value>
+  </data>
+  <data name="Progress_Stripe" xml:space="preserve">
+    <value>Farbstreifen füllt sich</value>
+  </data>
+  <data name="Progress_Fill" xml:space="preserve">
+    <value>Karte füllt sich</value>
+  </data>
+  <data name="Progress_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
 </root>

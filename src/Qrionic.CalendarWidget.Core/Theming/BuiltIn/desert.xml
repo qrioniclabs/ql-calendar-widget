@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desert: sand and amber by day, warm dusk by night, Bahnschrift, soft round shapes. -->
+<theme name="Desert" author="qrionic labs" format="1">
+  <shared>
+    <token name="Font" value="Bahnschrift, Segoe UI" />
+    <token name="DayLabelSize" value="12" />
+    <token name="TitleSize" value="12.5" />
+    <token name="MetaSize" value="11" />
+    <token name="TimeColumn24h" value="38" />
+    <token name="TimeColumn12h" value="58" />
+    <token name="CardCornerRadius" value="10" />
+    <token name="PillCornerRadius" value="10" />
+    <token name="StripeWidth" value="4" />
+    <token name="CardPadding" value="0,6,10,6" />
+    <token name="CardPaddingCompact" value="0,4,10,4" />
+    <token name="ProgressTrackOpacity" value="0.3" />
+  </shared>
+  <light>
+    <token name="GlassTint" value="#F6EBDD" />
+    <token name="GlassFallback" value="#F2E4D2" />
+    <token name="SolidBackground" value="#F6EBDD" />
+    <token name="TextPrimary" value="#3B2A1A" />
+    <token name="TextSecondary" value="#7A5F45" />
+    <token name="TextTertiary" value="#A68B70" />
+    <token name="CardBackground" value="#8CFFFAF2" />
+    <token name="CardBorder" value="#1A8A5A2B" />
+    <token name="CardHover" value="#0F8A5A2B" />
+    <token name="Divider" value="#1F8A5A2B" />
+    <token name="ToolbarBackground" value="#F2F6EBDD" />
+    <token name="Today" value="#B45309" />
+    <token name="TodayForeground" value="#FFFFFF" />
+    <token name="Now" value="#B7472F" />
+    <token name="NowPill" value="#1FB7472F" />
+    <token name="Warning" value="#92400E" />
+    <token name="NowLineOpacity" value="0.45" />
+    <token name="EventTintOpacity" value="0.07" />
+    <token name="ProgressFillOpacity" value="0.16" />
+  </light>
+  <dark>
+    <token name="GlassTint" value="#1F1712" />
+    <token name="GlassFallback" value="#231A14" />
+    <token name="SolidBackground" value="#231A14" />
+    <token name="TextPrimary" value="#F5E6D3" />
+    <token name="TextSecondary" value="#C9AE8F" />
+    <token name="TextTertiary" value="#8F7760" />
+    <token name="CardBackground" value="#12FFE0B5" />
+    <token name="CardBorder" value="#1AFFC68A" />
+    <token name="CardHover" value="#12FFC68A" />
+    <token name="Divider" value="#1FFFC68A" />
+    <token name="ToolbarBackground" value="#F2231A14" />
+    <token name="Today" value="#F59E0B" />
+    <token name="TodayForeground" value="#1F1300" />
+    <token name="Now" value="#E8634A" />
+    <token name="NowPill" value="#26E8634A" />
+    <token name="Warning" value="#FCD34D" />
+    <token name="NowLineOpacity" value="0.5" />
+    <token name="EventTintOpacity" value="0.08" />
+    <token name="ProgressFillOpacity" value="0.18" />
+  </dark>
+</theme>

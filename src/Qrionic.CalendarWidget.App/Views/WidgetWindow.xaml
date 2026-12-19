@@ -35,10 +35,17 @@
 
             <!-- Timed event: [stripe] [time] [title / meta] -->
             <DataTemplate x:Key="TimedTemplate" x:DataType="vm:EventItemViewModel">
-                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}"
+                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{x:Bind Typography.CardCornerRadius, Mode=OneWay}"
                       PointerEntered="OnCardPointerEntered" PointerExited="OnCardPointerExited" PointerCanceled="OnCardPointerExited"
                       Background="{ThemeResource Widget.CardBackgroundBrush}" BorderBrush="{ThemeResource Widget.CardBorderBrush}" BorderThickness="1">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
+                    <!-- Progress style "fill": the elapsed part of the card is lightly tinted. -->
+                    <Rectangle Fill="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.ProgressFillOpacity}" Visibility="{x:Bind FillVisibility, Mode=OneWay}"
+                               RenderTransformOrigin="0,0">
+                        <Rectangle.RenderTransform>
+                            <ScaleTransform ScaleX="{x:Bind Progress, Mode=OneWay}" />
+                        </Rectangle.RenderTransform>
+                    </Rectangle>
                     <Border Tag="hover" Background="{ThemeResource Widget.CardHoverBrush}" Opacity="0">
                         <Border.OpacityTransition>
                             <ScalarTransition Duration="0:0:0.12" />
@@ -50,7 +57,17 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Rectangle Width="{StaticResource Widget.StripeWidth}" RadiusX="1.5" RadiusY="1.5" Margin="5,0,0,0" Fill="{x:Bind ColorBrush}" />
+                        <!-- Colour stripe. Progress style "stripe": the elapsed part is solid, the rest faded. -->
+                        <Grid Width="{x:Bind Typography.StripeWidth, Mode=OneWay}" Margin="5,0,0,0">
+                            <Rectangle Fill="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.ProgressTrackOpacity}" Visibility="{x:Bind StripeTrackVisibility, Mode=OneWay}"
+                                       RadiusX="{x:Bind Typography.StripeRadius, Mode=OneWay}" RadiusY="{x:Bind Typography.StripeRadius, Mode=OneWay}" />
+                            <Rectangle Fill="{x:Bind ColorBrush}" RenderTransformOrigin="0,0"
+                                       RadiusX="{x:Bind Typography.StripeRadius, Mode=OneWay}" RadiusY="{x:Bind Typography.StripeRadius, Mode=OneWay}">
+                                <Rectangle.RenderTransform>
+                                    <ScaleTransform ScaleY="{x:Bind StripeScale, Mode=OneWay}" />
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
                         <TextBlock Grid.Column="1" Text="{x:Bind TimeText}" MinWidth="{x:Bind Typography.TimeColumnWidth, Mode=OneWay}"
                                    FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}" FontWeight="SemiBold" Margin="0,1,0,0"
                                    Foreground="{ThemeResource Widget.TextSecondaryBrush}" VerticalAlignment="Top" />
@@ -73,14 +90,12 @@
                         </Button.OpacityTransition>
                         <FontIcon Glyph="&#xE70F;" FontSize="11" />
                     </Button>
-                    <ProgressBar Value="{x:Bind Progress, Mode=OneWay}" Maximum="1" Visibility="{x:Bind ProgressVisibility, Mode=OneWay}" VerticalAlignment="Bottom"
-                                 MinHeight="2" Height="2" Margin="8,0,8,1" Foreground="{x:Bind ColorBrush}" Background="Transparent" />
                 </Grid>
             </DataTemplate>
 
             <!-- All-day event: compact single line. -->
             <DataTemplate x:Key="AllDayTemplate" x:DataType="vm:EventItemViewModel">
-                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{StaticResource Widget.CardCornerRadius}" MinHeight="24"
+                <Grid Opacity="{x:Bind ItemOpacity, Mode=OneWay}" Tapped="OnEventTapped" RightTapped="OnEventRightTapped" CornerRadius="{x:Bind Typography.CardCornerRadius, Mode=OneWay}" MinHeight="24"
                       PointerEntered="OnCardPointerEntered" PointerExited="OnCardPointerExited" PointerCanceled="OnCardPointerExited">
                     <Border Background="{x:Bind ColorBrush}" Opacity="{ThemeResource Widget.EventTintOpacity}" />
                     <Border Background="{x:Bind ColorBrush}" Opacity="0.10" />
@@ -95,7 +110,8 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Rectangle Width="{StaticResource Widget.StripeWidth}" RadiusX="1.5" RadiusY="1.5" Margin="5,0,0,0" Fill="{x:Bind ColorBrush}" />
+                        <Rectangle Width="{x:Bind Typography.StripeWidth, Mode=OneWay}" Margin="5,0,0,0" Fill="{x:Bind ColorBrush}"
+                                   RadiusX="{x:Bind Typography.StripeRadius, Mode=OneWay}" RadiusY="{x:Bind Typography.StripeRadius, Mode=OneWay}" />
                         <TextBlock Grid.Column="1" Text="{x:Bind Title}" FontSize="{x:Bind Typography.TitleSize, Mode=OneWay}" FontWeight="SemiBold"
                                    FontStyle="{x:Bind TitleStyle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                    Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
@@ -114,7 +130,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Rectangle Height="1" Fill="{ThemeResource Widget.NowBrush}" Opacity="{ThemeResource Widget.NowLineOpacity}" VerticalAlignment="Center" />
-                    <Border Grid.Column="1" Background="{ThemeResource Widget.NowPillBrush}" CornerRadius="8" Padding="7,0,7,1" VerticalAlignment="Center">
+                    <Border Grid.Column="1" Background="{ThemeResource Widget.NowPillBrush}" CornerRadius="{x:Bind Typography.PillCornerRadius, Mode=OneWay}" Padding="7,0,7,1" VerticalAlignment="Center">
                         <TextBlock Text="{x:Bind TimeText, Mode=OneWay}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}" FontWeight="SemiBold"
                                    Foreground="{ThemeResource Widget.NowBrush}" />
                     </Border>
@@ -170,7 +186,7 @@
         </Grid.RowDefinitions>
 
         <!-- Agenda. Bottom padding leaves room for the hover toolbar. -->
-        <ScrollViewer Padding="10,0,12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" Padding="10,0,12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False" Margin="0,10,0,40">
                 <ItemsControl.ItemContainerTransitions>
                     <TransitionCollection>
@@ -194,13 +210,13 @@
         <!-- First sync in progress. -->
         <StackPanel Spacing="12" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}">
             <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Bind ViewModel.LoadingText, Mode=OneWay}" HorizontalAlignment="Center" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.LoadingText, Mode=OneWay}" FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" HorizontalAlignment="Center" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
         </StackPanel>
 
         <!-- Nothing scheduled. -->
         <StackPanel Spacing="10" VerticalAlignment="Center" Padding="28" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
             <FontIcon Glyph="&#xE8F4;" FontSize="28" Foreground="{ThemeResource Widget.TextTertiaryBrush}" HorizontalAlignment="Center" />
-            <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
+            <TextBlock Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" TextWrapping="Wrap" TextAlignment="Center"
                        Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
         </StackPanel>
 
@@ -220,7 +236,7 @@
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                 <ProgressRing IsActive="{x:Bind ViewModel.IsSyncing, Mode=OneWay}" Width="12" Height="12" MinWidth="12" MinHeight="12"
                               Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
-                <TextBlock Text="{x:Bind ViewModel.FooterText, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis"
+                <TextBlock Text="{x:Bind ViewModel.FooterText, Mode=OneWay}" FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" FontSize="11" TextTrimming="CharacterEllipsis"
                            Foreground="{ThemeResource Widget.TextTertiaryBrush}" VerticalAlignment="Center" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
@@ -278,7 +294,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <FontIcon Glyph="&#xE7BA;" FontSize="12" Foreground="{ThemeResource Widget.WarningBrush}" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" FontSize="11.5" TextTrimming="CharacterEllipsis"
+            <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" FontSize="11.5" TextTrimming="CharacterEllipsis"
                        Foreground="{ThemeResource Widget.TextSecondaryBrush}" VerticalAlignment="Center"
                        ToolTipService.ToolTip="{x:Bind ViewModel.StatusText, Mode=OneWay}" />
         </Grid>

@@ -21,9 +21,20 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Setting *General → Show icon in the notification area*: the tray icon can be switched off;
   the widget's toolbar menu offers the same entries.
 
+- Visual themes (*Settings → Appearance → Style*): fonts, colours and shapes, each with a light
+  and a dark variant. Built in: *Standard*, *Hacker* (graphite and cyan, monospace), *Matrix*
+  (phosphor green on black) and *Desert* (sand and amber). Your own themes are small XML files
+  in the themes folder (*Open themes folder* creates it with a README and examples); see
+  [docs/THEMING.md](docs/THEMING.md). Switching applies at once, without a restart.
+- Setting *Appearance → Progress of running events*: colour stripe fills up (default), card
+  fills up, or off.
 - Exit button in the widget toolbar, next to settings.
+- *About → Support the project*: small PayPal and Ko-fi buttons that open the maintainer's
+  pages in the browser. The GitHub repository shows a matching "Sponsor" button.
 
 ### Changed
+- Running events no longer show a thin progress bar at the bottom of the card; the colour stripe
+  shows the progress instead (see the new setting).
 - Exiting (toolbar, widget menu, tray) asks briefly for confirmation, so the widget does not
   disappear by accident.
 - *Compact view* is the first setting on the *Appearance* page.

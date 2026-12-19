@@ -14,6 +14,12 @@ internal static class AppInfo
 
     public static Uri? SupportUrl => null;
 
+    /// <summary>"Support the project" links on the About page. Only links that are set are shown.</summary>
+    public static Uri? PayPalUrl { get; } = new("https://paypal.me/janwiemer1");
+
+    /// <inheritdoc cref="PayPalUrl"/>
+    public static Uri? KoFiUrl { get; } = new("https://ko-fi.com/qrioniclabs");
+
     public static string RoamingDirectory { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), Brand, ProductName);
 

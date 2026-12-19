@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matrix: phosphor green on black, monospace type, square corners. Light: pale mint paper. -->
+<theme name="Matrix" author="qrionic labs" format="1">
+  <shared>
+    <token name="Font" value="Consolas, Cascadia Mono" />
+    <token name="TimeColumn24h" value="40" />
+    <token name="TimeColumn12h" value="64" />
+    <token name="CardCornerRadius" value="0" />
+    <token name="PillCornerRadius" value="0" />
+    <token name="StripeWidth" value="2" />
+    <token name="ProgressTrackOpacity" value="0.25" />
+  </shared>
+  <light>
+    <token name="GlassTint" value="#E9F5EC" />
+    <token name="GlassFallback" value="#E3F1E6" />
+    <token name="SolidBackground" value="#E9F5EC" />
+    <token name="TextPrimary" value="#052E12" />
+    <token name="TextSecondary" value="#1D6B33" />
+    <token name="TextTertiary" value="#4F8A5F" />
+    <token name="CardBackground" value="#99FFFFFF" />
+    <token name="CardBorder" value="#33008F2A" />
+    <token name="CardHover" value="#0F008F2A" />
+    <token name="Divider" value="#26008F2A" />
+    <token name="ToolbarBackground" value="#F2E9F5EC" />
+    <token name="Today" value="#008F2A" />
+    <token name="TodayForeground" value="#FFFFFF" />
+    <token name="Now" value="#0B5D1E" />
+    <token name="NowPill" value="#1F0B5D1E" />
+    <token name="Warning" value="#8A6D00" />
+    <token name="NowLineOpacity" value="0.6" />
+    <token name="EventTintOpacity" value="0.06" />
+    <token name="ProgressFillOpacity" value="0.12" />
+  </light>
+  <dark>
+    <token name="GlassTint" value="#000A02" />
+    <token name="GlassFallback" value="#010D04" />
+    <token name="SolidBackground" value="#010D04" />
+    <token name="TextPrimary" value="#A8FFB8" />
+    <token name="TextSecondary" value="#4FD86A" />
+    <token name="TextTertiary" value="#2E8B45" />
+    <token name="CardBackground" value="#0F00FF41" />
+    <token name="CardBorder" value="#2600FF41" />
+    <token name="CardHover" value="#1A00FF41" />
+    <token name="Divider" value="#2600FF41" />
+    <token name="ToolbarBackground" value="#F2010D04" />
+    <token name="Today" value="#00FF41" />
+    <token name="TodayForeground" value="#001A07" />
+    <token name="Now" value="#5CFF85" />
+    <token name="NowPill" value="#2600FF41" />
+    <token name="Warning" value="#D4FF4A" />
+    <token name="NowLineOpacity" value="0.7" />
+    <token name="EventTintOpacity" value="0.06" />
+    <token name="ProgressFillOpacity" value="0.14" />
+  </dark>
+</theme>

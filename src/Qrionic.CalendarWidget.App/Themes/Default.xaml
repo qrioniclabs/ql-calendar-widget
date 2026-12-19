@@ -30,6 +30,8 @@
             <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="#0A000000" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="#B45309" />
             <x:Double x:Key="Widget.EventTintOpacity">0.12</x:Double>
+            <x:Double x:Key="Widget.ProgressTrackOpacity">0.3</x:Double>
+            <x:Double x:Key="Widget.ProgressFillOpacity">0.14</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <Color x:Key="Widget.AcrylicTintColor">#1B1C22</Color>
@@ -50,6 +52,8 @@
             <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="#0DFFFFFF" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="#FBBF24" />
             <x:Double x:Key="Widget.EventTintOpacity">0.18</x:Double>
+            <x:Double x:Key="Widget.ProgressTrackOpacity">0.3</x:Double>
+            <x:Double x:Key="Widget.ProgressFillOpacity">0.16</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <Color x:Key="Widget.AcrylicTintColor">Black</Color>
@@ -70,12 +74,14 @@
             <SolidColorBrush x:Key="Widget.CardHoverBrush" Color="Transparent" />
             <SolidColorBrush x:Key="Widget.WarningBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <x:Double x:Key="Widget.EventTintOpacity">0</x:Double>
+            <x:Double x:Key="Widget.ProgressTrackOpacity">1</x:Double>
+            <x:Double x:Key="Widget.ProgressFillOpacity">0</x:Double>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
     <!-- Typography (base sizes at 100 % text size; scaled at runtime). -->
-    <FontFamily x:Key="Widget.TextFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
-    <FontFamily x:Key="Widget.DisplayFontFamily">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <!-- Font family list as text (themes replace it at runtime; the widget builds the FontFamily). -->
+    <x:String x:Key="Widget.TextFontFamily">Segoe UI Variable Text, Segoe UI</x:String>
     <x:Double x:Key="Widget.Size.DayLabel">11.5</x:Double>
     <x:Double x:Key="Widget.Size.Title">12</x:Double>
     <x:Double x:Key="Widget.Size.Meta">10.5</x:Double>
@@ -83,6 +89,9 @@
     <!-- Shape. -->
     <CornerRadius x:Key="Widget.CardCornerRadius">6</CornerRadius>
     <CornerRadius x:Key="Widget.DayBadgeCornerRadius">10</CornerRadius>
+    <!-- The "now" time pill. -->
+    <CornerRadius x:Key="Widget.PillCornerRadius">8</CornerRadius>
+    <!-- Colour stripe of an event; it also shows the progress of a running event. -->
     <x:Double x:Key="Widget.StripeWidth">3</x:Double>
     <x:Double x:Key="Widget.Size.TimeColumn24h">36</x:Double>
     <x:Double x:Key="Widget.Size.TimeColumn12h">56</x:Double>

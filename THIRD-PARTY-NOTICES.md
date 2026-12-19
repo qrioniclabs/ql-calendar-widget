@@ -39,7 +39,11 @@ Microsoft's, and that Microsoft's notices are kept. The full text ships in the p
   `tools/generate-icon.cs`, and fall under this project's MIT license.
 - Icons in the UI come from the *Segoe Fluent Icons* / *Segoe MDL2 Assets* fonts that ship with
   Windows. The fonts are not redistributed.
-- No third-party images, fonts or designs are included.
+- The PayPal and Ko-fi logos on the *About* page ("Support the project") are the SVG paths from
+  [Simple Icons](https://simpleicons.org) 16.41.0, released under CC0-1.0. The logos themselves
+  are trademarks of PayPal, Inc. and Ko-fi Labs Limited. They are used only to label links to
+  the maintainer's pages on these services and do not imply endorsement.
+- No other third-party images, fonts or designs are included.
 
 ---
 
