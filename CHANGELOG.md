@@ -8,6 +8,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+### Fixed
+- With the theme set to *System*, the glass background now follows a Windows light/dark switch
+  (for example after resuming from sleep). Before, the cards turned light while the glass stayed
+  dark.
+
 ## [2026.12.0-beta.1] - 2026-12-18
 
 First beta, for private testing. Not published as a release yet.

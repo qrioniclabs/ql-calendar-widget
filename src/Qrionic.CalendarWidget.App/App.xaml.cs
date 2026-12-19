@@ -4,6 +4,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Qrionic.CalendarWidget.App.Interop;
 using Qrionic.CalendarWidget.App.Services;
+using Qrionic.CalendarWidget.App.Theming;
 using Qrionic.CalendarWidget.App.ViewModels;
 using Qrionic.CalendarWidget.App.Views;
 using Qrionic.CalendarWidget.Core.Formatting;
@@ -59,6 +60,7 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         _dispatcher = DispatcherQueue.GetForCurrentThread();
+        AppTheme.Initialize(_dispatcher);
         DispatcherShutdownMode = DispatcherShutdownMode.OnExplicitShutdown;
 
         var fileLogger = new FileLoggerProvider(AppInfo.LogDirectory);

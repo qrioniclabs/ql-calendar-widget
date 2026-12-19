@@ -78,9 +78,14 @@ public sealed partial class WidgetWindow : Window
         appWindow.Changed += OnAppWindowChanged;
         appWindow.Closing += OnAppWindowClosing;
         Root.ActualThemeChanged += (_, _) => ApplyGlass();
+        AppTheme.SystemThemeChanged += OnSystemThemeChanged;
 
         _pinner = new DesktopPinner(_hwnd);
-        Closed += (_, _) => _pinner.Dispose();
+        Closed += (_, _) =>
+        {
+            AppTheme.SystemThemeChanged -= OnSystemThemeChanged;
+            _pinner.Dispose();
+        };
     }
 
     public WidgetViewModel ViewModel { get; }
@@ -89,12 +94,7 @@ public sealed partial class WidgetWindow : Window
     internal void ApplySettings()
     {
         var s = _settings.Current;
-        Root.RequestedTheme = s.Theme switch
-        {
-            ThemeMode.Light => ElementTheme.Light,
-            ThemeMode.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
+        Root.RequestedTheme = AppTheme.Resolve(s.Theme);
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
@@ -103,6 +103,9 @@ public sealed partial class WidgetWindow : Window
 
         ApplyGlass();
     }
+
+    // Windows switched light/dark (or the accent colour): re-resolve the theme and the glass.
+    private void OnSystemThemeChanged(object? sender, EventArgs e) => ApplySettings();
 
     /// <summary>Shows the widget above other windows until the user clicks elsewhere.</summary>
     internal void ShowTemporarily() => _pinner.RaiseTemporarily();

@@ -1,3 +1,4 @@
+using Qrionic.CalendarWidget.App.Theming;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -40,7 +41,12 @@ public sealed partial class SettingsWindow : Window
 
         var page = initialPage ?? "calendars";
         Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == page) ?? Nav.MenuItems[0];
-        Closed += (_, _) => ViewModel.Dispose();
+        AppTheme.SystemThemeChanged += OnSystemThemeChanged;
+        Closed += (_, _) =>
+        {
+            AppTheme.SystemThemeChanged -= OnSystemThemeChanged;
+            ViewModel.Dispose();
+        };
     }
 
     public SettingsViewModel ViewModel { get; }
@@ -53,13 +59,10 @@ public sealed partial class SettingsWindow : Window
 
     internal void ApplySettings()
     {
-        Root.RequestedTheme = _settings.Current.Theme switch
-        {
-            ThemeMode.Light => ElementTheme.Light,
-            ThemeMode.Dark => ElementTheme.Dark,
-            _ => ElementTheme.Default,
-        };
+        Root.RequestedTheme = AppTheme.Resolve(_settings.Current.Theme);
     }
+
+    private void OnSystemThemeChanged(object? sender, EventArgs e) => ApplySettings();
 
     internal void BringToFront()
     {
