@@ -51,6 +51,9 @@
                 <NavigationViewItem Tag="appearance" Content="{svc:Loc Key=Nav_Appearance}">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE790;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem Tag="reminders" Content="{svc:Loc Key=Nav_Reminders}">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xEA8F;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem Tag="general" Content="{svc:Loc Key=Nav_General}">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE713;" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
@@ -199,6 +202,41 @@
                                 <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.ShowPastEvents, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
                             </Grid>
                         </Border>
+                    </StackPanel>
+
+                    <!-- Reminders -->
+                    <StackPanel x:Name="RemindersPage" Spacing="6" Visibility="Collapsed">
+                        <TextBlock Text="{svc:Loc Key=Nav_Reminders}" Style="{StaticResource PageTitleStyle}" />
+                        <InfoBar Severity="Warning" IsClosable="False" IsOpen="{x:Bind ViewModel.NotificationsBlocked, Mode=OneWay}"
+                                 Message="{svc:Loc Key=Reminders_Blocked}" Margin="0,0,0,6">
+                            <InfoBar.ActionButton>
+                                <Button Content="{svc:Loc Key=Reminders_OpenWindowsSettings}" Command="{x:Bind ViewModel.OpenNotificationSettingsCommand}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Reminders_Enabled}" Style="{StaticResource SettingLabelStyle}" />
+                                    <TextBlock Text="{svc:Loc Key=Reminders_EnabledHint}" Style="{StaticResource HintStyle}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.RemindersEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Reminders_Default}" Style="{StaticResource SettingLabelStyle}" />
+                                    <TextBlock Text="{svc:Loc Key=Reminders_DefaultHint}" Style="{StaticResource HintStyle}" />
+                                </StackPanel>
+                                <NumberBox Grid.Column="1" MinWidth="140" Minimum="0" Maximum="10080" SmallChange="5" LargeChange="15" VerticalAlignment="Center"
+                                           SpinButtonPlacementMode="Inline" Value="{x:Bind ViewModel.DefaultReminderMinutes, Mode=TwoWay}"
+                                           IsEnabled="{x:Bind ViewModel.RemindersEnabled, Mode=OneWay}" />
+                            </Grid>
+                        </Border>
+                        <Button Content="{svc:Loc Key=Reminders_Test}" Command="{x:Bind ViewModel.ShowTestReminderCommand}"
+                                IsEnabled="{x:Bind ViewModel.RemindersEnabled, Mode=OneWay}" Margin="0,8,0,0" />
                     </StackPanel>
 
                     <!-- General -->

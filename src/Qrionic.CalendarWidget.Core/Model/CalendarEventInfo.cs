@@ -39,4 +39,7 @@ public sealed record CalendarEventInfo
     public string? ColorHex { get; init; }
 
     public IReadOnlyList<string> Categories { get; init; } = [];
+
+    /// <summary>Reminders set in the calendar for this event (display and sound alarms only).</summary>
+    public IReadOnlyList<EventAlarm> Alarms { get; init; } = [];
 }

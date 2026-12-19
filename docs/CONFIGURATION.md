@@ -37,6 +37,21 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 | Days to show | 14 | 1–90 |
 | Show past events of today | on | Past events stay visible, dimmed. |
 
+## Reminders
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Show reminders | on | Shows a Windows notification with the reminder sound at the reminder times set in the calendar (`VALARM`, display and sound reminders). Switch off to silence all reminders. |
+| Default reminder (minutes before) | 15 | 0–10080. For timed events without a reminder of their own; 0 or empty means none. Never used for all-day events. |
+
+A reminder stays on screen until you act: **Snooze** brings it back after 5, 10 or 15 minutes
+(10 preselected), **Dismiss** ends it. Clicking the reminder itself shows the widget. Reminders
+missed while the PC was off or asleep appear once afterwards, as long as the event is not over
+and the reminder is less than 24 hours old. After a long absence at most five show at once.
+Windows' *Do not disturb* is respected: reminders then go quietly to the notification centre.
+*Show a test reminder* shows what to expect. If Windows blocks notifications for the app, the
+page says so and links to the Windows settings.
+
 ## General
 
 | Setting | Default | Notes |
@@ -58,6 +73,7 @@ moving and resizing by accident.
 | Settings | `%APPDATA%\qrionic labs\ql Calendar Widget\settings.json` (+ `settings.json.bak`) |
 | Calendar cache | `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget\cache\` (encrypted) |
 | Logs | `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget\logs\app-YYYYMMDD.log` (2 MB per day, 7 days) |
+| Reminder state | `%LOCALAPPDATA%\qrionic labs\ql Calendar Widget\reminders.json`: which reminders were shown or snoozed, as anonymous keys (hashes) and times only. Entries are removed two days after their event. Deleting the file is safe: at most a reminder of the last 24 hours shows again. |
 
 `settings.json` is plain JSON and may be edited while the app is **not** running. Invalid
 values are corrected on the next start, and the corrections are noted in the log. If the file cannot
@@ -81,6 +97,8 @@ Example (abbreviated):
   "showPastEventsToday": true,
   "locked": false,
   "checkForUpdates": true,
+  "remindersEnabled": true,
+  "defaultReminderMinutes": 15,
   "window": { "x": 1500, "y": 80, "width": 360, "height": 640 },
   "sources": [
     {

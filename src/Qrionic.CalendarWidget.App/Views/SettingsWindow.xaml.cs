@@ -95,7 +95,12 @@ public sealed partial class SettingsWindow : Window
         var tag = (args.SelectedItem as NavigationViewItem)?.Tag as string;
         CalendarsPage.Visibility = tag == "calendars" ? Visibility.Visible : Visibility.Collapsed;
         AppearancePage.Visibility = tag == "appearance" ? Visibility.Visible : Visibility.Collapsed;
+        RemindersPage.Visibility = tag == "reminders" ? Visibility.Visible : Visibility.Collapsed;
         GeneralPage.Visibility = tag == "general" ? Visibility.Visible : Visibility.Collapsed;
+        if (tag == "reminders")
+        {
+            ViewModel.RefreshNotificationState();
+        }
         AboutPage.Visibility = tag == "about" ? Visibility.Visible : Visibility.Collapsed;
     }
 

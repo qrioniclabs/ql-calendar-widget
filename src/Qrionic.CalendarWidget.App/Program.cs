@@ -13,7 +13,11 @@ public static class Program
     {
         // Velopack install/update/uninstall hooks run (and exit) here, before anything else.
         VelopackApp.Build()
-            .OnBeforeUninstallFastCallback(_ => RemoveAutostart())
+            .OnBeforeUninstallFastCallback(_ =>
+            {
+                RemoveAutostart();
+                ReminderService.UnregisterAll();
+            })
             .Run();
 
         // Demo mode has its own instance slot so it can run next to the real widget.
@@ -21,6 +25,13 @@ public static class Program
         using var instance = SingleInstance.Acquire(demo ? ".demo" : string.Empty);
         if (!instance.IsFirst)
         {
+            // A click on a reminder reaches the running instance directly; a second process
+            // started for it in a race must not open the settings.
+            if (args.Any(a => a.StartsWith("----AppNotificationActivated:", StringComparison.Ordinal)))
+            {
+                return 0;
+            }
+
             // Already running: ask the running instance to show its settings, then quit.
             instance.SignalFirstInstance();
             return 0;

@@ -66,6 +66,12 @@ public sealed class AppSettings
     /// <summary>Look for new versions on GitHub Releases (installed app only).</summary>
     public bool CheckForUpdates { get; set; } = true;
 
+    /// <summary>Show calendar reminders as Windows notifications.</summary>
+    public bool RemindersEnabled { get; set; } = true;
+
+    /// <summary>Reminder in minutes before events that have none of their own; 0 = none.</summary>
+    public int DefaultReminderMinutes { get; set; } = 15;
+
     public WindowPlacement? Window { get; set; }
 
     public List<CalendarSourceSettings> Sources { get; set; } = [];

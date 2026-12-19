@@ -34,6 +34,8 @@ public sealed class IcsCalendar
 
     private static readonly TimeSpan MaxEventSpan = TimeSpan.FromDays(400);
     private static readonly TimeSpan QueryMargin = TimeSpan.FromDays(2);
+    private static readonly TimeSpan MaxAlarmOffset = TimeSpan.FromDays(60);
+    private const int MaxAlarmsPerEvent = 10;
 
     private readonly IcalCalendar _calendar;
     private readonly Lock _gate = new();
@@ -138,7 +140,7 @@ public sealed class IcsCalendar
 
                 if (!infoCache.TryGetValue(evt, out var info))
                 {
-                    info = ToInfo(evt, SourceId);
+                    info = ToInfo(evt, SourceId, timeZone);
                     infoCache[evt] = info;
                 }
 
@@ -339,7 +341,7 @@ public sealed class IcsCalendar
         return new CalDateTime(utc, "UTC", true);
     }
 
-    private static CalendarEventInfo ToInfo(CalendarEvent evt, Guid sourceId)
+    private static CalendarEventInfo ToInfo(CalendarEvent evt, Guid sourceId, TimeZoneInfo tz)
     {
         string? color = null;
         var colorProp = evt.Properties.Get<string>("COLOR");
@@ -359,7 +361,63 @@ public sealed class IcsCalendar
             Status = ParseStatus(evt.Status),
             ColorHex = color,
             Categories = evt.Categories?.Where(c => !string.IsNullOrWhiteSpace(c)).Select(c => c.Trim()).ToArray() ?? [],
+            Alarms = ReadAlarms(evt, tz),
         };
+    }
+
+    /// <summary>
+    /// Reminders that should pop up: display and audio alarms. E-mail and procedure alarms are
+    /// someone else's job, and <c>ACTION:NONE</c> (Apple) marks a switched-off default.
+    /// </summary>
+    private static EventAlarm[] ReadAlarms(CalendarEvent evt, TimeZoneInfo tz)
+    {
+        if (evt.Alarms.Count == 0)
+        {
+            return [];
+        }
+
+        var result = new List<EventAlarm>();
+        foreach (var alarm in evt.Alarms)
+        {
+            try
+            {
+                var action = alarm.Action?.Trim().ToUpperInvariant();
+                if (action is "EMAIL" or "PROCEDURE" or "NONE" || alarm.Trigger is not { } trigger)
+                {
+                    continue;
+                }
+
+                EventAlarm? mapped = null;
+                if (trigger.Duration is { } duration)
+                {
+                    var offset = duration.ToTimeSpanUnspecified();
+                    if (offset.Duration() <= MaxAlarmOffset)
+                    {
+                        mapped = new EventAlarm { Offset = offset, RelativeToEnd = trigger.Related == TriggerRelation.End };
+                    }
+                }
+                else if (trigger.DateTime is { } at)
+                {
+                    mapped = new EventAlarm { AbsoluteLocal = ToWallClock(at, tz) };
+                }
+
+                if (mapped is not null && !result.Contains(mapped))
+                {
+                    result.Add(mapped);
+                }
+            }
+            catch (Exception)
+            {
+                // A malformed alarm only loses that reminder.
+            }
+
+            if (result.Count >= MaxAlarmsPerEvent)
+            {
+                break;
+            }
+        }
+
+        return [.. result];
     }
 
     private static EventStatus ParseStatus(string? status) => status?.Trim().ToUpperInvariant() switch

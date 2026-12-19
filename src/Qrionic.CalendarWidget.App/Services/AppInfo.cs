@@ -54,6 +54,19 @@ internal static class AppInfo
         }
     }
 
+    /// <summary>Opens the notification page of the Windows settings (fixed address, no input).</summary>
+    public static void OpenNotificationSettings()
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("ms-settings:notifications") { UseShellExecute = true });
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            // Nothing sensible to do.
+        }
+    }
+
     /// <summary>Opens a local folder or file in Explorer.</summary>
     public static void OpenInExplorer(string path)
     {

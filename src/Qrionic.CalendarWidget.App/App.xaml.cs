@@ -38,6 +38,7 @@ public partial class App : Application
     private WidgetWindow _widget = null!;
     private TrayIcon? _tray;
     private UpdateService _updates = null!;
+    private ReminderService _reminders = null!;
     private SettingsWindow? _settingsWindow;
     private DispatcherQueue _dispatcher = null!;
     private string _lastLanguage = string.Empty;
@@ -110,6 +111,10 @@ public partial class App : Application
         _widget.ApplySettings();
         _widget.Activate();
 
+        _reminders = new ReminderService(_sync, _settings, Localizer, () => _formatter, _dispatcher,
+            _demo ? DemoMode.Directory : AppInfo.LocalDirectory, _loggerFactory.CreateLogger<ReminderService>());
+        _reminders.OpenRequested += (_, _) => _widget.ShowTemporarily();
+
         CreateTray();
         _settings.Changed += OnSettingsChanged;
         _instance.ListenForActivation(() => _dispatcher.TryEnqueue(() => OpenSettings()));
@@ -118,6 +123,7 @@ public partial class App : Application
         _widgetViewModel.Start();
         _sync.Start();
         _updates.Start();
+        _reminders.Start();
 
         if (!_demo)
         {
@@ -155,7 +161,7 @@ public partial class App : Application
             return;
         }
 
-        var viewModel = new SettingsViewModel(_settings, _sync, _updates, Localizer, () => _formatter, _dispatcher);
+        var viewModel = new SettingsViewModel(_settings, _sync, _updates, _reminders, Localizer, () => _formatter, _dispatcher);
         _settingsWindow = new SettingsWindow(viewModel, _settings, Localizer, page);
         _settingsWindow.ShowWidgetRequested += (_, _) => _widget.ShowTemporarily();
         _settingsWindow.Closed += (s, _) =>
@@ -180,6 +186,7 @@ public partial class App : Application
         _widget.ApplySettings();
         _settingsWindow?.ApplySettings();
         _sync.Configure(_settings.BuildSourceDefinitions(), TimeSpan.FromMinutes(s.RefreshMinutes));
+        _reminders.Refresh();
 
         if (Localizer.Culture.Name != _lastLanguage)
         {
@@ -284,6 +291,7 @@ public partial class App : Application
             _settings.Dispose();
             _tray?.Dispose();
             _updates.Dispose();
+            _reminders.Dispose();
 
             // Stop the sync loop; never block the UI thread for long on shutdown.
             Task.Run(async () => await _sync.DisposeAsync()).Wait(TimeSpan.FromSeconds(3));

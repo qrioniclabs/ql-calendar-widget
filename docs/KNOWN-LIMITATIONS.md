@@ -8,7 +8,11 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
   to single events in Google Calendar. Events use their calendar's colour, unless the feed
   carries the standard `COLOR` property (some providers and tools do). Real event colours
   need the Google API, which is planned with sign-in.
-- **Read-only.** Creating, editing, duplicating appointments and reminders inside the widget need
+- **Reminders come from the feed.** Only reminders that the calendar's iCal feed carries
+  (`VALARM`) are known to the widget; providers differ in what they include. Events without one
+  get the default reminder (*Settings → Reminders*). Changes to reminders arrive with the next
+  refresh, and the widget must be running to remind you.
+- **Read-only.** Creating, editing and duplicating appointments inside the widget need
   sign-in and are planned (*Settings → Calendars → Google account*, shown as "coming soon"). Until
   then, the **+** buttons open Google Calendar's "new event" form for the chosen day in the browser,
   and the pencil on an appointment opens it there for editing. These buttons only appear for

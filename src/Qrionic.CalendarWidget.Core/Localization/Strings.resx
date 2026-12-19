@@ -150,4 +150,17 @@
   <data name="About_MadeTitle" xml:space="preserve"><value>How this app is made</value></data>
   <data name="About_MadeText" xml:space="preserve"><value>qrionic labs sets the direction: ideas, design decisions and testing. The code, tests and documentation are written by AI with Claude Code (Anthropic), using {0}. Every change goes through automated tests, a build without warnings and a security review.</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Built with .NET 10 · WinUI 3 (Windows App SDK) · Ical.Net · CommunityToolkit.Mvvm · Velopack</value></data>
+  <data name="Nav_Reminders" xml:space="preserve"><value>Reminders</value></data>
+  <data name="Reminders_Enabled" xml:space="preserve"><value>Show reminders</value></data>
+  <data name="Reminders_EnabledHint" xml:space="preserve"><value>A Windows notification with a sound at the reminder times set in your calendar.</value></data>
+  <data name="Reminders_Default" xml:space="preserve"><value>Default reminder (minutes before)</value></data>
+  <data name="Reminders_DefaultHint" xml:space="preserve"><value>For events without a reminder of their own. 0 or empty: none. Not used for all-day events.</value></data>
+  <data name="Reminders_Test" xml:space="preserve"><value>Show a test reminder</value></data>
+  <data name="Reminders_Blocked" xml:space="preserve"><value>Windows is blocking notifications from this app, so reminders can't appear.</value></data>
+  <data name="Reminders_OpenWindowsSettings" xml:space="preserve"><value>Open Windows settings</value></data>
+  <data name="Reminder_Snooze" xml:space="preserve"><value>Snooze</value></data>
+  <data name="Reminder_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Reminder_SnoozeMinutes" xml:space="preserve"><value>In {0} minutes</value></data>
+  <data name="Reminder_TestTitle" xml:space="preserve"><value>Test reminder</value></data>
+  <data name="Reminder_TestText" xml:space="preserve"><value>This is how your reminders will look</value></data>
 </root>

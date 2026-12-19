@@ -20,6 +20,9 @@ planner sits on a real desk.
 - **Right-click an appointment** to open it in Google Calendar, open its link or copy it.
 - **New appointments and edits** open Google Calendar in the browser (with the day already set),
   until sign-in with Google arrives.
+- **Reminders** as Windows notifications with a sound, at the reminder times set in your
+  calendar, with Snooze (5/10/15 minutes) and Dismiss. A default reminder (15 minutes) covers
+  events without one; all reminders can be switched off.
 - **Several calendars**, each with its own colour. Event colours from the feed (the
   `COLOR` property) are respected.
 - **Native Windows 10/11 look**: translucent acrylic glass, light and dark mode follow Windows,
@@ -105,7 +108,7 @@ dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/w
 ## Roadmap
 
 Planned, roughly in this order: Google sign-in (OAuth) for real per-event colours and write
-access; creating, duplicating and reminding about appointments; an optional AI prompt button
+access; creating and duplicating appointments; an optional AI prompt button
 (any OpenAI-compatible endpoint) that turns a sentence into an appointment; more themes and
 views. Suggestions are welcome.
 

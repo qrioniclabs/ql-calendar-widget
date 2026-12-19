@@ -8,7 +8,8 @@
 │ Views: WidgetWindow · SettingsWindow · SourceDialog        Themes/Default.xaml (tokens)  │
 │ ViewModels: WidgetViewModel → DayViewModel → Event/NowMarker items · SettingsViewModel   │
 │ Interop: DesktopPinner (z-order) · TrayIcon (Shell_NotifyIcon) · GlassBackdrop (acrylic) │
-│ Services: SettingsService · UpdateService (Velopack) · AppInfo · Loc · DemoMode          │
+│ Services: SettingsService · UpdateService (Velopack) · ReminderService (toasts)          │
+│           AppInfo · Loc · DemoMode                                                       │
 └──────────────────────────────────────────┬───────────────────────────────────────────────┘
                                            │ plain .NET API, no UI types
 ┌──────────────────────────── Qrionic.CalendarWidget.Core (net10.0) ───────────────────────┐
@@ -16,6 +17,7 @@
 │ Ics: IcsCalendar (Ical.Net wrapper, recurrence expansion, COLOR) · CssColor              │
 │ Agenda: AgendaBuilder (occurrences → days/entries, multi-day parts, now marker)          │
 │ Links: GoogleCalendarLinks (event → web UI link) · Collections: ListMerge                │
+│ Reminders: ReminderPlanner (alarms → due reminders) · ReminderStateStore (JSON)          │
 │ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
 │ Security: SecretProtector (DPAPI) · IcsUrlValidator · Redaction                          │
 │ Formatting: DisplayFormatter (culture/12h/24h) · TextSanitizer                           │
@@ -45,6 +47,15 @@ view models and Win32 interop.
    by key; rows whose content is unchanged only get their live values updated (now line,
    progress, past/ongoing). Nothing is re-created when only time passes, so the list does not
    flicker or lose its scroll position. A 30-second clock re-renders "now".
+
+6. `ReminderService` (App) re-plans reminders when a snapshot or the settings change and every
+   10 minutes: `IcsCalendar` maps `VALARM`s (display/audio; relative to start or end, or
+   absolute) onto `CalendarEventInfo.Alarms`; `ReminderPlanner` turns occurrences into reminder
+   moments (with the default reminder for timed events without alarms) and, on a 20-second
+   clock, decides which are due against `ReminderStateStore`. Due reminders are shown with the
+   Windows App SDK `AppNotificationManager` (reminder scenario, Snooze/Dismiss, reminder sound)
+   and marked done at once; Snooze stores the time to come back. Keys are SHA-256 hashes of
+   source, UID, occurrence start and alarm, so moving an event reminds again.
 
 ## Time model
 
@@ -94,6 +105,8 @@ language.
 | Core library without UI | Testability, possible future frontends (e.g. other widget hosts) |
 | Own tray/z-order interop instead of packages | Small, auditable, no extra dependencies or licences |
 | Velopack + GitHub Releases for installer and updates | MIT, per-user install without admin rights, delta updates, works with unpackaged self-contained WinUI apps, release pipeline fully on GitHub; MSIX/Store remain possible as extra channels |
+| Windows notifications for reminders | Native look, stays until acted on, respects Do not disturb and the notification centre, part of the Windows App SDK already used (no new package); an own popup would duplicate all of that |
+| Reminder state in its own `reminders.json` (LocalAppData) | Changes often and belongs to this PC, unlike the roaming settings; tiny, readable, no database package |
 | No DI container | The composition root is ~100 lines; a container adds no value yet |
 
 ## Extension points (planned)

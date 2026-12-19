@@ -83,13 +83,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly SettingsService _settings;
     private readonly CalendarSyncService _sync;
     private readonly UpdateService _updates;
+    private readonly ReminderService _reminders;
     private readonly Localizer _loc;
     private readonly Func<DisplayFormatter> _formatter;
     private readonly DispatcherQueue _dispatcher;
     private bool _loading;
 
-    internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, UpdateService updates, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
+    internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, UpdateService updates, ReminderService reminders,
+        Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
     {
+        _reminders = reminders;
         _settings = settings;
         _sync = sync;
         _loc = loc;
@@ -221,6 +224,35 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     partial void OnAutoCheckUpdatesChanged(bool value) => Apply(s => s.CheckForUpdates = value);
 
+    [ObservableProperty]
+    public partial bool RemindersEnabled { get; set; }
+
+    partial void OnRemindersEnabledChanged(bool value) => Apply(s => s.RemindersEnabled = value);
+
+    /// <summary>Minutes before; empty (NaN) or 0 means no default reminder.</summary>
+    [ObservableProperty]
+    public partial double DefaultReminderMinutes { get; set; }
+
+    partial void OnDefaultReminderMinutesChanged(double value) =>
+        Apply(s => s.DefaultReminderMinutes = double.IsFinite(value) ? (int)Math.Clamp(Math.Round(value), 0, Core.Reminders.ReminderPlanner.MaxDefaultMinutes) : 0);
+
+    /// <summary>Windows blocks notifications of this app (Focus/Do not disturb does not count).</summary>
+    [ObservableProperty]
+    public partial bool NotificationsBlocked { get; set; }
+
+    /// <summary>Reads the Windows notification setting again (it can change while settings are open).</summary>
+    public void RefreshNotificationState() => NotificationsBlocked = !_reminders.NotificationsAllowed;
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void ShowTestReminder()
+    {
+        RefreshNotificationState();
+        _reminders.ShowTest();
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private static void OpenNotificationSettings() => AppInfo.OpenNotificationSettings();
+
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private Task CheckForUpdatesAsync() => _updates.CheckAsync(userInitiated: true);
 
@@ -317,6 +349,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowPastEvents = s.ShowPastEventsToday;
         Autostart = Services.Autostart.IsEnabled();
         AutoCheckUpdates = s.CheckForUpdates;
+        RemindersEnabled = s.RemindersEnabled;
+        DefaultReminderMinutes = s.DefaultReminderMinutes;
+        RefreshNotificationState();
         _loading = false;
         UpdatePreview();
         RebuildSources();

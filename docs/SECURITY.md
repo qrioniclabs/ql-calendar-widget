@@ -74,6 +74,10 @@ including DPAPI-protected data), and a compromised calendar provider.
   (see accepted risks).
 - The **cache** (last successful download, for offline use) is DPAPI-encrypted in
   `%LOCALAPPDATA%`.
+- **Reminders** are shown by Windows on this PC only. Their text (title, time, place, calendar
+  name) is plain text, never markup. `reminders.json` stores only hashed keys and times, no
+  calendar text. Whether reminder text appears on the lock screen follows the Windows
+  notification settings.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or
   descriptions.
 - Removing a calendar deletes its cache. Uninstalling means deleting the app folder and the

@@ -8,6 +8,14 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+### Added
+- Reminders: Windows notifications with the reminder sound at the reminder times set in the
+  calendar (`VALARM`). They stay on screen until you choose **Snooze** (5, 10 or 15 minutes) or
+  **Dismiss**, survive a restart, and reminders missed while the PC was asleep show once
+  afterwards. New settings page *Reminders*: switch all reminders off, set a default reminder
+  for events without one (15 minutes; 0 or empty for none), show a test reminder. The state is
+  kept in `reminders.json` (anonymous keys and times only).
+
 ### Fixed
 - With the theme set to *System*, the glass background now follows a Windows light/dark switch
   (for example after resuming from sleep). Before, the cards turned light while the glass stayed

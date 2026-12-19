@@ -1,5 +1,6 @@
 using System.Globalization;
 using Qrionic.CalendarWidget.Core.Ics;
+using Qrionic.CalendarWidget.Core.Reminders;
 
 namespace Qrionic.CalendarWidget.Core.Settings;
 
@@ -64,6 +65,7 @@ public static class SettingsNormalizer
 
         settings.DaysAhead = Clamp(settings.DaysAhead, MinDays, MaxDays, nameof(settings.DaysAhead), fixes);
         settings.RefreshMinutes = Clamp(settings.RefreshMinutes, MinRefreshMinutes, MaxRefreshMinutes, nameof(settings.RefreshMinutes), fixes);
+        settings.DefaultReminderMinutes = Clamp(settings.DefaultReminderMinutes, 0, ReminderPlanner.MaxDefaultMinutes, nameof(settings.DefaultReminderMinutes), fixes);
         settings.GlassOpacity = ClampDouble(settings.GlassOpacity, 0, 1, 0.6);
         settings.FontScale = ClampDouble(settings.FontScale, 0.8, 1.5, 1.0);
 
