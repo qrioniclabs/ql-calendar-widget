@@ -163,4 +163,7 @@
   <data name="Reminder_SnoozeMinutes" xml:space="preserve"><value>In {0} minutes</value></data>
   <data name="Reminder_TestTitle" xml:space="preserve"><value>Test reminder</value></data>
   <data name="Reminder_TestText" xml:space="preserve"><value>This is how your reminders will look</value></data>
+  <data name="Appearance_Compact" xml:space="preserve"><value>Compact view</value></data>
+  <data name="Appearance_CompactDescription" xml:space="preserve"><value>One line per event: time and title only. Click an event for end time and place.</value></data>
+  <data name="Appearance_LanguageSection" xml:space="preserve"><value>Language and format</value></data>
 </root>

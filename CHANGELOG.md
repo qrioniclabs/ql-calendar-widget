@@ -15,6 +15,12 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   afterwards. New settings page *Reminders*: switch all reminders off, set a default reminder
   for events without one (15 minutes; 0 or empty for none), show a test reminder. The state is
   kept in `reminders.json` (anonymous keys and times only).
+- Compact view (*Settings → Appearance*): one line per event with time and title only; end time
+  and place stay available in the details.
+
+### Changed
+- Language, date format and time format moved from *General* to *Appearance* ("Language and
+  format").
 
 ### Fixed
 - With the theme set to *System*, the glass background now follows a Windows light/dark switch

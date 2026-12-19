@@ -13,7 +13,8 @@ planner sits on a real desk.
 ## Features (2026.12)
 
 - **Agenda view**: the next 1 to 90 days (default 14), grouped by day. All-day events, multi-day
-  events ("Day 2/3"), a live "now" line and progress for running appointments.
+  events ("Day 2/3"), a live "now" line and progress for running appointments. A compact view
+  shows one line per appointment.
 - **Google Calendar via its secret iCal address.** Any other calendar that publishes an
   `https://` or `webcal://` iCalendar (`.ics`) feed works too: Outlook.com, Nextcloud, iCloud
   public calendars and others.

@@ -60,6 +60,9 @@ public sealed class AppSettings
 
     public bool ShowPastEventsToday { get; set; } = true;
 
+    /// <summary>Compact view: one line per event (time and title), no end time or place.</summary>
+    public bool CompactView { get; set; }
+
     /// <summary>When locked, the widget can neither be moved nor resized.</summary>
     public bool Locked { get; set; }
 

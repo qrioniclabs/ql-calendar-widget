@@ -36,6 +36,15 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 | Text size | 100 % | 80–150 % |
 | Days to show | 14 | 1–90 |
 | Show past events of today | on | Past events stay visible, dimmed. |
+| Compact view | off | One line per event: time and title. End time and place are left out; click an event to see them. |
+
+**Language and format** (same page):
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Language | System default | English or German. If Windows uses neither, English. |
+| Date format | System default | Any specific culture (for example *Deutsch (Deutschland)*, *English (United Kingdom)*). Controls weekday/month names and date order. |
+| Time format | Regional default | Regional default / 24-hour / 12-hour |
 
 ## Reminders
 
@@ -56,9 +65,6 @@ page says so and links to the Windows settings.
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Language | System default | English or German. If Windows uses neither, English. |
-| Date format | System default | Any specific culture (for example *Deutsch (Deutschland)*, *English (United Kingdom)*). Controls weekday/month names and date order. |
-| Time format | Regional default | Regional default / 24-hour / 12-hour |
 | Refresh every | 10 minutes | 1–1440 minutes. Also refreshes after the PC wakes from sleep, when the network comes back, and on demand. |
 | Start with Windows | off | Per user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `ql Calendar Widget`). No admin rights needed. |
 | Check for updates automatically | on | Installed app only. Checks GitHub Releases shortly after start and every 12 hours, downloads in the background, installs at the next start. *About → Check for updates* and *Restart now* work regardless. |
@@ -95,6 +101,7 @@ Example (abbreviated):
   "glassOpacity": 0.6,
   "fontScale": 1.0,
   "showPastEventsToday": true,
+  "compactView": false,
   "locked": false,
   "checkForUpdates": true,
   "remindersEnabled": true,

@@ -347,6 +347,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         DaysAhead = s.DaysAhead;
         RefreshMinutes = s.RefreshMinutes;
         ShowPastEvents = s.ShowPastEventsToday;
+        CompactView = s.CompactView;
         Autostart = Services.Autostart.IsEnabled();
         AutoCheckUpdates = s.CheckForUpdates;
         RemindersEnabled = s.RemindersEnabled;
@@ -476,6 +477,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     }
 
     partial void OnShowPastEventsChanged(bool value) => Apply(s => s.ShowPastEventsToday = value);
+
+    [ObservableProperty]
+    public partial bool CompactView { get; set; }
+
+    partial void OnCompactViewChanged(bool value) => Apply(s => s.CompactView = value);
 
     partial void OnAutostartChanged(bool value)
     {

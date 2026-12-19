@@ -21,6 +21,9 @@
             <Style x:Key="SettingLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
+            <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                <Setter Property="Margin" Value="2,18,0,4" />
+            </Style>
             <Style x:Key="HintStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
                 <Setter Property="TextWrapping" Value="Wrap" />
@@ -202,6 +205,39 @@
                                 <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.ShowPastEvents, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Appearance_Compact}" Style="{StaticResource SettingLabelStyle}" />
+                                    <TextBlock Text="{svc:Loc Key=Appearance_CompactDescription}" Style="{StaticResource HintStyle}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.CompactView, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="{svc:Loc Key=Appearance_LanguageSection}" Style="{StaticResource SectionHeaderStyle}" />
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <TextBlock Text="{svc:Loc Key=General_Language}" Style="{StaticResource SettingLabelStyle}" />
+                                <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.LanguageOptions}" SelectedItem="{x:Bind ViewModel.SelectedLanguage, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{svc:Loc Key=General_DateFormat}" Style="{StaticResource SettingLabelStyle}" />
+                                    <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.FormatOptions}" SelectedItem="{x:Bind ViewModel.SelectedFormat, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{svc:Loc Key=General_TimeFormat}" Style="{StaticResource SettingLabelStyle}" />
+                                    <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.ClockOptions}" SelectedItem="{x:Bind ViewModel.SelectedClock, Mode=TwoWay}" />
+                                </Grid>
+                                <TextBlock Text="{x:Bind ViewModel.FormatPreview, Mode=OneWay}" Style="{StaticResource HintStyle}" />
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
 
                     <!-- Reminders -->
@@ -242,28 +278,6 @@
                     <!-- General -->
                     <StackPanel x:Name="GeneralPage" Spacing="6" Visibility="Collapsed">
                         <TextBlock Text="{svc:Loc Key=Nav_General}" Style="{StaticResource PageTitleStyle}" />
-                        <Border Style="{StaticResource CardStyle}">
-                            <Grid ColumnSpacing="16">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <TextBlock Text="{svc:Loc Key=General_Language}" Style="{StaticResource SettingLabelStyle}" />
-                                <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.LanguageOptions}" SelectedItem="{x:Bind ViewModel.SelectedLanguage, Mode=TwoWay}" />
-                            </Grid>
-                        </Border>
-                        <Border Style="{StaticResource CardStyle}">
-                            <StackPanel Spacing="10">
-                                <Grid ColumnSpacing="16">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                    <TextBlock Text="{svc:Loc Key=General_DateFormat}" Style="{StaticResource SettingLabelStyle}" />
-                                    <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.FormatOptions}" SelectedItem="{x:Bind ViewModel.SelectedFormat, Mode=TwoWay}" />
-                                </Grid>
-                                <Grid ColumnSpacing="16">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                    <TextBlock Text="{svc:Loc Key=General_TimeFormat}" Style="{StaticResource SettingLabelStyle}" />
-                                    <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.ClockOptions}" SelectedItem="{x:Bind ViewModel.SelectedClock, Mode=TwoWay}" />
-                                </Grid>
-                                <TextBlock Text="{x:Bind ViewModel.FormatPreview, Mode=OneWay}" Style="{StaticResource HintStyle}" />
-                            </StackPanel>
-                        </Border>
                         <Border Style="{StaticResource CardStyle}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>

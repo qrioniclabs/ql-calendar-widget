@@ -86,4 +86,8 @@
     <x:Double x:Key="Widget.StripeWidth">3</x:Double>
     <x:Double x:Key="Widget.Size.TimeColumn24h">36</x:Double>
     <x:Double x:Key="Widget.Size.TimeColumn12h">56</x:Double>
+
+    <!-- Density: padding of timed event cards (stripe | time | text). -->
+    <Thickness x:Key="Widget.CardPadding">0,5,10,5</Thickness>
+    <Thickness x:Key="Widget.CardPaddingCompact">0,3,10,3</Thickness>
 </ResourceDictionary>

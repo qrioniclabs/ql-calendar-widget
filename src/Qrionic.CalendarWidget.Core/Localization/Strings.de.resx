@@ -163,4 +163,7 @@
   <data name="Reminder_SnoozeMinutes" xml:space="preserve"><value>In {0} Minuten</value></data>
   <data name="Reminder_TestTitle" xml:space="preserve"><value>Testerinnerung</value></data>
   <data name="Reminder_TestText" xml:space="preserve"><value>So sehen deine Erinnerungen aus</value></data>
+  <data name="Appearance_Compact" xml:space="preserve"><value>Kompakte Ansicht</value></data>
+  <data name="Appearance_CompactDescription" xml:space="preserve"><value>Eine Zeile pro Termin: nur Uhrzeit und Titel. Ende und Ort per Klick auf den Termin.</value></data>
+  <data name="Appearance_LanguageSection" xml:space="preserve"><value>Sprache und Format</value></data>
 </root>

@@ -44,7 +44,7 @@
                             <ScalarTransition Duration="0:0:0.12" />
                         </Border.OpacityTransition>
                     </Border>
-                    <Grid Padding="0,5,10,5" ColumnSpacing="8">
+                    <Grid Padding="{x:Bind Typography.CardPadding, Mode=OneWay}" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -56,14 +56,17 @@
                                    Foreground="{ThemeResource Widget.TextSecondaryBrush}" VerticalAlignment="Top" />
                         <StackPanel Grid.Column="2" Spacing="1">
                             <TextBlock Text="{x:Bind Title}" FontSize="{x:Bind Typography.TitleSize, Mode=OneWay}" FontWeight="SemiBold"
-                                       FontStyle="{x:Bind TitleStyle}" TextTrimming="CharacterEllipsis" MaxLines="2" TextWrapping="WrapWholeWords"
+                                       FontStyle="{x:Bind TitleStyle}" TextTrimming="CharacterEllipsis" MaxLines="{x:Bind Typography.TitleMaxLines, Mode=OneWay}" TextWrapping="WrapWholeWords"
                                        Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
-                            <TextBlock Text="{x:Bind MetaText}" Visibility="{x:Bind HasMeta}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}"
-                                       TextTrimming="CharacterEllipsis" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+                            <!-- End time and place; hidden in the compact view (the details flyout still has them). -->
+                            <Border Visibility="{x:Bind Typography.MetaVisibility, Mode=OneWay}">
+                                <TextBlock Text="{x:Bind MetaText}" Visibility="{x:Bind HasMeta}" FontSize="{x:Bind Typography.MetaSize, Mode=OneWay}"
+                                           TextTrimming="CharacterEllipsis" Foreground="{ThemeResource Widget.TextSecondaryBrush}" />
+                            </Border>
                         </StackPanel>
                     </Grid>
                     <Button Tag="edit" Style="{StaticResource MiniButtonStyle}" Visibility="{x:Bind EditVisibility}" Click="OnEditClick"
-                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3"
+                            HorizontalAlignment="Right" VerticalAlignment="{x:Bind Typography.EditAlignment, Mode=OneWay}" Margin="{x:Bind Typography.EditMargin, Mode=OneWay}"
                             ToolTipService.ToolTip="{x:Bind EditTooltip}" AutomationProperties.Name="{x:Bind EditTooltip}">
                         <Button.OpacityTransition>
                             <ScalarTransition Duration="0:0:0.12" />

@@ -242,7 +242,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         SetupText = _loc["Agenda_Setup_Text"];
         SetupButtonText = _loc["Agenda_Setup_Button"];
         LoadingText = _loc["Agenda_Loading"];
-        Typography.Apply(settings.FontScale, _formatter().Uses12HourClock);
+        Typography.Apply(settings.FontScale, _formatter().Uses12HourClock, settings.CompactView);
     }
 
     private async Task RenderAsync()
