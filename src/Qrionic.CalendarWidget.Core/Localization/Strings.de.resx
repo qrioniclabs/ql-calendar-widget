@@ -111,8 +111,6 @@
   <data name="About_By" xml:space="preserve"><value>von qrionic labs</value></data>
   <data name="About_License" xml:space="preserve"><value>Open Source unter der MIT-Lizenz.</value></data>
   <data name="About_ThirdParty" xml:space="preserve"><value>Hinweise zu Drittkomponenten</value></data>
-  <data name="About_Tokens" xml:space="preserve"><value>Entwickelt mit Hilfe von {0} Claude-Token.</value></data>
-  <data name="About_TokensMillion" xml:space="preserve"><value>{0} Millionen</value></data>
   <data name="About_OpenLogs" xml:space="preserve"><value>Log-Ordner öffnen</value></data>
   <data name="About_OpenData" xml:space="preserve"><value>Einstellungsordner öffnen</value></data>
   <data name="About_Privacy" xml:space="preserve"><value>Keine Telemetrie. Deine Kalenderdaten bleiben auf diesem PC.</value></data>
@@ -147,8 +145,6 @@
   <data name="Google_Text" xml:space="preserve"><value>Melde dich mit Google an, um Termine direkt im Widget anzulegen und zu bearbeiten. Bis dahin öffnen sich neue Termine und Änderungen in Google Kalender im Browser.</value></data>
   <data name="Google_Connect" xml:space="preserve"><value>Google-Konto verbinden</value></data>
   <data name="Common_ComingSoon" xml:space="preserve"><value>Demnächst</value></data>
-  <data name="About_MadeTitle" xml:space="preserve"><value>Wie diese App entsteht</value></data>
-  <data name="About_MadeText" xml:space="preserve"><value>qrionic labs gibt die Richtung vor: Ideen, Designentscheidungen und Tests. Code, Tests und Dokumentation schreibt KI mit Claude Code (Anthropic), mit {0}. Jede Änderung durchläuft automatische Tests, einen Build ohne Warnungen und eine Sicherheitsprüfung.</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Gebaut mit .NET 10 · WinUI 3 (Windows App SDK) · Ical.Net · CommunityToolkit.Mvvm · Velopack</value></data>
   <data name="Nav_Reminders" xml:space="preserve"><value>Erinnerungen</value></data>
   <data name="Reminders_Enabled" xml:space="preserve"><value>Erinnerungen anzeigen</value></data>
@@ -166,4 +162,8 @@
   <data name="Appearance_Compact" xml:space="preserve"><value>Kompakte Ansicht</value></data>
   <data name="Appearance_CompactDescription" xml:space="preserve"><value>Eine Zeile pro Termin: nur Uhrzeit und Titel. Ende und Ort per Klick auf den Termin.</value></data>
   <data name="Appearance_LanguageSection" xml:space="preserve"><value>Sprache und Format</value></data>
+  <data name="About_Vibecoded" xml:space="preserve"><value>Vibecoded mit {0} und {1} Millionen Token.</value></data>
+  <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecoded mit {0}.</value></data>
+  <data name="General_TrayIcon" xml:space="preserve"><value>Symbol im Infobereich anzeigen</value></data>
+  <data name="General_TrayIconHint" xml:space="preserve"><value>Ohne Symbol öffnet ein Rechtsklick auf die Leiste unten im Widget dasselbe Menü, auch mit Beenden.</value></data>
 </root>

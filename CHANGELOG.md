@@ -18,7 +18,13 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Compact view (*Settings → Appearance*): one line per event with time and title only; end time
   and place stay available in the details.
 
+- Setting *General → Show icon in the notification area*: the tray icon can be switched off;
+  the widget's toolbar menu offers the same entries.
+
 ### Changed
+- *Compact view* is the first setting on the *Appearance* page.
+- *About* now says briefly "Vibecoded with …" (models and token count) above the list of
+  technologies.
 - Language, date format and time format moved from *General* to *Appearance* ("Language and
   format").
 

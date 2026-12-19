@@ -146,15 +146,18 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     public string VersionText => _loc.Format("About_Version", AppInfo.Version);
 
-    public string TokenText => TokenStats.TotalTokens is { } tokens
-        ? _loc.Format("About_Tokens", _loc.Format("About_TokensMillion", (tokens / 1_000_000d).ToString("0.0", _loc.Culture)))
-        : string.Empty;
 
-    public bool HasTokenText => TokenText.Length > 0;
-
-    /// <summary>Open statement on how the app is made (AI-written, maintainer-directed).</summary>
-    public string MadeWithText => _loc.Format("About_MadeText",
-        TokenStats.Models.Count == 0 ? "Claude" : string.Join(", ", TokenStats.Models));
+    /// <summary>"Vibecoded with Claude Opus 5.5 and 123.4 million tokens." Open about AI authorship.</summary>
+    public string MadeWithText
+    {
+        get
+        {
+            var models = TokenStats.Models.Count == 0 ? "Claude" : string.Join(", ", TokenStats.Models);
+            return TokenStats.TotalTokens is { } tokens
+                ? _loc.Format("About_Vibecoded", models, (tokens / 1_000_000d).ToString("0.0", _loc.Culture))
+                : _loc.Format("About_VibecodedNoTokens", models);
+        }
+    }
 
     [ObservableProperty]
     public partial bool HasNoSources { get; set; }
@@ -223,6 +226,11 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public partial bool AutoCheckUpdates { get; set; }
 
     partial void OnAutoCheckUpdatesChanged(bool value) => Apply(s => s.CheckForUpdates = value);
+
+    [ObservableProperty]
+    public partial bool ShowTrayIcon { get; set; }
+
+    partial void OnShowTrayIconChanged(bool value) => Apply(s => s.ShowTrayIcon = value);
 
     [ObservableProperty]
     public partial bool RemindersEnabled { get; set; }
@@ -350,6 +358,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         CompactView = s.CompactView;
         Autostart = Services.Autostart.IsEnabled();
         AutoCheckUpdates = s.CheckForUpdates;
+        ShowTrayIcon = s.ShowTrayIcon;
         RemindersEnabled = s.RemindersEnabled;
         DefaultReminderMinutes = s.DefaultReminderMinutes;
         RefreshNotificationState();

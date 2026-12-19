@@ -69,6 +69,9 @@ public sealed class AppSettings
     /// <summary>Look for new versions on GitHub Releases (installed app only).</summary>
     public bool CheckForUpdates { get; set; } = true;
 
+    /// <summary>Show the icon in the notification area. Without it, the widget's toolbar menu does the same.</summary>
+    public bool ShowTrayIcon { get; set; } = true;
+
     /// <summary>Show calendar reminders as Windows notifications.</summary>
     public bool RemindersEnabled { get; set; } = true;
 

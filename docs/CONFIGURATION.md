@@ -67,6 +67,7 @@ page says so and links to the Windows settings.
 | --- | --- | --- |
 | Refresh every | 10 minutes | 1–1440 minutes. Also refreshes after the PC wakes from sleep, when the network comes back, and on demand. |
 | Start with Windows | off | Per user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `ql Calendar Widget`). No admin rights needed. |
+| Show icon in the notification area | on | Off removes the tray icon. The widget's toolbar menu (right-click the bar at the bottom) offers the same entries, including Exit. Starting the app again opens the settings. |
 | Check for updates automatically | on | Installed app only. Checks GitHub Releases shortly after start and every 12 hours, downloads in the background, installs at the next start. *About → Check for updates* and *Restart now* work regardless. |
 
 The widget's position and size are remembered. **Lock** (widget toolbar or tray menu) prevents
@@ -104,6 +105,7 @@ Example (abbreviated):
   "compactView": false,
   "locked": false,
   "checkForUpdates": true,
+  "showTrayIcon": true,
   "remindersEnabled": true,
   "defaultReminderMinutes": 15,
   "window": { "x": 1500, "y": 80, "width": 360, "height": 640 },

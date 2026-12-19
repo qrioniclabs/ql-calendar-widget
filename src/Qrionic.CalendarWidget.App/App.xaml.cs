@@ -115,7 +115,7 @@ public partial class App : Application
             _demo ? DemoMode.Directory : AppInfo.LocalDirectory, _loggerFactory.CreateLogger<ReminderService>());
         _reminders.OpenRequested += (_, _) => _widget.ShowTemporarily();
 
-        CreateTray();
+        UpdateTray();
         _settings.Changed += OnSettingsChanged;
         _instance.ListenForActivation(() => _dispatcher.TryEnqueue(() => OpenSettings()));
 
@@ -187,6 +187,7 @@ public partial class App : Application
         _settingsWindow?.ApplySettings();
         _sync.Configure(_settings.BuildSourceDefinitions(), TimeSpan.FromMinutes(s.RefreshMinutes));
         _reminders.Refresh();
+        UpdateTray();
 
         if (Localizer.Culture.Name != _lastLanguage)
         {
@@ -212,8 +213,21 @@ public partial class App : Application
         });
     }
 
-    private void CreateTray()
+    /// <summary>Shows or removes the tray icon according to the settings.</summary>
+    private void UpdateTray()
     {
+        if (!_settings.Current.ShowTrayIcon)
+        {
+            _tray?.Dispose();
+            _tray = null;
+            return;
+        }
+
+        if (_tray is not null)
+        {
+            return;
+        }
+
         try
         {
             _tray = new TrayIcon(AppInfo.IconPath, AppInfo.ProductName)

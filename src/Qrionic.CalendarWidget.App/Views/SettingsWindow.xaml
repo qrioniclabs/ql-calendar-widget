@@ -169,6 +169,16 @@
                         <Border Style="{StaticResource CardStyle}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Appearance_Compact}" Style="{StaticResource SettingLabelStyle}" />
+                                    <TextBlock Text="{svc:Loc Key=Appearance_CompactDescription}" Style="{StaticResource HintStyle}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.CompactView, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <TextBlock Text="{svc:Loc Key=Appearance_Theme}" Style="{StaticResource SettingLabelStyle}" />
                                 <ComboBox Grid.Column="1" MinWidth="240" ItemsSource="{x:Bind ViewModel.ThemeOptions}" SelectedItem="{x:Bind ViewModel.SelectedTheme, Mode=TwoWay}" />
                             </Grid>
@@ -203,16 +213,6 @@
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <TextBlock Text="{svc:Loc Key=Appearance_ShowPast}" Style="{StaticResource SettingLabelStyle}" />
                                 <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.ShowPastEvents, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
-                            </Grid>
-                        </Border>
-                        <Border Style="{StaticResource CardStyle}">
-                            <Grid ColumnSpacing="16">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center" Spacing="2">
-                                    <TextBlock Text="{svc:Loc Key=Appearance_Compact}" Style="{StaticResource SettingLabelStyle}" />
-                                    <TextBlock Text="{svc:Loc Key=Appearance_CompactDescription}" Style="{StaticResource HintStyle}" />
-                                </StackPanel>
-                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.CompactView, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
                             </Grid>
                         </Border>
                         <TextBlock Text="{svc:Loc Key=Appearance_LanguageSection}" Style="{StaticResource SectionHeaderStyle}" />
@@ -296,6 +296,16 @@
                         <Border Style="{StaticResource CardStyle}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=General_TrayIcon}" Style="{StaticResource SettingLabelStyle}" />
+                                    <TextBlock Text="{svc:Loc Key=General_TrayIconHint}" Style="{StaticResource HintStyle}" />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.ShowTrayIcon, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <TextBlock Text="{svc:Loc Key=Updates_Auto}" Style="{StaticResource SettingLabelStyle}" />
                                 <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.AutoCheckUpdates, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0" />
                             </Grid>
@@ -319,10 +329,7 @@
                         <!-- How this was made: open about AI authorship and the technology used. -->
                         <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
                             <StackPanel Spacing="8">
-                                <TextBlock Text="{svc:Loc Key=About_MadeTitle}" FontWeight="SemiBold" />
-                                <TextBlock Text="{x:Bind ViewModel.MadeWithText}" TextWrapping="Wrap" />
-                                <TextBlock Text="{x:Bind ViewModel.TokenText}" Visibility="{x:Bind ViewModel.HasTokenText}" TextWrapping="Wrap"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontStyle="Italic" />
+                                <TextBlock Text="{x:Bind ViewModel.MadeWithText}" TextWrapping="Wrap" FontWeight="SemiBold" />
                                 <TextBlock Text="{svc:Loc Key=About_BuiltWith}" TextWrapping="Wrap"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>

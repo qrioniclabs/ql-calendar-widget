@@ -29,7 +29,7 @@ planner sits on a real desk.
 - **Native Windows 10/11 look**: translucent acrylic glass, light and dark mode follow Windows,
   high-contrast support.
 - **Lives on the desktop**: stays behind your windows, stays visible with *Show desktop*
-  (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon. It can be locked in place and started
+  (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon (can be hidden). It can be locked in place and started
   with Windows.
 - **English and German**, switchable at any time. Date and time formats follow your region
   or can be overridden (12/24-hour clock).

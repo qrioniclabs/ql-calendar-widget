@@ -111,8 +111,6 @@
   <data name="About_By" xml:space="preserve"><value>by qrionic labs</value></data>
   <data name="About_License" xml:space="preserve"><value>Open source under the MIT license.</value></data>
   <data name="About_ThirdParty" xml:space="preserve"><value>Third-party notices</value></data>
-  <data name="About_Tokens" xml:space="preserve"><value>Crafted with the help of {0} Claude tokens.</value></data>
-  <data name="About_TokensMillion" xml:space="preserve"><value>{0} million</value></data>
   <data name="About_OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
   <data name="About_OpenData" xml:space="preserve"><value>Open settings folder</value></data>
   <data name="About_Privacy" xml:space="preserve"><value>No telemetry. Your calendar data stays on this PC.</value></data>
@@ -147,8 +145,6 @@
   <data name="Google_Text" xml:space="preserve"><value>Sign in with Google to create and edit appointments directly in the widget. Until then, new appointments and edits open in Google Calendar in your browser.</value></data>
   <data name="Google_Connect" xml:space="preserve"><value>Connect Google account</value></data>
   <data name="Common_ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
-  <data name="About_MadeTitle" xml:space="preserve"><value>How this app is made</value></data>
-  <data name="About_MadeText" xml:space="preserve"><value>qrionic labs sets the direction: ideas, design decisions and testing. The code, tests and documentation are written by AI with Claude Code (Anthropic), using {0}. Every change goes through automated tests, a build without warnings and a security review.</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Built with .NET 10 · WinUI 3 (Windows App SDK) · Ical.Net · CommunityToolkit.Mvvm · Velopack</value></data>
   <data name="Nav_Reminders" xml:space="preserve"><value>Reminders</value></data>
   <data name="Reminders_Enabled" xml:space="preserve"><value>Show reminders</value></data>
@@ -166,4 +162,8 @@
   <data name="Appearance_Compact" xml:space="preserve"><value>Compact view</value></data>
   <data name="Appearance_CompactDescription" xml:space="preserve"><value>One line per event: time and title only. Click an event for end time and place.</value></data>
   <data name="Appearance_LanguageSection" xml:space="preserve"><value>Language and format</value></data>
+  <data name="About_Vibecoded" xml:space="preserve"><value>Vibecoded with {0} and {1} million tokens.</value></data>
+  <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecoded with {0}.</value></data>
+  <data name="General_TrayIcon" xml:space="preserve"><value>Show icon in the notification area</value></data>
+  <data name="General_TrayIconHint" xml:space="preserve"><value>Without it, right-click the bar at the bottom of the widget for the same menu, including Exit.</value></data>
 </root>
