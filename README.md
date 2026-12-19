@@ -78,13 +78,13 @@ More in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 | Where | What |
 | --- | --- |
-| Toolbar (hover, bottom) | New appointment, AI assistant (preview), refresh, lock/unlock position, settings |
+| Toolbar (hover, bottom) | New appointment, AI assistant (preview), refresh, lock/unlock position, settings, exit (asks briefly first) |
 | **+** on a day heading (hover) | New appointment on that day (opens Google Calendar) |
 | Pencil on an appointment (hover) | Edit it in Google Calendar |
 | Drag toolbar or a day heading | Move the widget (when unlocked). Resize it from the edges. |
 | Click an appointment | Details: time, location, description, link |
 | Right-click an appointment | Open in Google Calendar, open link, copy, details |
-| Tray icon | Show widget, refresh now, settings, lock, start with Windows, exit |
+| Tray icon (optional) | Show widget, refresh now, settings, lock, start with Windows, exit |
 
 ## Documentation
 

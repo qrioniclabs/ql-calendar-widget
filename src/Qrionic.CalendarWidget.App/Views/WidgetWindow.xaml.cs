@@ -110,6 +110,32 @@ public sealed partial class WidgetWindow : Window
     /// <summary>Shows the widget above other windows until the user clicks elsewhere.</summary>
     internal void ShowTemporarily() => _pinner.RaiseTemporarily();
 
+    /// <summary>Asks briefly whether to quit. Shown in the widget, which is raised for it.</summary>
+    internal async Task<bool> ConfirmExitAsync()
+    {
+        ShowTemporarily();
+        var dialog = new ContentDialog
+        {
+            XamlRoot = Content.XamlRoot,
+            RequestedTheme = Root.ActualTheme,
+            Title = _loc["Exit_ConfirmTitle"],
+            Content = new TextBlock { Text = _loc["Exit_ConfirmText"], TextWrapping = TextWrapping.Wrap },
+            PrimaryButtonText = _loc["Tray_Exit"],
+            CloseButtonText = _loc["Common_Cancel"],
+            DefaultButton = ContentDialogButton.Primary,
+        };
+
+        try
+        {
+            return await dialog.ShowAsync() == ContentDialogResult.Primary;
+        }
+        catch (InvalidOperationException)
+        {
+            // Another dialog is already open in this window.
+            return false;
+        }
+    }
+
     /// <summary>Allows the next close (app exit). Normal closes are cancelled: the widget lives in the tray.</summary>
     internal void CloseForExit()
     {

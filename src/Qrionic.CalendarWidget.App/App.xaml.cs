@@ -43,6 +43,7 @@ public partial class App : Application
     private DispatcherQueue _dispatcher = null!;
     private string _lastLanguage = string.Empty;
     private bool _exiting;
+    private bool _confirmingExit;
 
     internal App(SingleInstance instance, string[] args)
     {
@@ -106,7 +107,7 @@ public partial class App : Application
 
         _widgetViewModel = new WidgetViewModel(_sync, _settings, Localizer, () => _formatter, _dispatcher, _loggerFactory.CreateLogger<WidgetViewModel>());
         _widgetViewModel.SettingsRequested += (_, _) => OpenSettings();
-        _widgetViewModel.ExitRequested += (_, _) => Exit();
+        _widgetViewModel.ExitRequested += (_, _) => RequestExit();
         _widget = new WidgetWindow(_widgetViewModel, _settings, Localizer);
         _widget.ApplySettings();
         _widget.Activate();
@@ -260,7 +261,7 @@ public partial class App : Application
             new(Localizer["Tray_Lock"], () => _settings.Update(s => s.Locked = !locked), IsChecked: locked),
             new(Localizer["Tray_Autostart"], () => SafeSetAutostart(!autostart), IsChecked: autostart),
             TrayMenuItem.Separator,
-            new(Localizer["Tray_Exit"], Exit),
+            new(Localizer["Tray_Exit"], RequestExit),
         ];
     }
 
@@ -288,6 +289,33 @@ public partial class App : Application
         }
     }
 
+    /// <summary>Quit chosen by the user (toolbar, widget menu, tray): ask briefly first.</summary>
+    private async void RequestExit()
+    {
+        if (_confirmingExit || _exiting)
+        {
+            return;
+        }
+
+        _confirmingExit = true;
+        try
+        {
+            if (await _widget.ConfirmExitAsync())
+            {
+                Exit();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Exit confirmation failed.");
+        }
+        finally
+        {
+            _confirmingExit = false;
+        }
+    }
+
+    /// <summary>Quits without asking (also used by the updater to restart).</summary>
     private new void Exit()
     {
         if (_exiting)

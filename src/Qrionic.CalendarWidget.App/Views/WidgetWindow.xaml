@@ -264,6 +264,10 @@
                         ToolTipService.ToolTip="{x:Bind ViewModel.SettingsTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.SettingsTooltip, Mode=OneWay}">
                     <FontIcon Glyph="&#xE713;" FontSize="13" />
                 </Button>
+                <Button Style="{StaticResource ToolbarButtonStyle}" Command="{x:Bind ViewModel.ExitCommand}"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.ExitTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.ExitTooltip, Mode=OneWay}">
+                    <FontIcon Glyph="&#xE7E8;" FontSize="13" />
+                </Button>
             </StackPanel>
         </Grid>
 

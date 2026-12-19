@@ -21,7 +21,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Setting *General → Show icon in the notification area*: the tray icon can be switched off;
   the widget's toolbar menu offers the same entries.
 
+- Exit button in the widget toolbar, next to settings.
+
 ### Changed
+- Exiting (toolbar, widget menu, tray) asks briefly for confirmation, so the widget does not
+  disappear by accident.
 - *Compact view* is the first setting on the *Appearance* page.
 - *About* now says briefly "Vibecoded with …" (models and token count) above the list of
   technologies.

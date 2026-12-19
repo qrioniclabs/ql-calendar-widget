@@ -108,6 +108,9 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     public partial string SettingsTooltip { get; set; } = string.Empty;
 
     [ObservableProperty]
+    public partial string ExitTooltip { get; set; } = string.Empty;
+
+    [ObservableProperty]
     public partial string LockTooltip { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -236,6 +239,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         LockTooltip = _loc[settings.Locked ? "Toolbar_Unlock" : "Toolbar_Lock"];
         RefreshTooltip = _loc["Toolbar_Refresh"];
         SettingsTooltip = _loc["Toolbar_Settings"];
+        ExitTooltip = _loc["Tray_Exit"];
         AiTooltip = _loc["Toolbar_Ai"];
         NewEventTooltip = _loc["Toolbar_NewEvent"];
         SetupTitle = _loc["Agenda_Setup_Title"];

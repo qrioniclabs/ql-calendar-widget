@@ -166,4 +166,6 @@
   <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecoded with {0}.</value></data>
   <data name="General_TrayIcon" xml:space="preserve"><value>Show icon in the notification area</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Without it, right-click the bar at the bottom of the widget for the same menu, including Exit.</value></data>
+  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quit ql Calendar Widget?</value></data>
+  <data name="Exit_ConfirmText" xml:space="preserve"><value>The widget leaves the desktop, and reminders pause until you start it again.</value></data>
 </root>
