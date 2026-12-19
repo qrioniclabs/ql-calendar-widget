@@ -108,6 +108,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             new(LanguageSetting.System, loc["Common_System"]),
             new("en", "English"),
             new("de", "Deutsch"),
+            new("fr", "Français"),
         ];
 
         var systemCulture = CultureInfo.CurrentCulture;
@@ -258,6 +259,63 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         _sync.SnapshotChanged -= OnSnapshotChanged;
         _updates.StateChanged -= OnUpdateStateChanged;
+    }
+
+    // --- AI assistant (access only; nothing is sent yet) ---
+
+    [ObservableProperty]
+    public partial bool AiEnabled { get; set; }
+
+    [ObservableProperty]
+    public partial string AiEndpoint { get; set; } = string.Empty;
+
+    /// <summary>Why the entered address was not saved; empty when it is fine.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasAiEndpointError))]
+    public partial string AiEndpointError { get; set; } = string.Empty;
+
+    public bool HasAiEndpointError => AiEndpointError.Length > 0;
+
+    [ObservableProperty]
+    public partial string AiModel { get; set; } = string.Empty;
+
+    /// <summary>A key is stored. The key itself never comes back into the UI.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AiKeyPlaceholder))]
+    public partial bool HasAiKey { get; set; }
+
+    public string AiKeyPlaceholder => HasAiKey ? _loc["Ai_KeySaved"] : string.Empty;
+
+    partial void OnAiEnabledChanged(bool value) => Apply(s => s.Ai.Enabled = value);
+
+    partial void OnAiEndpointChanged(string value)
+    {
+        var text = value.Trim();
+        var result = AiEndpointValidator.Validate(text);
+        AiEndpointError = text.Length == 0 || result.IsValid ? string.Empty : _loc["UrlError_" + result.Error];
+        if (!HasAiEndpointError)
+        {
+            Apply(s => s.Ai.Endpoint = text);
+        }
+    }
+
+    partial void OnAiModelChanged(string value) => Apply(s => s.Ai.Model = value);
+
+    internal void SaveAiKey(string key)
+    {
+        var trimmed = key.Trim();
+        if (trimmed.Length > 0)
+        {
+            _settings.SetAiKey(trimmed);
+            HasAiKey = true;
+        }
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void RemoveAiKey()
+    {
+        _settings.SetAiKey(null);
+        HasAiKey = false;
     }
 
     // --- Updates ---
@@ -436,6 +494,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowTrayIcon = s.ShowTrayIcon;
         RemindersEnabled = s.RemindersEnabled;
         DefaultReminderMinutes = s.DefaultReminderMinutes;
+        AiEnabled = s.Ai.Enabled;
+        AiEndpoint = s.Ai.Endpoint;
+        AiModel = s.Ai.Model;
+        HasAiKey = !string.IsNullOrEmpty(s.Ai.ProtectedApiKey);
         RefreshNotificationState();
         _loading = false;
         UpdatePreview();

@@ -28,6 +28,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   [docs/THEMING.md](docs/THEMING.md). Switching applies at once, without a restart.
 - Setting *Appearance → Progress of running events*: colour stripe fills up (default), card
   fills up, or off.
+- French user interface (*Settings → Appearance → Language*).
+- Sundays have a reddish day heading. Themes can set the colour with the new token `Sunday`.
+- Settings page *AI*: switch the assistant on or off and store the API address, model and key of
+  an OpenAI-compatible service (the key is encrypted with DPAPI). The assistant itself is still in
+  progress; nothing is sent yet.
 - Exit button in the widget toolbar, next to settings.
 - *About → Support the project*: small PayPal and Ko-fi buttons that open the maintainer's
   pages in the browser. The GitHub repository shows a matching "Sponsor" button.
@@ -35,6 +40,9 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 ### Changed
 - Running events no longer show a thin progress bar at the bottom of the card; the colour stripe
   shows the progress instead (see the new setting).
+- Day headings read "Today, Saturday" and "Tomorrow, Sunday" with the date next to them, in the
+  same style as the other days.
+- The AI button in the toolbar only shows when the assistant is switched on (off by default).
 - Exiting (toolbar, widget menu, tray) asks briefly for confirmation, so the widget does not
   disappear by accident.
 - *Compact view* is the first setting on the *Appearance* page.

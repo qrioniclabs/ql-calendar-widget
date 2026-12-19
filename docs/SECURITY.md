@@ -14,6 +14,7 @@ Please do not open a public issue for security problems. Contact qrionic labs pr
 | Asset | Threat | Protection |
 | --- | --- | --- |
 | Secret iCal address (equivalent to read access to the calendar) | Leaks via settings file, backups, cloud sync, logs, screenshots, network | DPAPI encryption, never logged, masked in UI, HTTPS only |
+| AI service key (optional) | Leaks via settings file, backups, logs, screenshots | DPAPI encryption, never logged, never shown again after saving |
 | Appointment contents | Leaks via cache, logs, crash reports | Encrypted cache, no content in logs, no telemetry |
 | The PC | Malicious calendar content (huge files, crafted HTML, links) | Size/time limits, text sanitising, only http(s) links opened, only on click |
 
@@ -38,6 +39,8 @@ including DPAPI-protected data), and a compromised calendar provider.
   (`CurrentUser` scope plus app-specific entropy) before they are written to `settings.json`
   (prefix `dpapi1:`). Copying the settings file to another PC or user account does not expose
   the address.
+- **AI key:** encrypted the same way. The password box is emptied as soon as the key is saved, and
+  the stored key is never decrypted into the form. *Remove key* deletes it.
 - **In the UI:** addresses are shown masked (`calendar.google.com/…••••/basic.ics`). The input
   is a password box. When you edit a calendar, the stored address is never decrypted into the
   form: leave it empty to keep it.
@@ -53,6 +56,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 | Input | Validation |
 | --- | --- |
 | Calendar address | Length limit; absolute URI; scheme `https` (or `webcal` → `https`); no user info; known-wrong Google links (embed/page) refused with an explanation |
+| AI service address | `https` only; no user info, query or fragment; at most 500 characters. Anything else is not saved |
 | Calendar download | 30 s timeout, 25 MB limit enforced on the *decompressed* stream (protects against decompression bombs), HTML error pages detected, parser errors contained per calendar |
 | Calendar content | Event text is plain text: HTML is converted to text, control and bidirectional-override characters are removed, length is capped. Nothing is rendered as HTML or executed. |
 | Links in events | Only `http`/`https` are opened, only on an explicit click, and the target host is shown on the button. `file:`, `javascript:` and custom protocols are ignored. |
@@ -79,6 +83,8 @@ including DPAPI-protected data), and a compromised calendar provider.
   name) is plain text, never markup. `reminders.json` stores only hashed keys and times, no
   calendar text. Whether reminder text appears on the lock screen follows the Windows
   notification settings.
+- **AI assistant** (off by default): the settings can be stored, but this version makes no request
+  to the service.
 - **Support links** (*About*: PayPal, Ko-fi) only open the respective page in your browser; the
   app itself makes no request to these services.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or

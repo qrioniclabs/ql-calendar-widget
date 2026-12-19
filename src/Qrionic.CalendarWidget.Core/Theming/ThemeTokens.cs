@@ -51,6 +51,7 @@ public static class ThemeTokens
         Color("ToolbarBackground", "Widget.ToolbarBackgroundBrush"),
         Color("Today", "Widget.TodayBrush"),
         Color("TodayForeground", "Widget.TodayForegroundBrush"),
+        Color("Sunday", "Widget.SundayBrush"),
         Color("Now", "Widget.NowBrush"),
         Color("NowPill", "Widget.NowPillBrush"),
         Color("Warning", "Widget.WarningBrush"),

@@ -197,4 +197,16 @@
   <data name="Progress_Off" xml:space="preserve">
     <value>Aus</value>
   </data>
+  <data name="Nav_Ai" xml:space="preserve"><value>KI</value></data>
+  <data name="Ai_Enabled" xml:space="preserve"><value>KI-Assistent verwenden</value></data>
+  <data name="Ai_EnabledHint" xml:space="preserve"><value>Zeigt den KI-Knopf in der Leiste des Widgets. Ausgeschaltet ist der Knopf ausgeblendet.</value></data>
+  <data name="Ai_InProgress" xml:space="preserve"><value>Der Assistent ist noch in Arbeit. Du kannst deinen Zugang schon eintragen; gesendet wird noch nichts.</value></data>
+  <data name="Ai_Endpoint" xml:space="preserve"><value>API-Adresse</value></data>
+  <data name="Ai_EndpointHint" xml:space="preserve"><value>Basisadresse eines Dienstes mit OpenAI-kompatibler API.</value></data>
+  <data name="Ai_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Ai_ModelHint" xml:space="preserve"><value>Genau so, wie dein Anbieter es nennt.</value></data>
+  <data name="Ai_Key" xml:space="preserve"><value>API-Schlüssel</value></data>
+  <data name="Ai_KeyHint" xml:space="preserve"><value>Wird verschlüsselt für dein Windows-Konto gespeichert und nie wieder angezeigt.</value></data>
+  <data name="Ai_KeySaved" xml:space="preserve"><value>Gespeichert. Zum Ersetzen neu eingeben.</value></data>
+  <data name="Ai_KeyRemove" xml:space="preserve"><value>Schlüssel entfernen</value></data>
 </root>

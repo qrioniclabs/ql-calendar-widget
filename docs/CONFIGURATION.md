@@ -44,7 +44,7 @@ At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Language | System default | English or German. If Windows uses neither, English. |
+| Language | System default | English, German or French. If Windows uses none of them, English. |
 | Date format | System default | Any specific culture (for example *Deutsch (Deutschland)*, *English (United Kingdom)*). Controls weekday/month names and date order. |
 | Time format | Regional default | Regional default / 24-hour / 12-hour |
 
@@ -62,6 +62,17 @@ and the reminder is less than 24 hours old. After a long absence at most five sh
 Windows' *Do not disturb* is respected: reminders then go quietly to the notification centre.
 *Show a test reminder* shows what to expect. If Windows blocks notifications for the app, the
 page says so and links to the Windows settings.
+
+## AI
+
+The assistant itself is still in progress: the page stores your access, but **nothing is sent yet**.
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| Use the AI assistant | off | Shows the AI button in the widget's toolbar. While it is off, the button is hidden and the fields below cannot be edited; values entered before are kept. |
+| API address | empty | Base address of a service with an OpenAI-compatible API, for example `https://api.example.com/v1`. `https://` only, without user name, password, query or fragment. |
+| Model | empty | The model name exactly as the provider spells it. Up to 200 characters. |
+| API key | empty | Stored encrypted and never shown again. Enter a new one to replace it; *Remove key* deletes it. |
 
 ## General
 
@@ -111,6 +122,12 @@ Example (abbreviated):
   "showTrayIcon": true,
   "remindersEnabled": true,
   "defaultReminderMinutes": 15,
+  "ai": {
+    "enabled": false,
+    "endpoint": "https://api.example.com/v1",
+    "model": "model-name",
+    "protectedApiKey": "dpapi1:AQAAANCMnd8BFdER…"
+  },
   "window": { "x": 1500, "y": 80, "width": 360, "height": 640 },
   "sources": [
     {
@@ -125,8 +142,8 @@ Example (abbreviated):
 }
 ```
 
-`protectedUrl` is encrypted for the current Windows user. It cannot be written by hand, and
-it cannot be decrypted on another PC or by another user (see [SECURITY.md](SECURITY.md)).
+`protectedUrl` and `protectedApiKey` are encrypted for the current Windows user. They cannot be
+written by hand, and they cannot be decrypted on another PC or by another user (see [SECURITY.md](SECURITY.md)).
 Copy everything else freely.
 
 ## Command-line options

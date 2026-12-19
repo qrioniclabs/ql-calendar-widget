@@ -6,14 +6,14 @@ using Qrionic.CalendarWidget.Core.Formatting;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
 
-/// <summary>One day block of the agenda: a header line ("Today Fr, 18. Dez.") and its rows.</summary>
+/// <summary>One day block of the agenda: a header line ("Today, Friday  18. Dez.") and its rows.</summary>
 public sealed class DayViewModel
 {
     public DayViewModel(AgendaDay day, DateOnly today, bool isFirst, DisplayFormatter formatter, IReadOnlyList<AgendaItemViewModel> items, TypographyViewModel typography, string? addTooltip)
     {
         Date = day.Date;
         IsToday = day.IsToday;
-        Title = formatter.DayTitle(day.Date, today);
+        Title = formatter.DayHeading(day.Date, today);
         Subtitle = formatter.DaySubtitle(day.Date, today);
         Items = new ObservableCollection<AgendaItemViewModel>(items);
         Typography = typography;
@@ -29,7 +29,10 @@ public sealed class DayViewModel
 
     public Visibility TodayVisibility => IsToday ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility NotTodayVisibility => IsToday ? Visibility.Collapsed : Visibility.Visible;
+    /// <summary>Sundays have their own heading colour; "today" wins when both apply.</summary>
+    public Visibility SundayVisibility => !IsToday && Date.DayOfWeek == DayOfWeek.Sunday ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility PlainDayVisibility => !IsToday && Date.DayOfWeek != DayOfWeek.Sunday ? Visibility.Visible : Visibility.Collapsed;
 
     public string Title { get; }
 

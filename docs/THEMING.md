@@ -84,7 +84,8 @@ Per mode (in `<light>` / `<dark>`):
 | `CardBackground` / `CardBorder` / `CardHover` | `Widget.Card…Brush` | Event card surface, outline, hover overlay |
 | `Divider` | `Widget.DividerBrush` | Line between days |
 | `ToolbarBackground` | `Widget.ToolbarBackgroundBrush` | Hover toolbar at the bottom |
-| `Today` / `TodayForeground` | `Widget.Today…Brush` | "Today" heading |
+| `Today` / `TodayForeground` | `Widget.Today…Brush` | Heading of today |
+| `Sunday` | `Widget.SundayBrush` | Heading of Sundays (`Today` wins if today is a Sunday) |
 | `Now` / `NowPill` | `Widget.Now…Brush` | "Now" line and its time pill |
 | `Warning` | `Widget.WarningBrush` | Sync problems in the status line |
 | `NowLineOpacity` | `Widget.NowLineOpacity` | 0–1 |

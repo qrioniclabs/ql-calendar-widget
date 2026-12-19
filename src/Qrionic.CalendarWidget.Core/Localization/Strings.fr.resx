@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings. Keep keys identical in all Strings.*.resx files (a unit test enforces this). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Name" xml:space="preserve"><value>ql Calendar Widget</value></data>
+  <data name="App_Brand" xml:space="preserve"><value>qrionic labs</value></data>
+  <data name="Agenda_Today" xml:space="preserve"><value>Aujourd’hui</value></data>
+  <data name="Agenda_Tomorrow" xml:space="preserve"><value>Demain</value></data>
+  <data name="Agenda_AllDay" xml:space="preserve"><value>Toute la journée</value></data>
+  <data name="Agenda_Until" xml:space="preserve"><value>jusqu’à {0}</value></data>
+  <data name="Agenda_From" xml:space="preserve"><value>à partir de {0}</value></data>
+  <data name="Agenda_DayOfDays" xml:space="preserve"><value>Jour {0}/{1}</value></data>
+  <data name="Agenda_NoTitle" xml:space="preserve"><value>(Sans titre)</value></data>
+  <data name="Agenda_Now" xml:space="preserve"><value>Maintenant</value></data>
+  <data name="Agenda_Tentative" xml:space="preserve"><value>Provisoire</value></data>
+  <data name="Agenda_Empty" xml:space="preserve"><value>Aucun événement dans les {0} prochains jours.</value></data>
+  <data name="Agenda_Loading" xml:space="preserve"><value>Chargement de l’agenda…</value></data>
+  <data name="Agenda_Setup_Title" xml:space="preserve"><value>Connecter un agenda</value></data>
+  <data name="Agenda_Setup_Text" xml:space="preserve"><value>Ajoutez l’adresse iCal privée de votre agenda pour commencer.</value></data>
+  <data name="Agenda_Setup_Button" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="Status_Offline" xml:space="preserve"><value>Hors ligne · dernière mise à jour {0}</value></data>
+  <data name="Status_SourceError" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="Status_Updated" xml:space="preserve"><value>Mis à jour {0}</value></data>
+  <data name="Status_Syncing" xml:space="preserve"><value>Mise à jour…</value></data>
+  <data name="Toolbar_Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Toolbar_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Toolbar_Lock" xml:space="preserve"><value>Verrouiller la position et la taille</value></data>
+  <data name="Toolbar_Unlock" xml:space="preserve"><value>Déverrouiller la position et la taille</value></data>
+  <data name="Details_OpenLink" xml:space="preserve"><value>Ouvrir le lien</value></data>
+  <data name="Details_Calendar" xml:space="preserve"><value>Agenda</value></data>
+  <data name="Tray_Tooltip" xml:space="preserve"><value>ql Calendar Widget</value></data>
+  <data name="Tray_ShowWidget" xml:space="preserve"><value>Afficher le widget</value></data>
+  <data name="Tray_Refresh" xml:space="preserve"><value>Actualiser maintenant</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Paramètres…</value></data>
+  <data name="Tray_Lock" xml:space="preserve"><value>Verrouiller la position</value></data>
+  <data name="Tray_Autostart" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="SyncError_Network" xml:space="preserve"><value>Pas de connexion</value></data>
+  <data name="SyncError_Timeout" xml:space="preserve"><value>Le serveur n’a pas répondu à temps</value></data>
+  <data name="SyncError_NotFound" xml:space="preserve"><value>Agenda introuvable – le lien a peut-être été réinitialisé</value></data>
+  <data name="SyncError_AccessDenied" xml:space="preserve"><value>Accès refusé – veuillez vérifier le lien</value></data>
+  <data name="SyncError_ServerError" xml:space="preserve"><value>Erreur du serveur, nouvel essai plus tard</value></data>
+  <data name="SyncError_HttpError" xml:space="preserve"><value>Réponse inattendue du serveur</value></data>
+  <data name="SyncError_TooLarge" xml:space="preserve"><value>L’agenda est trop volumineux</value></data>
+  <data name="SyncError_InvalidContent" xml:space="preserve"><value>Le lien ne renvoie pas d’agenda iCal</value></data>
+  <data name="SyncError_ParseError" xml:space="preserve"><value>Les données de l’agenda n’ont pas pu être lues</value></data>
+  <data name="SyncError_UrlMissing" xml:space="preserve"><value>Aucune adresse configurée</value></data>
+  <data name="SyncError_UrlUnreadable" xml:space="preserve"><value>Veuillez saisir à nouveau l’adresse sur ce PC</value></data>
+  <data name="SyncError_None" xml:space="preserve"><value>OK</value></data>
+  <data name="UrlError_Empty" xml:space="preserve"><value>Veuillez saisir une adresse.</value></data>
+  <data name="UrlError_TooLong" xml:space="preserve"><value>L’adresse est trop longue.</value></data>
+  <data name="UrlError_Malformed" xml:space="preserve"><value>Ce n’est pas une adresse web valide.</value></data>
+  <data name="UrlError_InsecureScheme" xml:space="preserve"><value>Seules les adresses sécurisées https:// sont prises en charge.</value></data>
+  <data name="UrlError_UnsupportedScheme" xml:space="preserve"><value>Seules les adresses https:// et webcal:// sont prises en charge.</value></data>
+  <data name="UrlError_GoogleEmbedLink" xml:space="preserve"><value>Ceci est un lien d’intégration Google. Veuillez utiliser l’« Adresse secrète au format iCal » des paramètres de l’agenda.</value></data>
+  <data name="UrlError_GooglePageLink" xml:space="preserve"><value>Ceci est un lien vers une page Google Agenda. Veuillez utiliser l’« Adresse secrète au format iCal » des paramètres de l’agenda.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Nav_Calendars" xml:space="preserve"><value>Agendas</value></data>
+  <data name="Nav_Appearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Nav_General" xml:space="preserve"><value>Général</value></data>
+  <data name="Nav_About" xml:space="preserve"><value>À propos</value></data>
+  <data name="Calendars_Description" xml:space="preserve"><value>Les agendas sont connectés par leur adresse iCal privée. L’adresse est enregistrée chiffrée pour votre compte Windows.</value></data>
+  <data name="Calendars_Add" xml:space="preserve"><value>Ajouter un agenda</value></data>
+  <data name="Calendars_Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Calendars_Remove" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Calendars_RemoveConfirm" xml:space="preserve"><value>Supprimer l’agenda « {0} » ?</value></data>
+  <data name="Calendars_Enabled" xml:space="preserve"><value>Afficher dans le widget</value></data>
+  <data name="Calendars_StatusOk" xml:space="preserve"><value>Mis à jour {0}</value></data>
+  <data name="Calendars_StatusPending" xml:space="preserve"><value>En attente de la première mise à jour</value></data>
+  <data name="Calendars_Empty" xml:space="preserve"><value>Aucun agenda pour l’instant.</value></data>
+  <data name="Calendars_HowTo" xml:space="preserve"><value>Où trouver l’adresse ?</value></data>
+  <data name="Calendars_HowToText" xml:space="preserve"><value>Google Agenda sur le Web → Paramètres → sélectionnez votre agenda → « Intégrer l’agenda » → « Adresse secrète au format iCal ». Traitez ce lien comme un mot de passe.</value></data>
+  <data name="Source_DialogAddTitle" xml:space="preserve"><value>Ajouter un agenda</value></data>
+  <data name="Source_DialogEditTitle" xml:space="preserve"><value>Modifier l’agenda</value></data>
+  <data name="Source_Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Source_NamePlaceholder" xml:space="preserve"><value>p. ex. Personnel</value></data>
+  <data name="Source_DefaultName" xml:space="preserve"><value>Agenda</value></data>
+  <data name="Source_Url" xml:space="preserve"><value>Adresse iCal privée</value></data>
+  <data name="Source_UrlKeep" xml:space="preserve"><value>Laisser vide pour conserver l’adresse actuelle</value></data>
+  <data name="Source_Color" xml:space="preserve"><value>Couleur</value></data>
+  <data name="Source_Test" xml:space="preserve"><value>Tester la connexion</value></data>
+  <data name="Source_Testing" xml:space="preserve"><value>Test en cours…</value></data>
+  <data name="Source_TestOk" xml:space="preserve"><value>Connecté : {0} ({1} entrées)</value></data>
+  <data name="Source_TestOkNoName" xml:space="preserve"><value>Connecté ({0} entrées)</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Common_System" xml:space="preserve"><value>Valeur par défaut du système</value></data>
+  <data name="Appearance_Theme" xml:space="preserve"><value>Mode de couleur</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Utiliser le réglage de Windows</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Appearance_Glass" xml:space="preserve"><value>Teinte du verre</value></data>
+  <data name="Appearance_GlassDescription" xml:space="preserve"><value>Des valeurs plus basses laissent mieux transparaître le fond d’écran.</value></data>
+  <data name="Appearance_FontScale" xml:space="preserve"><value>Taille du texte</value></data>
+  <data name="Appearance_DaysAhead" xml:space="preserve"><value>Jours affichés</value></data>
+  <data name="Appearance_ShowPast" xml:space="preserve"><value>Afficher les événements passés du jour</value></data>
+  <data name="General_Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="General_DateFormat" xml:space="preserve"><value>Format de date</value></data>
+  <data name="General_TimeFormat" xml:space="preserve"><value>Format de l’heure</value></data>
+  <data name="General_Preview" xml:space="preserve"><value>Aperçu : {0}</value></data>
+  <data name="Clock_System" xml:space="preserve"><value>Valeur régionale par défaut</value></data>
+  <data name="Clock_H24" xml:space="preserve"><value>24 heures</value></data>
+  <data name="Clock_H12" xml:space="preserve"><value>12 heures</value></data>
+  <data name="General_Refresh" xml:space="preserve"><value>Actualiser toutes les (minutes)</value></data>
+  <data name="General_Autostart" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="About_By" xml:space="preserve"><value>par qrionic labs</value></data>
+  <data name="About_License" xml:space="preserve"><value>Open source sous licence MIT.</value></data>
+  <data name="About_ThirdParty" xml:space="preserve"><value>Mentions des composants tiers</value></data>
+  <data name="About_OpenLogs" xml:space="preserve"><value>Ouvrir le dossier des journaux</value></data>
+  <data name="About_OpenData" xml:space="preserve"><value>Ouvrir le dossier des paramètres</value></data>
+  <data name="About_Privacy" xml:space="preserve"><value>Aucune télémétrie. Les données de vos agendas restent sur ce PC.</value></data>
+  <data name="Notice_SettingsReset" xml:space="preserve"><value>Vos paramètres n’ont pas pu être lus et ont été restaurés depuis une sauvegarde ou réinitialisés.</value></data>
+  <data name="Menu_OpenInGoogle" xml:space="preserve"><value>Ouvrir dans Google Agenda</value></data>
+  <data name="Menu_Copy" xml:space="preserve"><value>Copier</value></data>
+  <data name="Menu_Details" xml:space="preserve"><value>Détails</value></data>
+  <data name="Toolbar_Ai" xml:space="preserve"><value>Assistant IA</value></data>
+  <data name="Ai_Title" xml:space="preserve"><value>Créer un événement avec l’IA</value></data>
+  <data name="Ai_Placeholder" xml:space="preserve"><value>p. ex. Déjeuner avec Anna demain à 12:30</value></data>
+  <data name="Ai_Send" xml:space="preserve"><value>Envoyer</value></data>
+  <data name="Ai_ComingSoon" xml:space="preserve"><value>L’assistant IA arrive bientôt. Rien n’a été envoyé.</value></data>
+  <data name="Settings_AutoSave" xml:space="preserve"><value>Les modifications sont enregistrées automatiquement.</value></data>
+  <data name="Calendars_AddedTitle" xml:space="preserve"><value>Agenda ajouté</value></data>
+  <data name="Calendars_AddedText" xml:space="preserve"><value>Votre agenda se trouve maintenant sur le bureau, derrière vos fenêtres. Appuyez sur Win+D pour le voir à tout moment.</value></data>
+  <data name="Updates_Title" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="Updates_Check" xml:space="preserve"><value>Rechercher des mises à jour</value></data>
+  <data name="Updates_Checking" xml:space="preserve"><value>Recherche de mises à jour…</value></data>
+  <data name="Updates_UpToDate" xml:space="preserve"><value>ql Calendar Widget est à jour.</value></data>
+  <data name="Updates_Downloading" xml:space="preserve"><value>Téléchargement de la version {0}… {1} %</value></data>
+  <data name="Updates_Ready" xml:space="preserve"><value>La version {0} est prête et sera installée au prochain démarrage.</value></data>
+  <data name="Updates_Restart" xml:space="preserve"><value>Redémarrer maintenant</value></data>
+  <data name="Updates_Failed" xml:space="preserve"><value>Impossible de rechercher des mises à jour. L’application réessaiera plus tard.</value></data>
+  <data name="Updates_NotInstalled" xml:space="preserve"><value>Les mises à jour automatiques sont disponibles si l’application a été installée avec le programme d’installation de GitHub Releases.</value></data>
+  <data name="Updates_Auto" xml:space="preserve"><value>Rechercher automatiquement des mises à jour</value></data>
+  <data name="About_Repository" xml:space="preserve"><value>Code source sur GitHub</value></data>
+  <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Redémarrer pour passer à la version {0}</value></data>
+  <data name="Toolbar_NewEvent" xml:space="preserve"><value>Nouvel événement (ouvre Google Agenda)</value></data>
+  <data name="Day_Add" xml:space="preserve"><value>Nouvel événement ce jour-là (ouvre Google Agenda)</value></data>
+  <data name="Card_Edit" xml:space="preserve"><value>Modifier dans Google Agenda</value></data>
+  <data name="Google_Title" xml:space="preserve"><value>Compte Google</value></data>
+  <data name="Google_Text" xml:space="preserve"><value>Connectez-vous avec Google pour créer et modifier des événements directement dans le widget. D’ici là, les nouveaux événements et les modifications s’ouvrent dans Google Agenda dans votre navigateur.</value></data>
+  <data name="Google_Connect" xml:space="preserve"><value>Connecter un compte Google</value></data>
+  <data name="Common_ComingSoon" xml:space="preserve"><value>Bientôt disponible</value></data>
+  <data name="About_BuiltWith" xml:space="preserve"><value>Développé avec .NET 10 · WinUI 3 (Windows App SDK) · Ical.Net · CommunityToolkit.Mvvm · Velopack</value></data>
+  <data name="Nav_Reminders" xml:space="preserve"><value>Rappels</value></data>
+  <data name="Reminders_Enabled" xml:space="preserve"><value>Afficher les rappels</value></data>
+  <data name="Reminders_EnabledHint" xml:space="preserve"><value>Une notification Windows avec un son, aux heures de rappel définies dans votre agenda.</value></data>
+  <data name="Reminders_Default" xml:space="preserve"><value>Rappel par défaut (minutes avant)</value></data>
+  <data name="Reminders_DefaultHint" xml:space="preserve"><value>Pour les événements sans rappel propre. 0 ou vide : aucun. Ne s’applique pas aux événements d’une journée entière.</value></data>
+  <data name="Reminders_Test" xml:space="preserve"><value>Afficher un rappel de test</value></data>
+  <data name="Reminders_Blocked" xml:space="preserve"><value>Windows bloque les notifications de cette application ; les rappels ne peuvent donc pas s’afficher.</value></data>
+  <data name="Reminders_OpenWindowsSettings" xml:space="preserve"><value>Ouvrir les paramètres Windows</value></data>
+  <data name="Reminder_Snooze" xml:space="preserve"><value>Répéter</value></data>
+  <data name="Reminder_Dismiss" xml:space="preserve"><value>Ignorer</value></data>
+  <data name="Reminder_SnoozeMinutes" xml:space="preserve"><value>Dans {0} minutes</value></data>
+  <data name="Reminder_TestTitle" xml:space="preserve"><value>Rappel de test</value></data>
+  <data name="Reminder_TestText" xml:space="preserve"><value>Voici à quoi ressembleront vos rappels</value></data>
+  <data name="Appearance_Compact" xml:space="preserve"><value>Affichage compact</value></data>
+  <data name="Appearance_CompactDescription" xml:space="preserve"><value>Une ligne par événement : heure et titre seulement. Cliquez sur un événement pour voir la fin et le lieu.</value></data>
+  <data name="Appearance_LanguageSection" xml:space="preserve"><value>Langue et format</value></data>
+  <data name="About_Vibecoded" xml:space="preserve"><value>Vibecodé avec {0} et {1} millions de tokens.</value></data>
+  <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecodé avec {0}.</value></data>
+  <data name="General_TrayIcon" xml:space="preserve"><value>Afficher l’icône dans la zone de notification</value></data>
+  <data name="General_TrayIconHint" xml:space="preserve"><value>Sans elle, un clic droit sur la barre en bas du widget ouvre le même menu, y compris Quitter.</value></data>
+  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quitter ql Calendar Widget ?</value></data>
+  <data name="Exit_ConfirmText" xml:space="preserve"><value>Le widget disparaît du bureau et les rappels sont suspendus jusqu’au prochain démarrage.</value></data>
+  <data name="About_SupportTitle" xml:space="preserve"><value>Soutenir le projet</value></data>
+  <data name="About_SupportText" xml:space="preserve"><value>Le widget vous plaît ? Une petite contribution l’aide à évoluer. S’ouvre dans votre navigateur.</value></data>
+  <data name="Appearance_Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Appearance_StyleDescription" xml:space="preserve">
+    <value>Polices, couleurs et formes. Vos propres thèmes sont des fichiers XML dans le dossier des thèmes ; les nouveaux apparaissent quand vous rouvrez les paramètres.</value>
+  </data>
+  <data name="Appearance_StyleFolder" xml:space="preserve">
+    <value>Ouvrir le dossier des thèmes</value>
+  </data>
+  <data name="Style_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Appearance_Progress" xml:space="preserve">
+    <value>Progression des événements en cours</value>
+  </data>
+  <data name="Appearance_ProgressDescription" xml:space="preserve">
+    <value>Indique la part déjà écoulée d’un événement.</value>
+  </data>
+  <data name="Progress_Stripe" xml:space="preserve">
+    <value>La bande de couleur se remplit</value>
+  </data>
+  <data name="Progress_Fill" xml:space="preserve">
+    <value>La carte se remplit</value>
+  </data>
+  <data name="Progress_Off" xml:space="preserve">
+    <value>Désactivée</value>
+  </data>
+  <data name="Nav_Ai" xml:space="preserve"><value>IA</value></data>
+  <data name="Ai_Enabled" xml:space="preserve"><value>Utiliser l’assistant IA</value></data>
+  <data name="Ai_EnabledHint" xml:space="preserve"><value>Affiche le bouton IA dans la barre du widget. Désactivé, le bouton est masqué.</value></data>
+  <data name="Ai_InProgress" xml:space="preserve"><value>L’assistant est encore en développement. Vous pouvez déjà saisir votre accès ; rien n’est envoyé pour l’instant.</value></data>
+  <data name="Ai_Endpoint" xml:space="preserve"><value>Adresse de l’API</value></data>
+  <data name="Ai_EndpointHint" xml:space="preserve"><value>Adresse de base d’un service avec une API compatible OpenAI.</value></data>
+  <data name="Ai_Model" xml:space="preserve"><value>Modèle</value></data>
+  <data name="Ai_ModelHint" xml:space="preserve"><value>Exactement comme votre fournisseur le nomme.</value></data>
+  <data name="Ai_Key" xml:space="preserve"><value>Clé API</value></data>
+  <data name="Ai_KeyHint" xml:space="preserve"><value>Enregistrée chiffrée pour votre compte Windows et jamais réaffichée.</value></data>
+  <data name="Ai_KeySaved" xml:space="preserve"><value>Enregistrée. Saisir pour remplacer.</value></data>
+  <data name="Ai_KeyRemove" xml:space="preserve"><value>Supprimer la clé</value></data>
+</root>

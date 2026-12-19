@@ -68,6 +68,10 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string AiTooltip { get; set; } = string.Empty;
 
+    /// <summary>The AI button is only there when the user switched the assistant on.</summary>
+    [ObservableProperty]
+    public partial bool IsAiEnabled { get; set; }
+
     [ObservableProperty]
     public partial string NewEventTooltip { get; set; } = string.Empty;
 
@@ -252,6 +256,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         SettingsTooltip = _loc["Toolbar_Settings"];
         ExitTooltip = _loc["Tray_Exit"];
         AiTooltip = _loc["Toolbar_Ai"];
+        IsAiEnabled = settings.Ai.Enabled;
         NewEventTooltip = _loc["Toolbar_NewEvent"];
         SetupTitle = _loc["Agenda_Setup_Title"];
         SetupText = _loc["Agenda_Setup_Text"];

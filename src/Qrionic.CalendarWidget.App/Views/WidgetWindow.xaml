@@ -143,7 +143,7 @@
                 AllDayTemplate="{StaticResource AllDayTemplate}"
                 NowTemplate="{StaticResource NowTemplate}" />
 
-            <!-- One day: header line ("Today  Fr, 18. Dez.") and its rows. The header doubles as drag handle. -->
+            <!-- One day: header line ("Today, Friday  18. Dez.") and its rows. The header doubles as drag handle. -->
             <DataTemplate x:Key="DayTemplate" x:DataType="vm:DayViewModel">
                 <StackPanel Background="Transparent" PointerEntered="OnDayPointerEntered" PointerExited="OnDayPointerExited" PointerCanceled="OnDayPointerExited">
                     <Rectangle Height="1" Fill="{ThemeResource Widget.DividerBrush}" Margin="2,2,2,8" Visibility="{x:Bind DividerVisibility}" />
@@ -154,7 +154,9 @@
                         <StackPanel Orientation="Horizontal" Spacing="6" Padding="2,0,0,1" VerticalAlignment="Center">
                             <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind TodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
                                        FontWeight="SemiBold" Foreground="{ThemeResource Widget.TodayBrush}" />
-                            <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind NotTodayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
+                            <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind SundayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
+                                       FontWeight="SemiBold" Foreground="{ThemeResource Widget.SundayBrush}" />
+                            <TextBlock Text="{x:Bind Title}" Visibility="{x:Bind PlainDayVisibility}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
                                        FontWeight="SemiBold" Foreground="{ThemeResource Widget.TextPrimaryBrush}" />
                             <TextBlock Text="{x:Bind Subtitle}" FontSize="{x:Bind Typography.DayLabelSize, Mode=OneWay}"
                                        Foreground="{ThemeResource Widget.TextTertiaryBrush}" />
@@ -245,7 +247,7 @@
                         ToolTipService.ToolTip="{x:Bind ViewModel.NewEventTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.NewEventTooltip, Mode=OneWay}">
                     <FontIcon Glyph="&#xE710;" FontSize="13" />
                 </Button>
-                <Button x:Name="AiButton" Style="{StaticResource ToolbarButtonStyle}"
+                <Button x:Name="AiButton" Style="{StaticResource ToolbarButtonStyle}" Visibility="{x:Bind ViewModel.IsAiEnabled, Mode=OneWay}"
                         ToolTipService.ToolTip="{x:Bind ViewModel.AiTooltip, Mode=OneWay}" AutomationProperties.Name="{x:Bind ViewModel.AiTooltip, Mode=OneWay}">
                     <FontIcon Glyph="&#xE99A;" FontSize="14" />
                     <Button.Flyout>

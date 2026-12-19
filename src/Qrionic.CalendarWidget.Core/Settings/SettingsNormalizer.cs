@@ -1,6 +1,7 @@
 using System.Globalization;
 using Qrionic.CalendarWidget.Core.Ics;
 using Qrionic.CalendarWidget.Core.Reminders;
+using Qrionic.CalendarWidget.Core.Security;
 
 namespace Qrionic.CalendarWidget.Core.Settings;
 
@@ -17,8 +18,9 @@ public static class SettingsNormalizer
     public const int MaxSources = 50;
     public const int MaxNameLength = 100;
     public const int MaxVisualThemeLength = 120;
+    public const int MaxAiModelLength = 200;
 
-    public static readonly IReadOnlyList<string> SupportedLanguages = ["en", "de"];
+    public static readonly IReadOnlyList<string> SupportedLanguages = ["en", "de", "fr"];
 
     /// <summary>Normalizes in place and returns a list of human-readable fixes (for logging).</summary>
     public static IReadOnlyList<string> Normalize(AppSettings settings)
@@ -83,6 +85,17 @@ public static class SettingsNormalizer
         settings.DefaultReminderMinutes = Clamp(settings.DefaultReminderMinutes, 0, ReminderPlanner.MaxDefaultMinutes, nameof(settings.DefaultReminderMinutes), fixes);
         settings.GlassOpacity = ClampDouble(settings.GlassOpacity, 0, 1, 0.6);
         settings.FontScale = ClampDouble(settings.FontScale, 0.8, 1.5, 1.0);
+
+        settings.Ai ??= new AiSettings();
+        settings.Ai.Endpoint = settings.Ai.Endpoint?.Trim() ?? string.Empty;
+        if (settings.Ai.Endpoint.Length > 0 && !AiEndpointValidator.Validate(settings.Ai.Endpoint).IsValid)
+        {
+            settings.Ai.Endpoint = string.Empty;
+            fixes.Add("Invalid AI address removed.");
+        }
+
+        var model = new string((settings.Ai.Model ?? string.Empty).Where(c => !char.IsControl(c)).ToArray()).Trim();
+        settings.Ai.Model = model.Length > MaxAiModelLength ? model[..MaxAiModelLength] : model;
 
         if (settings.Window is { } w && (w.Width < 120 || w.Height < 120 || w.Width > 10000 || w.Height > 10000))
         {

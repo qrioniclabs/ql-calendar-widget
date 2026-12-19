@@ -33,7 +33,7 @@ planner sits on a real desk.
 - **Lives on the desktop**: stays behind your windows, stays visible with *Show desktop*
   (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon (can be hidden). It can be locked in place and started
   with Windows.
-- **English and German**, switchable at any time. Date and time formats follow your region
+- **English, German and French**, switchable at any time. Date and time formats follow your region
   or can be overridden (12/24-hour clock).
 - **Works offline**: the last successful download is kept encrypted on disk.
 - **Private by design**: the calendar address is encrypted with Windows DPAPI. There is no
@@ -80,7 +80,7 @@ More in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 | Where | What |
 | --- | --- |
-| Toolbar (hover, bottom) | New appointment, AI assistant (preview), refresh, lock/unlock position, settings, exit (asks briefly first) |
+| Toolbar (hover, bottom) | New appointment, AI assistant (only when switched on in *Settings → AI*), refresh, lock/unlock position, settings, exit (asks briefly first) |
 | **+** on a day heading (hover) | New appointment on that day (opens Google Calendar) |
 | Pencil on an appointment (hover) | Edit it in Google Calendar |
 | Drag toolbar or a day heading | Move the widget (when unlocked). Resize it from the edges. |

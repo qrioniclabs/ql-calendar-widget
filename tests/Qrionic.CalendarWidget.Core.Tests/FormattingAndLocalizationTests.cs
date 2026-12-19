@@ -58,12 +58,25 @@ public class FormattingAndLocalizationTests
     }
 
     [Fact]
+    public void Day_heading_always_names_the_weekday()
+    {
+        var de = Formatter(German, language: "de");
+        var fr = Formatter(CultureInfo.GetCultureInfo("fr-FR"), language: "fr");
+
+        Assert.Equal("Heute, Freitag", de.DayHeading(Today, Today));
+        Assert.Equal("Morgen, Samstag", de.DayHeading(Today.AddDays(1), Today));
+        Assert.Equal("Sonntag", de.DayHeading(Today.AddDays(2), Today));
+        Assert.Equal("Demain, samedi", fr.DayHeading(Today.AddDays(1), Today));
+        Assert.Equal("Dimanche", fr.DayHeading(Today.AddDays(2), Today));
+    }
+
+    [Fact]
     public void Day_subtitle_and_month_follow_format_culture()
     {
         var de = Formatter(German, language: "de");
         var us = Formatter(Us);
 
-        Assert.Equal("Fr, 18. Dez.", de.DaySubtitle(Today, Today));
+        Assert.Equal("18. Dez.", de.DaySubtitle(Today, Today));
         Assert.Equal("21. Dez.", de.DaySubtitle(new DateOnly(2026, 12, 21), Today));
         Assert.Equal("Dec 21", us.DaySubtitle(new DateOnly(2026, 12, 21), Today));
         Assert.Equal("Dezember 2026", de.MonthYear(Today));
@@ -79,7 +92,9 @@ public class FormattingAndLocalizationTests
 
     [Theory]
     [InlineData("system", "de-AT", "de")]
-    [InlineData("system", "fr-FR", "en")]
+    [InlineData("system", "fr-CA", "fr")]
+    [InlineData("system", "it-IT", "en")]
+    [InlineData("fr", "de-DE", "fr")]
     [InlineData("de", "en-US", "de")]
     [InlineData("en", "de-DE", "en")]
     [InlineData("xx", "de-DE", "en")]
@@ -88,15 +103,28 @@ public class FormattingAndLocalizationTests
         Assert.Equal(expected, Localizer.Resolve(setting, CultureInfo.GetCultureInfo(system)).Name);
     }
 
-    [Fact]
-    public void Every_english_string_has_a_german_translation()
+    [Theory]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void Every_english_string_is_translated(string language)
     {
         var en = Localizer.GetKeys(CultureInfo.InvariantCulture).ToHashSet();
-        var de = Localizer.GetKeys(CultureInfo.GetCultureInfo("de")).ToHashSet();
+        var translated = Localizer.GetKeys(CultureInfo.GetCultureInfo(language)).ToHashSet();
 
         Assert.NotEmpty(en);
-        Assert.Empty(en.Except(de));
-        Assert.Empty(de.Except(en));
+        Assert.Empty(en.Except(translated));
+        Assert.Empty(translated.Except(en));
+
+        // Same placeholders, or string.Format would throw or drop a value.
+        var neutral = new Localizer("en", Us);
+        var target = new Localizer(language, Us);
+        foreach (var key in en)
+        {
+            Assert.Equal(Placeholders(neutral[key]), Placeholders(target[key]));
+        }
+
+        static IEnumerable<string> Placeholders(string text) =>
+            System.Text.RegularExpressions.Regex.Matches(text, @"\{\d\}").Select(m => m.Value).Order();
     }
 
     [Fact]

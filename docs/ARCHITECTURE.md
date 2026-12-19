@@ -21,9 +21,9 @@
 │ Reminders: ReminderPlanner (alarms → due reminders) · ReminderStateStore (JSON)          │
 │ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
 │ Theming: ThemeTokens (whitelist) · ThemeParser (safe XML) · ThemeLibrary (built-in+user) │
-│ Security: SecretProtector (DPAPI) · IcsUrlValidator · Redaction                          │
+│ Security: SecretProtector (DPAPI) · IcsUrlValidator · AiEndpointValidator · Redaction    │
 │ Formatting: DisplayFormatter (culture/12h/24h) · TextSanitizer                           │
-│ Localization: Localizer + Strings.resx / Strings.de.resx · Logging: FileLoggerProvider   │
+│ Localization: Localizer + Strings.resx / .de / .fr · Logging: FileLoggerProvider         │
 └──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 

@@ -15,7 +15,7 @@ Thanks for your interest in ql Calendar Widget!
 1. Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 2. Keep logic in `Core` and add tests there. `App` stays a thin UI layer.
 3. `dotnet build` must pass without warnings, and `dotnet test --project tests/Qrionic.CalendarWidget.Core.Tests` must pass.
-4. Add every new UI string to **both** `Strings.resx` and `Strings.de.resx`.
+4. Add every new UI string to **all** of `Strings.resx`, `Strings.de.resx` and `Strings.fr.resx`.
 5. Update `CHANGELOG.md` (section *Unreleased*) and the docs if behaviour changes.
 6. Only add dependencies whose licence allows commercial use and redistribution (MIT, Apache-2.0,
    BSD, …). List them in `THIRD-PARTY-NOTICES.md`. No copyleft (GPL/LGPL/AGPL) and no

@@ -6,8 +6,8 @@ Guidance for Claude Code (and other AI assistants) working in this repository.
 
 **ql Calendar Widget** by **qrionic labs**. The brand is ALWAYS lowercase: "qrionic labs", "ql".
 It is a Windows 10/11 desktop agenda widget: WinUI 3 (Windows App SDK 2.x), .NET 10,
-unpackaged and self-contained, MIT licensed, open source. The UI is English and German.
-Code, comments, docs and the changelog are in English.
+unpackaged and self-contained, MIT licensed, open source. The UI is English, German and
+French. Code, comments, docs and the changelog are in English.
 
 The name is deliberately provider-neutral ("Calendar", not "Google"), because more calendar
 providers will follow.
@@ -32,7 +32,8 @@ A second start of the exe only signals the running instance, which opens its set
 - Time model: occurrences are local **wall-clock** `DateTime` (Kind Unspecified), with exclusive
   end. Don't mix in `DateTimeOffset` in agenda code.
 - `CalendarSyncService` publishes immutable `SyncSnapshot`s; UI reads the latest one.
-- UI strings: add every key to `Strings.resx` AND `Strings.de.resx` (a test enforces parity).
+- UI strings: add every key to `Strings.resx`, `Strings.de.resx` AND `Strings.fr.resx` (a test
+  enforces parity).
   XAML: `{svc:Loc Key=…}`.
 - Visual values come from tokens in `Themes/Default.xaml` (`Widget.*`), never literals.
 - Interop is hand-written (`LibraryImport`, `UnmanagedCallersOnly`). Don't add packages for it.

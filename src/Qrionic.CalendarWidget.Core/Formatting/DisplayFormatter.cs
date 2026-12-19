@@ -87,20 +87,23 @@ public sealed partial class DisplayFormatter
     }
 
     /// <summary>
-    /// Compact date next to the day title: "Fr, 18. Dez." / "Fri, Dec 18" for today and tomorrow
-    /// (whose title is "Today"/"Tomorrow"), otherwise "21. Dez." / "Dec 21". Adds the year only
-    /// when it differs from today's.
+    /// Heading of a day in the agenda, always with the weekday: "Today, Friday",
+    /// "Tomorrow, Saturday", "Sunday". The weekday keeps the culture's own casing after the comma.
+    /// </summary>
+    public string DayHeading(DateOnly date, DateOnly today) =>
+        date == today || date == today.AddDays(1)
+            ? $"{DayTitle(date, today)}, {FormatCulture.DateTimeFormat.GetDayName(date.DayOfWeek)}"
+            : WeekdayLong(date);
+
+    /// <summary>
+    /// Compact date next to the day heading: "21. Dez." / "Dec 21". Adds the year only when it
+    /// differs from today's.
     /// </summary>
     public string DaySubtitle(DateOnly date, DateOnly today)
     {
-        var dtf = FormatCulture.DateTimeFormat;
-        var pattern = (date.Year == today.Year ? dtf.MonthDayPattern : _dateWithYearPattern)
+        var pattern = (date.Year == today.Year ? FormatCulture.DateTimeFormat.MonthDayPattern : _dateWithYearPattern)
             .Replace("MMMM", "MMM", StringComparison.Ordinal);
-        var datePart = date.ToString(pattern, FormatCulture);
-
-        return date == today || date == today.AddDays(1)
-            ? $"{dtf.GetAbbreviatedDayName(date.DayOfWeek)}, {datePart}"
-            : datePart;
+        return date.ToString(pattern, FormatCulture);
     }
 
     /// <summary>"December 2026".</summary>

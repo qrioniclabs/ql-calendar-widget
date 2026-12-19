@@ -24,6 +24,7 @@
     <token name="ToolbarBackground" value="#F2E9F5EC" />
     <token name="Today" value="#008F2A" />
     <token name="TodayForeground" value="#FFFFFF" />
+    <token name="Sunday" value="#A63A2B" />
     <token name="Now" value="#0B5D1E" />
     <token name="NowPill" value="#1F0B5D1E" />
     <token name="Warning" value="#8A6D00" />
@@ -45,6 +46,7 @@
     <token name="ToolbarBackground" value="#F2010D04" />
     <token name="Today" value="#00FF41" />
     <token name="TodayForeground" value="#001A07" />
+    <token name="Sunday" value="#FF8F70" />
     <token name="Now" value="#5CFF85" />
     <token name="NowPill" value="#2600FF41" />
     <token name="Warning" value="#D4FF4A" />

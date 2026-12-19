@@ -87,6 +87,13 @@ internal sealed class SettingsService : IDisposable
     /// <summary>Stores a calendar URL encrypted. The clear-text URL is never written to disk.</summary>
     public string ProtectUrl(Uri url) => _protector.Protect(url.AbsoluteUri);
 
+    /// <summary>Stores the AI key encrypted, or removes it (null). The clear-text key is never written to disk.</summary>
+    public void SetAiKey(string? key)
+    {
+        var protectedKey = string.IsNullOrEmpty(key) ? null : _protector.Protect(key);
+        Update(s => s.Ai.ProtectedApiKey = protectedKey);
+    }
+
     /// <summary>Decrypts a stored URL; <c>null</c> if it is missing or unreadable on this machine.</summary>
     public Uri? TryGetUrl(CalendarSourceSettings source, out bool unreadable)
     {

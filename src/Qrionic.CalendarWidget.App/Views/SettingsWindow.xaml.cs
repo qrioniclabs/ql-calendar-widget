@@ -42,6 +42,7 @@ public sealed partial class SettingsWindow : Window
         var page = initialPage ?? "calendars";
         Nav.SelectedItem = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(i => (string)i.Tag == page) ?? Nav.MenuItems[0];
         AppTheme.SystemThemeChanged += OnSystemThemeChanged;
+        AppWindow.Closing += OnClosing;
         Closed += (_, _) =>
         {
             AppTheme.SystemThemeChanged -= OnSystemThemeChanged;
@@ -96,12 +97,30 @@ public sealed partial class SettingsWindow : Window
         CalendarsPage.Visibility = tag == "calendars" ? Visibility.Visible : Visibility.Collapsed;
         AppearancePage.Visibility = tag == "appearance" ? Visibility.Visible : Visibility.Collapsed;
         RemindersPage.Visibility = tag == "reminders" ? Visibility.Visible : Visibility.Collapsed;
+        AiPage.Visibility = tag == "ai" ? Visibility.Visible : Visibility.Collapsed;
         GeneralPage.Visibility = tag == "general" ? Visibility.Visible : Visibility.Collapsed;
         if (tag == "reminders")
         {
             ViewModel.RefreshNotificationState();
         }
         AboutPage.Visibility = tag == "about" ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // The key goes straight into the encrypted settings and out of the UI.
+    private void OnAiKeyLostFocus(object sender, RoutedEventArgs e) => CommitAiKey();
+
+    private void CommitAiKey()
+    {
+        ViewModel.SaveAiKey(AiKeyBox.Password);
+        AiKeyBox.Password = string.Empty;
+    }
+
+    // Text boxes commit when they lose focus, which closing the window does not trigger.
+    private void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
+    {
+        ViewModel.AiEndpoint = AiEndpointBox.Text;
+        ViewModel.AiModel = AiModelBox.Text;
+        CommitAiKey();
     }
 
     private async void OnAddSource(object sender, RoutedEventArgs e)

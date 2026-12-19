@@ -133,4 +133,33 @@ public sealed class SettingsTests : IDisposable
     {
         Assert.Equal(valid, SettingsNormalizer.IsValidFormatCulture(name));
     }
+
+    [Fact]
+    public void Ai_is_off_by_default_and_repaired()
+    {
+        var settings = new AppSettings();
+        Assert.False(settings.Ai.Enabled);
+
+        settings.Ai = new AiSettings { Endpoint = "http://ai.example.com/v1", Model = " some\nmodel " };
+        SettingsNormalizer.Normalize(settings);
+        Assert.Equal(string.Empty, settings.Ai.Endpoint);
+        Assert.Equal("somemodel", settings.Ai.Model);
+
+        settings.Ai = null!;
+        SettingsNormalizer.Normalize(settings);
+        Assert.NotNull(settings.Ai);
+    }
+
+    [Theory]
+    [InlineData("https://ai.example.com/v1", true)]
+    [InlineData(" https://ai.example.com ", true)]
+    [InlineData("http://ai.example.com/v1", false)]
+    [InlineData("http://localhost:11434/v1", false)]
+    [InlineData("https://user:secret@ai.example.com/v1", false)]
+    [InlineData("https://ai.example.com/v1?key=secret", false)]
+    [InlineData("file:///C:/x", false)]
+    [InlineData("ai.example.com", false)]
+    [InlineData("", false)]
+    public void Ai_address_must_be_plain_https(string input, bool valid) =>
+        Assert.Equal(valid, Security.AiEndpointValidator.Validate(input).IsValid);
 }

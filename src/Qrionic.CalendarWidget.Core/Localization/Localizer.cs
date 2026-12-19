@@ -24,12 +24,12 @@ public sealed class Localizer
 
     public CultureInfo SystemUiCulture { get; }
 
-    /// <summary>Effective UI culture (<c>en</c> or <c>de</c>).</summary>
+    /// <summary>Effective UI culture (<c>en</c>, <c>de</c> or <c>fr</c>).</summary>
     public CultureInfo Culture { get; private set; }
 
     public string this[string key] => Get(key);
 
-    /// <summary>Maps a language setting (<c>system</c>, <c>en</c>, <c>de</c>) to a supported culture.</summary>
+    /// <summary>Maps a language setting (<c>system</c>, <c>en</c>, <c>de</c>, <c>fr</c>) to a supported culture.</summary>
     public static CultureInfo Resolve(string? languageSetting, CultureInfo systemUiCulture)
     {
         ArgumentNullException.ThrowIfNull(systemUiCulture);

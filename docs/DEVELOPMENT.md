@@ -120,8 +120,9 @@ The About page shows the total from the embedded ledger.
 
 ## Localisation
 
-Strings live in `src/Qrionic.CalendarWidget.Core/Localization/Strings.resx` (English, neutral)
-and `Strings.de.resx`. Every key must exist in both. A test checks this. Use them in XAML with
+Strings live in `src/Qrionic.CalendarWidget.Core/Localization/Strings.resx` (English, neutral),
+`Strings.de.resx` and `Strings.fr.resx`. Every key must exist in all of them, with the same
+placeholders. A test checks this. Use them in XAML with
 `{svc:Loc Key=Some_Key}` and in code with `localizer["Some_Key"]` / `localizer.Format(…)`.
 Key prefixes group strings by screen (`Agenda_`, `Settings_`, `Source_`, `SyncError_`, …).
 

@@ -46,7 +46,7 @@ public sealed class AppSettings
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
-    /// <summary><c>system</c>, <c>en</c> or <c>de</c>.</summary>
+    /// <summary><c>system</c>, <c>en</c>, <c>de</c> or <c>fr</c>.</summary>
     public string Language { get; set; } = LanguageSetting.System;
 
     /// <summary><c>system</c> or a .NET culture name (e.g. <c>de-DE</c>) used for date/time formats.</summary>
@@ -97,9 +97,28 @@ public sealed class AppSettings
     /// <summary>Reminder in minutes before events that have none of their own; 0 = none.</summary>
     public int DefaultReminderMinutes { get; set; } = 15;
 
+    /// <summary>Access to the AI assistant.</summary>
+    public AiSettings Ai { get; set; } = new();
+
     public WindowPlacement? Window { get; set; }
 
     public List<CalendarSourceSettings> Sources { get; set; } = [];
+}
+
+/// <summary>Access to an AI service with an OpenAI-compatible API. Off until the user switches it on.</summary>
+public sealed class AiSettings
+{
+    /// <summary>Shows the AI button in the widget toolbar.</summary>
+    public bool Enabled { get; set; }
+
+    /// <summary>Base address of the API (https only), or empty.</summary>
+    public string Endpoint { get; set; } = string.Empty;
+
+    /// <summary>Model name as the provider spells it.</summary>
+    public string Model { get; set; } = string.Empty;
+
+    /// <summary>The API key, encrypted for the current Windows user (DPAPI). Never store it in clear text.</summary>
+    public string? ProtectedApiKey { get; set; }
 }
 
 /// <summary>Widget window bounds in physical screen pixels.</summary>

@@ -29,6 +29,11 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
 - **Attendee status** (accepted/declined) and conferencing details are not shown.
 - Floating times (without a time zone) are shown as local time, as the standard specifies.
 
+## AI assistant
+
+- **Not working yet.** The settings page (*Settings → AI*) already stores an API address, a model
+  and a key, and shows the AI button in the toolbar. Nothing is sent to the service so far.
+
 ## Desktop integration
 
 - **Stays on the desktop layer by keeping itself at the bottom of the window stack.** With
@@ -55,4 +60,4 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
 
 ## Localisation
 
-- UI languages: English and German. Date and time formats support any Windows culture.
+- UI languages: English, German and French. Date and time formats support any Windows culture.
