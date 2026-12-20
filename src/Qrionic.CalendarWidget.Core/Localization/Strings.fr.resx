@@ -166,8 +166,8 @@
   <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecodé avec {0}.</value></data>
   <data name="General_TrayIcon" xml:space="preserve"><value>Afficher l’icône dans la zone de notification</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Sans elle, un clic droit sur la barre en bas du widget ouvre le même menu, y compris Quitter.</value></data>
-  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quitter ql Calendar Widget ?</value></data>
-  <data name="Exit_ConfirmText" xml:space="preserve"><value>Le widget disparaît du bureau et les rappels sont suspendus jusqu’au prochain démarrage.</value></data>
+  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quitter le widget ?</value></data>
+  <data name="Exit_ConfirmText" xml:space="preserve"><value>Les rappels seront suspendus.</value></data>
   <data name="About_SupportTitle" xml:space="preserve"><value>Soutenir le projet</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Le widget vous plaît ? Une petite contribution l’aide à évoluer. S’ouvre dans votre navigateur.</value></data>
   <data name="Appearance_Style" xml:space="preserve">

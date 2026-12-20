@@ -166,8 +166,8 @@
   <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecoded mit {0}.</value></data>
   <data name="General_TrayIcon" xml:space="preserve"><value>Symbol im Infobereich anzeigen</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Ohne Symbol öffnet ein Rechtsklick auf die Leiste unten im Widget dasselbe Menü, auch mit Beenden.</value></data>
-  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>ql Calendar Widget beenden?</value></data>
-  <data name="Exit_ConfirmText" xml:space="preserve"><value>Das Widget verschwindet vom Desktop, und Erinnerungen pausieren bis zum nächsten Start.</value></data>
+  <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Widget beenden?</value></data>
+  <data name="Exit_ConfirmText" xml:space="preserve"><value>Erinnerungen pausieren dann.</value></data>
   <data name="About_SupportTitle" xml:space="preserve"><value>Projekt unterstützen</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Gefällt dir das Widget? Ein kleiner Beitrag hilft bei der Weiterentwicklung. Öffnet sich im Browser.</value></data>
   <data name="Appearance_Style" xml:space="preserve">
