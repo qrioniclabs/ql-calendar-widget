@@ -37,6 +37,9 @@ Microsoft's, and that Microsoft's notices are kept. The full text ships in the p
 
 - The app icon and logo are original works of qrionic labs, generated from code in
   `tools/generate-icon.cs`, and fall under this project's MIT license.
+- The qrionic labs logo (`assets/qrioniclabs-logo*.svg`, shown on the *About* page) is an
+  original work of qrionic labs. The MIT license lets you use the file as part of this software;
+  it does not grant rights to use the name or the logo for other products.
 - Icons in the UI come from the *Segoe Fluent Icons* / *Segoe MDL2 Assets* fonts that ship with
   Windows. The fonts are not redistributed.
 - The PayPal and Ko-fi logos on the *About* page ("Support the project") are the SVG paths from

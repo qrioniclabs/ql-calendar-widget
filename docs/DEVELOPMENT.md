@@ -103,7 +103,7 @@ src/Qrionic.CalendarWidget.App    WinUI 3 app (views, view models, Win32 interop
 tests/…Core.Tests                 xUnit v3 tests for Core
 tools/                            generate-icon.cs, count-claude-tokens.cs, token-ledger.json
 .github/workflows/                ci.yml (build + test), release.yml (Velopack release on tag)
-assets/                           app.ico, logos (generated, original artwork)
+assets/                           app.ico, app logos (generated), qrionic labs logo (original artwork)
 docs/                             documentation
 ```
 
@@ -111,7 +111,7 @@ docs/                             documentation
 
 | Command | Purpose |
 | --- | --- |
-| `dotnet run tools/generate-icon.cs` | Re-renders `assets/app.ico` and the logos from vector shapes |
+| `dotnet run tools/generate-icon.cs` | Re-renders `assets/app.ico`, the logo PNGs and `assets/logo.svg` from flat shapes |
 | `dotnet run tools/count-claude-tokens.cs` | Updates `tools/token-ledger.json` and the token line in `README.md` |
 
 The token ledger keeps the highest count seen per Claude Code session, because Claude Code

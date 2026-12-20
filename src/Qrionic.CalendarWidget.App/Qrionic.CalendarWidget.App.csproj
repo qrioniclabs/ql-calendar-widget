@@ -47,6 +47,8 @@
   <ItemGroup>
     <Content Include="..\..\assets\app.ico" Link="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\assets\logo-256.png" Link="Assets\logo-256.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\qrioniclabs-logo.svg" Link="Assets\qrioniclabs-logo.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\qrioniclabs-logo-on-dark.svg" Link="Assets\qrioniclabs-logo-on-dark.svg" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\tools\token-ledger.json" Link="Resources\token-ledger.json" LogicalName="token-ledger.json" Condition="Exists('..\..\tools\token-ledger.json')" />
     <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\THIRD-PARTY-NOTICES.md')" />
     <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\LICENSE')" />

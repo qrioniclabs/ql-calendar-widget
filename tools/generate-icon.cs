@@ -1,8 +1,11 @@
-// Renders the original app icon (assets/app.ico + assets/logo-256.png) from simple vector shapes.
-// No third-party artwork involved. Run from the repository root:
+// Renders the original app icon (assets/app.ico, assets/logo-256.png, assets/logo-64.png and
+// assets/logo.svg) from a few flat shapes. No third-party artwork involved. Run from the repository root:
 //   dotnet run tools/generate-icon.cs
-// The design: rounded indigo→cyan tile with a white "agenda sheet" showing two colour-striped rows.
+// The design follows the qrionic labs logo (same colours, stem weight and slanted cut): a calendar
+// page on a dark rounded tile, with a blue header, two binder stems cut like the logo's stems and a
+// small marker for today. All shapes sit on a 32-unit grid with even edges, so 16 and 32 px stay sharp.
 
+using System.Globalization;
 using System.IO.Compression;
 
 var root = Directory.GetCurrentDirectory();
@@ -15,17 +18,43 @@ var pngs = sizes.Select(s => (Size: s, Png: Png.Encode(s, s, Icon.Render(s)))).T
 File.WriteAllBytes(Path.Combine(assets, "logo-256.png"), pngs.Single(p => p.Size == 256).Png);
 File.WriteAllBytes(Path.Combine(assets, "logo-64.png"), pngs.Single(p => p.Size == 64).Png);
 File.WriteAllBytes(Path.Combine(assets, "app.ico"), Ico.Build(pngs));
-Console.WriteLine($"Wrote {assets}\\app.ico ({sizes.Length} sizes) and logo PNGs.");
+File.WriteAllText(Path.Combine(assets, "logo.svg"), Icon.Svg());
+Console.WriteLine($"Wrote {assets}\\app.ico ({sizes.Length} sizes), logo PNGs and logo.svg.");
 
 static class Icon
 {
     record struct Rgba(double R, double G, double B, double A);
 
+    const double Grid = 32, TileRadius = 7;
+    const string Tile = "#12161d", Ink = "#eef1f6", Accent = "#8fb3ff";
+
+    // Painted in order on the tile. Each polygon is a list of (x, y) on the 32-unit grid.
+    static readonly (string Color, (double X, double Y)[] Points)[] Shapes =
+    [
+        (Ink, Rect(4, 14, 8, 28)),                       // page: left side
+        (Ink, Rect(24, 14, 28, 28)),                     // page: right side
+        (Ink, Rect(8, 24, 24, 28)),                      // page: bottom
+        (Accent, Rect(4, 8, 28, 14)),                    // header
+        (Ink, [(8, 6), (12, 4), (12, 12), (8, 12)]),     // binder stems, top cut like the logo's stems
+        (Ink, [(20, 6), (24, 4), (24, 12), (20, 12)]),
+        (Accent, [(16, 18), (20, 16), (20, 20), (16, 20)]), // today
+    ];
+
+    static (double, double)[] Rect(double x0, double y0, double x1, double y1) => [(x0, y0), (x1, y0), (x1, y1), (x0, y1)];
+
+    public static string Svg()
+    {
+        static string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+        var paths = string.Concat(Shapes.Select(s =>
+            $"<path fill=\"{s.Color}\" d=\"M{string.Join('L', s.Points.Select(p => $"{N(p.X)} {N(p.Y)}"))}z\"/>"));
+        return $"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" role=\"img\" aria-label=\"ql Calendar Widget\">" +
+               $"<rect width=\"32\" height=\"32\" rx=\"{N(TileRadius)}\" fill=\"{Tile}\"/>{paths}</svg>\n";
+    }
+
     public static byte[] Render(int size)
     {
-        const int ss = 4; // supersampling per axis
+        const int ss = 8; // supersampling per axis
         var px = new byte[size * size * 4];
-        var small = size <= 24;
         for (var y = 0; y < size; y++)
         {
             for (var x = 0; x < size; x++)
@@ -35,9 +64,9 @@ static class Icon
                 {
                     for (var sx = 0; sx < ss; sx++)
                     {
-                        var u = (x + (sx + 0.5) / ss) / size;
-                        var v = (y + (sy + 0.5) / ss) / size;
-                        var c = Shade(u, v, small);
+                        var u = (x + (sx + 0.5) / ss) / size * Grid;
+                        var v = (y + (sy + 0.5) / ss) / size * Grid;
+                        var c = Shade(u, v);
                         r += c.R * c.A; g += c.G * c.A; b += c.B * c.A; a += c.A;
                     }
                 }
@@ -55,72 +84,42 @@ static class Icon
         return px;
     }
 
-    static Rgba Shade(double u, double v, bool small)
+    static Rgba Shade(double u, double v)
     {
-        var result = new Rgba(0, 0, 0, 0);
-
-        // Background tile with diagonal gradient indigo (#4F46E5) → cyan (#06B6D4).
-        if (RoundBox(u, v, 0.04, 0.04, 0.96, 0.96, 0.22) <= 0)
+        if (!InRoundedTile(u, v)) return new Rgba(0, 0, 0, 0);
+        var result = Hex(Tile);
+        foreach (var (color, points) in Shapes)
         {
-            var t = Math.Clamp((u + v) / 2, 0, 1);
-            result = new Rgba(Lerp(0x4F, 0x06, t) / 255.0, Lerp(0x46, 0xB6, t) / 255.0, Lerp(0xE5, 0xD4, t) / 255.0, 1);
-        }
-
-        // Agenda sheet.
-        var (x0, y0, x1, y1) = small ? (0.18, 0.20, 0.82, 0.82) : (0.22, 0.23, 0.78, 0.80);
-        if (RoundBox(u, v, x0, y0, x1, y1, 0.09) <= 0)
-        {
-            result = Over(result, new Rgba(1, 1, 1, 0.97));
-
-            // Header band.
-            if (v < y0 + (y1 - y0) * (small ? 0.26 : 0.22))
-            {
-                result = Over(result, new Rgba(0x1E / 255.0, 0x1B / 255.0, 0x4B / 255.0, 0.92));
-            }
-
-            var rows = small
-                ? new[] { (0.50, 0.62, 0xF5, 0x9E, 0x0B, 0.70) }
-                : new[] { (0.44, 0.53, 0xF5, 0x9E, 0x0B, 0.70), (0.61, 0.70, 0x10, 0xB9, 0x81, 0.60) };
-            foreach (var (ry0, ry1, cr, cg, cb, len) in rows)
-            {
-                var sx0 = x0 + (small ? 0.09 : 0.07);
-                if (RoundBox(u, v, sx0, ry0, sx0 + (small ? 0.08 : 0.045), ry1, 0.02) <= 0)
-                {
-                    result = Over(result, new Rgba(cr / 255.0, cg / 255.0, cb / 255.0, 1));
-                }
-
-                var bx0 = sx0 + (small ? 0.13 : 0.08);
-                if (RoundBox(u, v, bx0, ry0 + 0.012, bx0 + (x1 - bx0 - 0.07) * len / 0.7, ry1 - 0.012, 0.03) <= 0)
-                {
-                    result = Over(result, new Rgba(0xCB / 255.0, 0xD5 / 255.0, 0xE1 / 255.0, 1));
-                }
-            }
+            if (Inside(points, u, v)) result = Hex(color);
         }
 
         return result;
     }
 
-    static double RoundBox(double u, double v, double x0, double y0, double x1, double y1, double radius)
+    static bool InRoundedTile(double u, double v)
     {
-        var cx = (x0 + x1) / 2; var cy = (y0 + y1) / 2;
-        var hx = (x1 - x0) / 2 - radius; var hy = (y1 - y0) / 2 - radius;
-        var dx = Math.Max(Math.Abs(u - cx) - hx, 0); var dy = Math.Max(Math.Abs(v - cy) - hy, 0);
-        var inside = Math.Min(Math.Max(Math.Abs(u - cx) - hx, Math.Abs(v - cy) - hy), 0);
-        return Math.Sqrt(dx * dx + dy * dy) + inside - radius;
+        var dx = Math.Max(Math.Max(TileRadius - u, u - (Grid - TileRadius)), 0);
+        var dy = Math.Max(Math.Max(TileRadius - v, v - (Grid - TileRadius)), 0);
+        return dx * dx + dy * dy <= TileRadius * TileRadius;
     }
 
-    static Rgba Over(Rgba dst, Rgba src)
+    // Even-odd ray casting.
+    static bool Inside((double X, double Y)[] p, double u, double v)
     {
-        var a = src.A + dst.A * (1 - src.A);
-        if (a <= 0) return new Rgba(0, 0, 0, 0);
-        return new Rgba(
-            (src.R * src.A + dst.R * dst.A * (1 - src.A)) / a,
-            (src.G * src.A + dst.G * dst.A * (1 - src.A)) / a,
-            (src.B * src.A + dst.B * dst.A * (1 - src.A)) / a,
-            a);
+        var inside = false;
+        for (int i = 0, j = p.Length - 1; i < p.Length; j = i++)
+        {
+            if ((p[i].Y > v) != (p[j].Y > v) && u < (p[j].X - p[i].X) * (v - p[i].Y) / (p[j].Y - p[i].Y) + p[i].X)
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
     }
 
-    static double Lerp(double a, double b, double t) => a + (b - a) * t;
+    static Rgba Hex(string hex) => new(
+        Convert.ToInt32(hex[1..3], 16) / 255.0, Convert.ToInt32(hex[3..5], 16) / 255.0, Convert.ToInt32(hex[5..7], 16) / 255.0, 1);
 
     static byte To8(double v) => (byte)Math.Clamp(Math.Round(v * 255), 0, 255);
 }

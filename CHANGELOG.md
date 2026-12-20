@@ -38,6 +38,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   pages in the browser. The GitHub repository shows a matching "Sponsor" button.
 
 ### Changed
+- New app icon in the style of the qrionic labs logo: a calendar page with a blue header on a dark
+  tile, sharp down to 16 px. The *About* page now ends with the qrionic labs logo.
 - Running events no longer show a thin progress bar at the bottom of the card; the colour stripe
   shows the progress instead (see the new setting).
 - Day headings read "Today, Saturday" and "Tomorrow, Sunday" with the date next to them, in the

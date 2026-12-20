@@ -8,26 +8,37 @@
 
     <Grid x:Name="Root">
         <Grid.Resources>
-            <Style x:Key="CardStyle" TargetType="Border">
-                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="8" />
-                <Setter Property="Padding" Value="16,12" />
-            </Style>
-            <Style x:Key="PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
-                <Setter Property="Margin" Value="0,0,0,8" />
-            </Style>
-            <Style x:Key="SettingLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
-                <Setter Property="VerticalAlignment" Value="Center" />
-            </Style>
-            <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
-                <Setter Property="Margin" Value="2,18,0,4" />
-            </Style>
-            <Style x:Key="HintStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
-                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
-                <Setter Property="TextWrapping" Value="Wrap" />
-            </Style>
+            <ResourceDictionary>
+                <!-- The qrionic labs logo in the colours for the current theme ("Default" is dark). -->
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Default">
+                        <SvgImageSource x:Key="LabLogoSource" UriSource="ms-appx:///Assets/qrioniclabs-logo-on-dark.svg" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="Light">
+                        <SvgImageSource x:Key="LabLogoSource" UriSource="ms-appx:///Assets/qrioniclabs-logo.svg" />
+                    </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+                <Style x:Key="CardStyle" TargetType="Border">
+                    <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                    <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="CornerRadius" Value="8" />
+                    <Setter Property="Padding" Value="16,12" />
+                </Style>
+                <Style x:Key="PageTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                </Style>
+                <Style x:Key="SettingLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                </Style>
+                <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                    <Setter Property="Margin" Value="2,18,0,4" />
+                </Style>
+                <Style x:Key="HintStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                    <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+            </ResourceDictionary>
         </Grid.Resources>
 
         <Grid.RowDefinitions>
@@ -464,6 +475,10 @@
                             <Button Content="{svc:Loc Key=About_OpenData}" Click="OnOpenData" />
                             <Button Content="{svc:Loc Key=About_ThirdParty}" Click="OnOpenNotices" />
                         </StackPanel>
+
+                        <!-- Signature: the lab's logo. 32 px is the smallest height at which the wordmark stays legible. -->
+                        <Image Source="{ThemeResource LabLogoSource}" Height="32" HorizontalAlignment="Left" Margin="0,24,0,8"
+                               AutomationProperties.Name="qrionic labs" />
                     </StackPanel>
                 </Grid>
             </ScrollViewer>
