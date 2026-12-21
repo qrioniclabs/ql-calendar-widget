@@ -90,7 +90,7 @@ never shifted by time-zone conversion.
 
 ## Localisation
 
-`Localizer` wraps resx resources (neutral = English, `de`). XAML uses the `{svc:Loc Key=…}`
+`Localizer` wraps resx resources (neutral = English, `de`, `fr`). XAML uses the `{svc:Loc Key=…}`
 markup extension. When the language changes, the widget re-renders and the settings window is
 recreated, which keeps the XAML simple, with no binding to every string. Date/time formatting is
 separate (`DisplayFormatter`) and follows the *format culture*, which can differ from the UI

@@ -62,7 +62,7 @@
   <data name="Nav_Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Nav_General" xml:space="preserve"><value>General</value></data>
   <data name="Nav_About" xml:space="preserve"><value>About</value></data>
-  <data name="Calendars_Description" xml:space="preserve"><value>Calendars are connected through their private iCal address. The address is stored encrypted for your Windows account.</value></data>
+  <data name="Calendars_Description" xml:space="preserve"><value>Calendars are connected through their iCal address. The address is stored encrypted for your Windows account.</value></data>
   <data name="Calendars_Add" xml:space="preserve"><value>Add calendar</value></data>
   <data name="Calendars_Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="Calendars_Remove" xml:space="preserve"><value>Remove</value></data>
@@ -72,13 +72,19 @@
   <data name="Calendars_StatusPending" xml:space="preserve"><value>Waiting for first update</value></data>
   <data name="Calendars_Empty" xml:space="preserve"><value>No calendars yet.</value></data>
   <data name="Calendars_HowTo" xml:space="preserve"><value>Where do I find the address?</value></data>
-  <data name="Calendars_HowToText" xml:space="preserve"><value>Google Calendar on the web → Settings → select your calendar → “Integrate calendar” → “Secret address in iCal format”. Treat this link like a password.</value></data>
+  <data name="Calendars_HowToGoogleTitle" xml:space="preserve"><value>Google Calendar</value></data>
+  <data name="Calendars_HowToGoogle" xml:space="preserve"><value>In the browser: Settings → select your calendar → “Integrate calendar” → copy the “Secret address in iCal format”.</value></data>
+  <data name="Calendars_HowToOutlook" xml:space="preserve"><value>In the browser: Settings → Calendar → “Shared calendars” → under “Publish a calendar”, choose the calendar and how much detail to show → “Publish” → copy the ICS link (not the HTML link). With work accounts, your administrator may have turned this off.</value></data>
+  <data name="Calendars_HowToICloud" xml:space="preserve"><value>On icloud.com/calendar: click the info icon next to the calendar in the sidebar → turn on “Public Calendar” → “Copy”.</value></data>
+  <data name="Calendars_HowToOtherTitle" xml:space="preserve"><value>Other calendars</value></data>
+  <data name="Calendars_HowToOther" xml:space="preserve"><value>Any https:// or webcal:// address that returns an iCal calendar (.ics) works, for example from Nextcloud.</value></data>
+  <data name="Calendars_HowToSecret" xml:space="preserve"><value>Treat every one of these addresses like a password: anyone who has it can read the calendar.</value></data>
   <data name="Source_DialogAddTitle" xml:space="preserve"><value>Add calendar</value></data>
   <data name="Source_DialogEditTitle" xml:space="preserve"><value>Edit calendar</value></data>
   <data name="Source_Name" xml:space="preserve"><value>Name</value></data>
   <data name="Source_NamePlaceholder" xml:space="preserve"><value>e.g. Personal</value></data>
   <data name="Source_DefaultName" xml:space="preserve"><value>Calendar</value></data>
-  <data name="Source_Url" xml:space="preserve"><value>Private iCal address</value></data>
+  <data name="Source_Url" xml:space="preserve"><value>iCal address</value></data>
   <data name="Source_UrlKeep" xml:space="preserve"><value>Leave empty to keep the current address</value></data>
   <data name="Source_Color" xml:space="preserve"><value>Color</value></data>
   <data name="Source_Test" xml:space="preserve"><value>Test connection</value></data>
@@ -200,7 +206,7 @@
   <data name="Nav_Ai" xml:space="preserve"><value>AI</value></data>
   <data name="Ai_Enabled" xml:space="preserve"><value>Use the AI assistant</value></data>
   <data name="Ai_EnabledHint" xml:space="preserve"><value>Shows the AI button in the toolbar of the widget. When off, the button is hidden.</value></data>
-  <data name="Ai_InProgress" xml:space="preserve"><value>The assistant is still being built. You can enter your access now; nothing is sent yet.</value></data>
+  <data name="Ai_InProgress" xml:space="preserve"><value>The AI assistant is planned and not ready yet. These settings unlock once it works.</value></data>
   <data name="Ai_Endpoint" xml:space="preserve"><value>API address</value></data>
   <data name="Ai_EndpointHint" xml:space="preserve"><value>Base address of a service with an OpenAI-compatible API.</value></data>
   <data name="Ai_Model" xml:space="preserve"><value>Model</value></data>

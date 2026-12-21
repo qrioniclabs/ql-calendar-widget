@@ -10,7 +10,7 @@ immediately.
 | Setting | Notes |
 | --- | --- |
 | Name | Shown in the details flyout. Up to 100 characters. |
-| Address | `https://…` or `webcal://…` iCalendar address. Stored encrypted; shown masked (`calendar.google.com/…••••/basic.ics`). When you edit a calendar, leave the field empty to keep the current address. |
+| Address | `https://…` or `webcal://…` iCalendar address. Stored encrypted; shown masked (`calendar.google.com/…••••/basic.ics`, or only the host if the last part could be the secret). When you edit a calendar, leave the field empty to keep the current address. |
 | Colour | Bar colour for events without their own colour. Choose from 12 swatches. |
 | Enabled | Disabled calendars are neither downloaded nor shown. |
 
@@ -24,6 +24,10 @@ Accepted addresses:
 - For Google: the *secret address in iCal format* (`…/private-…/basic.ics`). The public
   embed link (`/calendar/embed?…`) and the page link (`calendar.google.com/calendar/u/0/r`)
   are recognised and refused with an explanation.
+- For Outlook: the *ICS link* of a published calendar. The HTML link next to it does not work.
+- For iCloud: the `webcal://…` address of a calendar with *Public Calendar* switched on.
+
+*Where do I find the address?* below the list explains the steps for each provider.
 
 At most 50 calendars. Each download is limited to 25 MB and 30 seconds.
 
@@ -65,7 +69,8 @@ page says so and links to the Windows settings.
 
 ## AI
 
-The assistant itself is still in progress: the page stores your access, but **nothing is sent yet**.
+The assistant is planned and **not available yet**. The page shows its settings greyed out; nothing
+can be entered and nothing is sent. The table describes how they will work.
 
 | Setting | Default | Notes |
 | --- | --- | --- |

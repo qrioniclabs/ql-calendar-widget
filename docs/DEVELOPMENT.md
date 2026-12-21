@@ -66,7 +66,7 @@ Local packaging test (needs `dotnet tool install -g vpk`):
 
 ```powershell
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
-vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.1 --packDir publish/win-x64 `
+vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.2 --packDir publish/win-x64 `
   --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
   --icon assets/app.ico --outputDir releases
 ```
@@ -128,8 +128,9 @@ Key prefixes group strings by screen (`Agenda_`, `Settings_`, `Source_`, `SyncEr
 
 ## Manual test checklist (before a release)
 
-- First start without settings → settings window opens; add a Google secret address; test
-  connection.
+- First start without settings → settings window opens; add a Google secret address, a published
+  Outlook calendar (ICS link) and a public iCloud calendar; test each connection.
+- Install the previous version, publish the new one → the app updates itself.
 - Widget: today/tomorrow labels, all-day and multi-day, "now" line moves, refresh button,
   details flyout with link.
 - <kbd>Win</kbd>+<kbd>D</kbd> keeps the widget visible; clicking another app sends it back down.

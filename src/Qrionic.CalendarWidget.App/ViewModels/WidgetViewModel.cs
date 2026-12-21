@@ -10,6 +10,7 @@ using Qrionic.CalendarWidget.Core.Formatting;
 using Qrionic.CalendarWidget.Core.Links;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Model;
+using Qrionic.CalendarWidget.Core.Settings;
 using Qrionic.CalendarWidget.Core.Sync;
 
 namespace Qrionic.CalendarWidget.App.ViewModels;
@@ -256,7 +257,7 @@ public sealed partial class WidgetViewModel : ObservableObject, IDisposable
         SettingsTooltip = _loc["Toolbar_Settings"];
         ExitTooltip = _loc["Tray_Exit"];
         AiTooltip = _loc["Toolbar_Ai"];
-        IsAiEnabled = settings.Ai.Enabled;
+        IsAiEnabled = PlannedFeatures.AiAssistantReady && settings.Ai.Enabled;
         NewEventTooltip = _loc["Toolbar_NewEvent"];
         SetupTitle = _loc["Agenda_Setup_Title"];
         SetupText = _loc["Agenda_Setup_Text"];

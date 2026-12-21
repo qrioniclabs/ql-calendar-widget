@@ -67,6 +67,26 @@ public class SecurityTests
         Assert.StartsWith("calendar.google.com", display, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("https://p01-caldav.icloud.com/published/2/MTIzNDU2Nzg5MDEyMzQ1NksecretTOKEN", "p01-caldav.icloud.com/…••••")]
+    [InlineData("https://cloud.example.com/remote.php/dav/public-calendars/AbCdSecret42?export", "cloud.example.com/…••••")]
+    [InlineData("https://example.com/my-secret-name.ics", "example.com/…••••")]
+    [InlineData("https://outlook.live.com/owa/calendar/abc-secret/def-secret/calendar.ics", "outlook.live.com/…••••/calendar.ics")]
+    public void Display_hides_secrets_in_the_last_path_segment(string address, string expected) =>
+        Assert.Equal(expected, Redaction.ForDisplay(new Uri(address)));
+
+    [Theory]
+    [InlineData("webcal://p01-caldav.icloud.com/published/2/MTIzNDU2Nzg5MDEyMzQ1Njc4OTA")]
+    [InlineData("https://outlook.live.com/owa/calendar/0000/1111/calendar.ics")]
+    [InlineData("https://outlook.office365.com/owa/calendar/0000@example.com/1111/calendar.ics")]
+    public void Published_iCloud_and_Outlook_addresses_are_accepted(string address)
+    {
+        var result = IcsUrlValidator.Validate(address);
+
+        Assert.True(result.IsValid);
+        Assert.Equal(Uri.UriSchemeHttps, result.Url!.Scheme);
+    }
+
     [Fact]
     public void Dpapi_round_trip_and_tamper_detection()
     {

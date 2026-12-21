@@ -263,8 +263,18 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     // --- AI assistant (access only; nothing is sent yet) ---
 
+    /// <summary>False while the assistant is only planned: the page is shown, but greyed out.</summary>
+    public bool IsAiReady { get; } = PlannedFeatures.AiAssistantReady;
+
+    public bool IsAiPlanned => !IsAiReady;
+
+    public double AiPageOpacity => IsAiReady ? 1 : 0.6;
+
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AreAiFieldsEnabled))]
     public partial bool AiEnabled { get; set; }
+
+    public bool AreAiFieldsEnabled => IsAiReady && AiEnabled;
 
     [ObservableProperty]
     public partial string AiEndpoint { get; set; } = string.Empty;
@@ -494,7 +504,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ShowTrayIcon = s.ShowTrayIcon;
         RemindersEnabled = s.RemindersEnabled;
         DefaultReminderMinutes = s.DefaultReminderMinutes;
-        AiEnabled = s.Ai.Enabled;
+        AiEnabled = IsAiReady && s.Ai.Enabled;
         AiEndpoint = s.Ai.Endpoint;
         AiModel = s.Ai.Model;
         HasAiKey = !string.IsNullOrEmpty(s.Ai.ProtectedApiKey);

@@ -6,8 +6,8 @@ remains out of scope.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems. Contact qrionic labs privately
-(contact details will be published with the repository) and allow reasonable time for a fix.
+Please do not open a public issue for security problems. Write to info@qrioniclabs.com and allow
+reasonable time for a fix.
 
 ## Threat model in short
 
@@ -41,7 +41,8 @@ including DPAPI-protected data), and a compromised calendar provider.
   the address.
 - **AI key:** encrypted the same way. The password box is emptied as soon as the key is saved, and
   the stored key is never decrypted into the form. *Remove key* deletes it.
-- **In the UI:** addresses are shown masked (`calendar.google.com/…••••/basic.ics`). The input
+- **In the UI:** addresses are shown masked (`calendar.google.com/…••••/basic.ics`). The last part
+  is only shown if it is a generic file name, because iCloud and Nextcloud put the secret there. The input
   is a password box. When you edit a calendar, the stored address is never decrypted into the
   form: leave it empty to keep it.
 - **In logs:** only scheme and host (`https://calendar.google.com`) are ever written. The
@@ -83,16 +84,24 @@ including DPAPI-protected data), and a compromised calendar provider.
   name) is plain text, never markup. `reminders.json` stores only hashed keys and times, no
   calendar text. Whether reminder text appears on the lock screen follows the Windows
   notification settings.
-- **AI assistant** (off by default): the settings can be stored, but this version makes no request
-  to the service.
+- **AI assistant:** planned. Its settings are visible but locked, and this version makes no request
+  to any AI service.
 - **Support links** (*About*: PayPal, Ko-fi) only open the respective page in your browser; the
   app itself makes no request to these services.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or
   descriptions.
-- Removing a calendar deletes its cache. Uninstalling means deleting the app folder and the
-  two data folders (see [CONFIGURATION.md](CONFIGURATION.md)).
+- Removing a calendar deletes its cache. Uninstalling (Windows *Installed apps*) removes the app and
+  the autostart entry; for the portable version, delete its folder. The two data folders stay
+  until you delete them (see [CONFIGURATION.md](CONFIGURATION.md)).
 
 ## Review log
+
+### 2026.12.0-beta.2 (2026-12-21)
+
+- Fixed: the masked address in the settings showed the end of its last path segment. For iCloud and
+  Nextcloud that segment is the secret. Only generic file names are shown now (unit-tested).
+- Checked before publishing the repository: the full Git history (contents, images, commit messages,
+  author data) contains no keys, passwords, real calendar addresses or local paths.
 
 ### 2026.12.0-beta.1 (2026-12-18)
 
@@ -114,4 +123,4 @@ Accepted risks:
 - Releases are not yet code-signed (SmartScreen warning; integrity relies on the download
   source).
 - The secret iCal address itself is a long-lived bearer secret by design of the provider. If
-  it leaks, reset it in Google Calendar.
+  it leaks, reset it in Google Calendar, or stop publishing the calendar in Outlook or iCloud.

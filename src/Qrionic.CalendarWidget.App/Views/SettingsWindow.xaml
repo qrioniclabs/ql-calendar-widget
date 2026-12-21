@@ -151,7 +151,26 @@
                         </Button>
 
                         <Expander Header="{svc:Loc Key=Calendars_HowTo}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,12,0,0">
-                            <TextBlock Text="{svc:Loc Key=Calendars_HowToText}" TextWrapping="Wrap" />
+                            <StackPanel Spacing="14">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToGoogleTitle}" FontWeight="Bold" />
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToGoogle}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="Outlook" FontWeight="Bold" />
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToOutlook}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="iCloud" FontWeight="Bold" />
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToICloud}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToOtherTitle}" FontWeight="Bold" />
+                                    <TextBlock Text="{svc:Loc Key=Calendars_HowToOther}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <TextBlock Text="{svc:Loc Key=Calendars_HowToSecret}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
                         </Expander>
 
                         <!-- Google sign-in (OAuth) is planned; shown disabled so the roadmap is visible. -->
@@ -312,9 +331,19 @@
                                 IsEnabled="{x:Bind ViewModel.RemindersEnabled, Mode=OneWay}" Margin="0,8,0,0" />
                     </StackPanel>
 
-                    <!-- AI assistant: the switch comes first; the access fields are locked until it is on. -->
+                    <!-- AI assistant: the switch comes first; the access fields are locked until it is on.
+                         While the assistant is only planned, everything is visible but greyed out. -->
                     <StackPanel x:Name="AiPage" Spacing="6" Visibility="Collapsed">
-                        <TextBlock Text="{svc:Loc Key=Toolbar_Ai}" Style="{StaticResource PageTitleStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{svc:Loc Key=Toolbar_Ai}" Style="{StaticResource PageTitleStyle}" />
+                            <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="8" Padding="7,1" VerticalAlignment="Center" Margin="0,0,0,4"
+                                    Visibility="{x:Bind ViewModel.IsAiPlanned}">
+                                <TextBlock Text="{svc:Loc Key=Common_ComingSoon}" FontSize="11"
+                                           Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <InfoBar Severity="Informational" IsClosable="False" IsOpen="{x:Bind ViewModel.IsAiPlanned}" Message="{svc:Loc Key=Ai_InProgress}" />
+                        <StackPanel Spacing="6" Opacity="{x:Bind ViewModel.AiPageOpacity}">
                         <Border Style="{StaticResource CardStyle}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -322,11 +351,10 @@
                                     <TextBlock Text="{svc:Loc Key=Ai_Enabled}" Style="{StaticResource SettingLabelStyle}" />
                                     <TextBlock Text="{svc:Loc Key=Ai_EnabledHint}" Style="{StaticResource HintStyle}" />
                                 </StackPanel>
-                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.AiEnabled, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
+                                <ToggleSwitch Grid.Column="1" IsOn="{x:Bind ViewModel.AiEnabled, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.IsAiReady}" OnContent="" OffContent="" MinWidth="0"
                                               AutomationProperties.Name="{svc:Loc Key=Ai_Enabled}" />
                             </Grid>
                         </Border>
-                        <InfoBar Severity="Informational" IsClosable="False" IsOpen="{x:Bind ViewModel.AiEnabled, Mode=OneWay}" Message="{svc:Loc Key=Ai_InProgress}" />
                         <Border Style="{StaticResource CardStyle}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -337,7 +365,7 @@
                                                Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
                                 </StackPanel>
                                 <TextBox x:Name="AiEndpointBox" Grid.Column="1" Width="300" VerticalAlignment="Center" MaxLength="500" InputScope="Url" IsSpellCheckEnabled="False"
-                                         PlaceholderText="https://api.example.com/v1" Text="{x:Bind ViewModel.AiEndpoint, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.AiEnabled, Mode=OneWay}"
+                                         PlaceholderText="https://api.example.com/v1" Text="{x:Bind ViewModel.AiEndpoint, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.AreAiFieldsEnabled, Mode=OneWay}"
                                          AutomationProperties.Name="{svc:Loc Key=Ai_Endpoint}" />
                             </Grid>
                         </Border>
@@ -349,7 +377,7 @@
                                     <TextBlock Text="{svc:Loc Key=Ai_ModelHint}" Style="{StaticResource HintStyle}" />
                                 </StackPanel>
                                 <TextBox x:Name="AiModelBox" Grid.Column="1" Width="300" VerticalAlignment="Center" MaxLength="200" IsSpellCheckEnabled="False"
-                                         Text="{x:Bind ViewModel.AiModel, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.AiEnabled, Mode=OneWay}" AutomationProperties.Name="{svc:Loc Key=Ai_Model}" />
+                                         Text="{x:Bind ViewModel.AiModel, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.AreAiFieldsEnabled, Mode=OneWay}" AutomationProperties.Name="{svc:Loc Key=Ai_Model}" />
                             </Grid>
                         </Border>
                         <Border Style="{StaticResource CardStyle}">
@@ -362,10 +390,11 @@
                                                      Visibility="{x:Bind ViewModel.HasAiKey, Mode=OneWay}" />
                                 </StackPanel>
                                 <PasswordBox x:Name="AiKeyBox" Grid.Column="1" Width="300" VerticalAlignment="Center" MaxLength="1000" PasswordRevealMode="Peek"
-                                             PlaceholderText="{x:Bind ViewModel.AiKeyPlaceholder, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.AiEnabled, Mode=OneWay}"
+                                             PlaceholderText="{x:Bind ViewModel.AiKeyPlaceholder, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.AreAiFieldsEnabled, Mode=OneWay}"
                                              LostFocus="OnAiKeyLostFocus" AutomationProperties.Name="{svc:Loc Key=Ai_Key}" />
                             </Grid>
                         </Border>
+                        </StackPanel>
                     </StackPanel>
 
                     <!-- General -->

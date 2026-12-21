@@ -62,7 +62,7 @@
   <data name="Nav_Appearance" xml:space="preserve"><value>Darstellung</value></data>
   <data name="Nav_General" xml:space="preserve"><value>Allgemein</value></data>
   <data name="Nav_About" xml:space="preserve"><value>Info</value></data>
-  <data name="Calendars_Description" xml:space="preserve"><value>Kalender werden über ihre private iCal-Adresse verbunden. Die Adresse wird verschlüsselt für dein Windows-Konto gespeichert.</value></data>
+  <data name="Calendars_Description" xml:space="preserve"><value>Kalender werden über ihre iCal-Adresse verbunden. Die Adresse wird verschlüsselt für dein Windows-Konto gespeichert.</value></data>
   <data name="Calendars_Add" xml:space="preserve"><value>Kalender hinzufügen</value></data>
   <data name="Calendars_Edit" xml:space="preserve"><value>Bearbeiten</value></data>
   <data name="Calendars_Remove" xml:space="preserve"><value>Entfernen</value></data>
@@ -72,13 +72,19 @@
   <data name="Calendars_StatusPending" xml:space="preserve"><value>Warte auf erste Aktualisierung</value></data>
   <data name="Calendars_Empty" xml:space="preserve"><value>Noch keine Kalender.</value></data>
   <data name="Calendars_HowTo" xml:space="preserve"><value>Wo finde ich die Adresse?</value></data>
-  <data name="Calendars_HowToText" xml:space="preserve"><value>Google Kalender im Web → Einstellungen → Kalender auswählen → „Kalender integrieren“ → „Geheime Adresse im iCal-Format“. Behandle diesen Link wie ein Passwort.</value></data>
+  <data name="Calendars_HowToGoogleTitle" xml:space="preserve"><value>Google Kalender</value></data>
+  <data name="Calendars_HowToGoogle" xml:space="preserve"><value>Im Browser: Einstellungen → Kalender auswählen → „Kalender integrieren“ → „Geheime Adresse im iCal-Format“ kopieren.</value></data>
+  <data name="Calendars_HowToOutlook" xml:space="preserve"><value>Im Browser: Einstellungen → Kalender → „Freigegebene Kalender“ → unter „Kalender veröffentlichen“ den Kalender und die sichtbaren Details wählen → „Veröffentlichen“ → ICS-Link kopieren (nicht den HTML-Link). Bei Firmenkonten kann der Administrator das gesperrt haben.</value></data>
+  <data name="Calendars_HowToICloud" xml:space="preserve"><value>Auf icloud.com/calendar: in der Seitenleiste auf das Info-Symbol neben dem Kalender klicken → „Öffentlicher Kalender“ aktivieren → „Kopieren“.</value></data>
+  <data name="Calendars_HowToOtherTitle" xml:space="preserve"><value>Andere Kalender</value></data>
+  <data name="Calendars_HowToOther" xml:space="preserve"><value>Jede https://- oder webcal://-Adresse, die einen iCal-Kalender (.ics) liefert, zum Beispiel von Nextcloud.</value></data>
+  <data name="Calendars_HowToSecret" xml:space="preserve"><value>Behandle jede dieser Adressen wie ein Passwort: Wer sie hat, kann den Kalender lesen.</value></data>
   <data name="Source_DialogAddTitle" xml:space="preserve"><value>Kalender hinzufügen</value></data>
   <data name="Source_DialogEditTitle" xml:space="preserve"><value>Kalender bearbeiten</value></data>
   <data name="Source_Name" xml:space="preserve"><value>Name</value></data>
   <data name="Source_NamePlaceholder" xml:space="preserve"><value>z. B. Privat</value></data>
   <data name="Source_DefaultName" xml:space="preserve"><value>Kalender</value></data>
-  <data name="Source_Url" xml:space="preserve"><value>Private iCal-Adresse</value></data>
+  <data name="Source_Url" xml:space="preserve"><value>iCal-Adresse</value></data>
   <data name="Source_UrlKeep" xml:space="preserve"><value>Leer lassen, um die bisherige Adresse zu behalten</value></data>
   <data name="Source_Color" xml:space="preserve"><value>Farbe</value></data>
   <data name="Source_Test" xml:space="preserve"><value>Verbindung testen</value></data>
@@ -200,7 +206,7 @@
   <data name="Nav_Ai" xml:space="preserve"><value>KI</value></data>
   <data name="Ai_Enabled" xml:space="preserve"><value>KI-Assistent verwenden</value></data>
   <data name="Ai_EnabledHint" xml:space="preserve"><value>Zeigt den KI-Knopf in der Leiste des Widgets. Ausgeschaltet ist der Knopf ausgeblendet.</value></data>
-  <data name="Ai_InProgress" xml:space="preserve"><value>Der Assistent ist noch in Arbeit. Du kannst deinen Zugang schon eintragen; gesendet wird noch nichts.</value></data>
+  <data name="Ai_InProgress" xml:space="preserve"><value>Der KI-Assistent ist geplant und noch nicht fertig. Die Einstellungen werden freigeschaltet, sobald er funktioniert.</value></data>
   <data name="Ai_Endpoint" xml:space="preserve"><value>API-Adresse</value></data>
   <data name="Ai_EndpointHint" xml:space="preserve"><value>Basisadresse eines Dienstes mit OpenAI-kompatibler API.</value></data>
   <data name="Ai_Model" xml:space="preserve"><value>Modell</value></data>

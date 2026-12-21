@@ -8,7 +8,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+## [2026.12.0-beta.2] - 2026-12-21
+
 ### Added
+- *Where do I find the address?* (*Settings → Calendars*) now has steps for Google Calendar, Outlook,
+  iCloud and other calendars.
 - Reminders: Windows notifications with the reminder sound at the reminder times set in the
   calendar (`VALARM`). They stay on screen until you choose **Snooze** (5, 10 or 15 minutes) or
   **Dismiss**, survive a restart, and reminders missed while the PC was asleep show once
@@ -30,9 +34,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   fills up, or off.
 - French user interface (*Settings → Appearance → Language*).
 - Sundays have a reddish day heading. Themes can set the colour with the new token `Sunday`.
-- Settings page *AI*: switch the assistant on or off and store the API address, model and key of
-  an OpenAI-compatible service (the key is encrypted with DPAPI). The assistant itself is still in
-  progress; nothing is sent yet.
+- Settings page *AI*: shows the planned assistant (any OpenAI-compatible service) greyed out. Nothing
+  can be entered and nothing is sent yet.
 - Exit button in the widget toolbar, next to settings.
 - *About → Support the project*: small PayPal and Ko-fi buttons that open the maintainer's
   pages in the browser. The GitHub repository shows a matching "Sponsor" button.
@@ -44,7 +47,7 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   shows the progress instead (see the new setting).
 - Day headings read "Today, Saturday" and "Tomorrow, Sunday" with the date next to them, in the
   same style as the other days.
-- The AI button in the toolbar only shows when the assistant is switched on (off by default).
+- The AI button in the toolbar stays hidden until the assistant is ready.
 - Exiting (toolbar, widget menu, tray) asks briefly for confirmation, so the widget does not
   disappear by accident.
 - *Compact view* is the first setting on the *Appearance* page.
@@ -57,6 +60,10 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - With the theme set to *System*, the glass background now follows a Windows light/dark switch
   (for example after resuming from sleep). Before, the cards turned light while the glass stayed
   dark.
+
+### Security
+- The masked calendar address in the settings no longer shows the end of the address when that part
+  could be the secret (iCloud, Nextcloud).
 
 ## [2026.12.0-beta.1] - 2026-12-18
 

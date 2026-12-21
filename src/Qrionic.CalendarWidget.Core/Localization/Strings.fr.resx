@@ -62,7 +62,7 @@
   <data name="Nav_Appearance" xml:space="preserve"><value>Apparence</value></data>
   <data name="Nav_General" xml:space="preserve"><value>Général</value></data>
   <data name="Nav_About" xml:space="preserve"><value>À propos</value></data>
-  <data name="Calendars_Description" xml:space="preserve"><value>Les agendas sont connectés par leur adresse iCal privée. L’adresse est enregistrée chiffrée pour votre compte Windows.</value></data>
+  <data name="Calendars_Description" xml:space="preserve"><value>Les agendas sont connectés par leur adresse iCal. L’adresse est enregistrée chiffrée pour votre compte Windows.</value></data>
   <data name="Calendars_Add" xml:space="preserve"><value>Ajouter un agenda</value></data>
   <data name="Calendars_Edit" xml:space="preserve"><value>Modifier</value></data>
   <data name="Calendars_Remove" xml:space="preserve"><value>Supprimer</value></data>
@@ -72,13 +72,19 @@
   <data name="Calendars_StatusPending" xml:space="preserve"><value>En attente de la première mise à jour</value></data>
   <data name="Calendars_Empty" xml:space="preserve"><value>Aucun agenda pour l’instant.</value></data>
   <data name="Calendars_HowTo" xml:space="preserve"><value>Où trouver l’adresse ?</value></data>
-  <data name="Calendars_HowToText" xml:space="preserve"><value>Google Agenda sur le Web → Paramètres → sélectionnez votre agenda → « Intégrer l’agenda » → « Adresse secrète au format iCal ». Traitez ce lien comme un mot de passe.</value></data>
+  <data name="Calendars_HowToGoogleTitle" xml:space="preserve"><value>Google Agenda</value></data>
+  <data name="Calendars_HowToGoogle" xml:space="preserve"><value>Dans le navigateur : Paramètres → sélectionnez votre agenda → « Intégrer l’agenda » → copiez l’« Adresse secrète au format iCal ».</value></data>
+  <data name="Calendars_HowToOutlook" xml:space="preserve"><value>Dans le navigateur : Paramètres → Calendrier → « Calendriers partagés » → sous « Publier un calendrier », choisissez le calendrier et les détails visibles → « Publier » → copiez le lien ICS (pas le lien HTML). Avec un compte professionnel, l’administrateur peut avoir désactivé cette option.</value></data>
+  <data name="Calendars_HowToICloud" xml:space="preserve"><value>Sur icloud.com/calendar : cliquez sur l’icône d’information à côté du calendrier dans la barre latérale → activez « Calendrier public » → « Copier ».</value></data>
+  <data name="Calendars_HowToOtherTitle" xml:space="preserve"><value>Autres agendas</value></data>
+  <data name="Calendars_HowToOther" xml:space="preserve"><value>Toute adresse https:// ou webcal:// qui renvoie un agenda iCal (.ics), par exemple de Nextcloud.</value></data>
+  <data name="Calendars_HowToSecret" xml:space="preserve"><value>Traitez chacune de ces adresses comme un mot de passe : toute personne qui la possède peut lire l’agenda.</value></data>
   <data name="Source_DialogAddTitle" xml:space="preserve"><value>Ajouter un agenda</value></data>
   <data name="Source_DialogEditTitle" xml:space="preserve"><value>Modifier l’agenda</value></data>
   <data name="Source_Name" xml:space="preserve"><value>Nom</value></data>
   <data name="Source_NamePlaceholder" xml:space="preserve"><value>p. ex. Personnel</value></data>
   <data name="Source_DefaultName" xml:space="preserve"><value>Agenda</value></data>
-  <data name="Source_Url" xml:space="preserve"><value>Adresse iCal privée</value></data>
+  <data name="Source_Url" xml:space="preserve"><value>Adresse iCal</value></data>
   <data name="Source_UrlKeep" xml:space="preserve"><value>Laisser vide pour conserver l’adresse actuelle</value></data>
   <data name="Source_Color" xml:space="preserve"><value>Couleur</value></data>
   <data name="Source_Test" xml:space="preserve"><value>Tester la connexion</value></data>
@@ -200,7 +206,7 @@
   <data name="Nav_Ai" xml:space="preserve"><value>IA</value></data>
   <data name="Ai_Enabled" xml:space="preserve"><value>Utiliser l’assistant IA</value></data>
   <data name="Ai_EnabledHint" xml:space="preserve"><value>Affiche le bouton IA dans la barre du widget. Désactivé, le bouton est masqué.</value></data>
-  <data name="Ai_InProgress" xml:space="preserve"><value>L’assistant est encore en développement. Vous pouvez déjà saisir votre accès ; rien n’est envoyé pour l’instant.</value></data>
+  <data name="Ai_InProgress" xml:space="preserve"><value>L’assistant IA est prévu, mais pas encore prêt. Ces paramètres seront débloqués dès qu’il fonctionnera.</value></data>
   <data name="Ai_Endpoint" xml:space="preserve"><value>Adresse de l’API</value></data>
   <data name="Ai_EndpointHint" xml:space="preserve"><value>Adresse de base d’un service avec une API compatible OpenAI.</value></data>
   <data name="Ai_Model" xml:space="preserve"><value>Modèle</value></data>

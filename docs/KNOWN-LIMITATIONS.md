@@ -1,6 +1,6 @@
 # Known limitations
 
-Version 2026.12 is the first preview (MVP). These are the known gaps, most of them planned to be addressed.
+These are the known gaps in version 2026.12. Most of them are planned to be addressed.
 
 ## Calendar data
 
@@ -20,8 +20,12 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
 - **Google updates the secret address feed with a delay.** It can take from several minutes to a
   few hours for changes to show up, independent of the widget's refresh interval. This is a
   Google-side behaviour.
-- **Workspace accounts:** administrators can disable secret addresses. Then the widget cannot
-  read that calendar until sign-in is supported.
+- **Work and school accounts:** administrators can disable secret addresses (Google Workspace) and
+  calendar publishing (Microsoft 365). Then the widget cannot read that calendar until sign-in is
+  supported.
+- **Outlook and iCloud need a published calendar.** Their address only exists after you publish the
+  calendar or make it public. Anyone who has the address can read it. Private access with a sign-in
+  is not supported yet.
 - **Open in Google Calendar** works for events created in Google. For invitations that were
   imported from other systems (Outlook, iCloud, …), Google uses an internal id that the iCal
   feed does not contain. For those the day view opens instead. With several Google accounts
@@ -31,8 +35,8 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
 
 ## AI assistant
 
-- **Not working yet.** The settings page (*Settings → AI*) already stores an API address, a model
-  and a key, and shows the AI button in the toolbar. Nothing is sent to the service so far.
+- **Planned, not working yet.** The settings page (*Settings → AI*) shows what is coming, greyed out.
+  The toolbar has no AI button, and nothing is sent to any service.
 
 ## Desktop integration
 
@@ -53,8 +57,8 @@ Version 2026.12 is the first preview (MVP). These are the known gaps, most of th
   PC or restoring `settings.json` elsewhere, re-enter the address. Name, colour and the other
   settings are kept.
 - **Not code-signed yet.** Windows SmartScreen shows a warning on first start.
-- No auto-update. Check the releases page for new versions.
-- Builds are x64 and ARM64 only (no 32-bit).
+- Releases are built for x64. On ARM64 PCs they run through the emulation in Windows 11; a native
+  ARM64 build is possible from source. There is no 32-bit version.
 - The self-contained build is relatively large, because the .NET runtime and Windows App SDK
   are bundled so nothing has to be installed.
 

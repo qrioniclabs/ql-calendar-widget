@@ -34,7 +34,7 @@ public sealed partial class SourceDialog : ContentDialog
         NameBox.PlaceholderText = loc["Source_NamePlaceholder"];
         NameBox.Text = existing?.Name ?? string.Empty;
         UrlBox.Header = loc["Source_Url"];
-        UrlBox.PlaceholderText = "https://calendar.google.com/calendar/ical/…/basic.ics";
+        UrlBox.PlaceholderText = "https://…  /  webcal://…";
         ColorLabel.Text = loc["Source_Color"];
         TestButton.Content = loc["Source_Test"];
         if (_isEdit)
