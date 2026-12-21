@@ -119,7 +119,6 @@ public sealed partial class WidgetWindow : Window
             XamlRoot = Content.XamlRoot,
             RequestedTheme = Root.ActualTheme,
             Title = _loc["Exit_ConfirmTitle"],
-            Content = new TextBlock { Text = _loc["Exit_ConfirmText"], TextWrapping = TextWrapping.Wrap },
             PrimaryButtonText = _loc["Tray_Exit"],
             CloseButtonText = _loc["Common_Cancel"],
             DefaultButton = ContentDialogButton.Primary,

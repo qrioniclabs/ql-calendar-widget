@@ -17,7 +17,7 @@
 │ Sync: CalendarSyncService ─► IcsFetcher (HTTP) ─► CalendarCache (DPAPI)                  │
 │ Ics: IcsCalendar (Ical.Net wrapper, recurrence expansion, COLOR) · CssColor              │
 │ Agenda: AgendaBuilder (occurrences → days/entries, multi-day parts, now marker)          │
-│ Links: GoogleCalendarLinks (event → web UI link) · Collections: ListMerge                │
+│ Links: GoogleCalendarLinks (event → web UI) · WebsiteLinks · Collections: ListMerge      │
 │ Reminders: ReminderPlanner (alarms → due reminders) · ReminderStateStore (JSON)          │
 │ Settings: AppSettings · SettingsStore (atomic JSON) · SettingsNormalizer                 │
 │ Theming: ThemeTokens (whitelist) · ThemeParser (safe XML) · ThemeLibrary (built-in+user) │
@@ -106,7 +106,7 @@ language.
 | DPAPI (CurrentUser) for secrets | Built into Windows, no key management, protects copies/backups of settings |
 | Core library without UI | Testability, possible future frontends (e.g. other widget hosts) |
 | Own tray/z-order interop instead of packages | Small, auditable, no extra dependencies or licences |
-| Velopack + GitHub Releases for installer and updates | MIT, per-user install without admin rights, delta updates, works with unpackaged self-contained WinUI apps, release pipeline fully on GitHub; MSIX/Store remain possible as extra channels |
+| Velopack + GitHub Releases for the portable ZIP and updates | MIT, no admin rights, portable copies update themselves, an installer can be switched on again (`--noInst`), delta updates, works with unpackaged self-contained WinUI apps, release pipeline fully on GitHub; MSIX/Store remain possible as extra channels |
 | Windows notifications for reminders | Native look, stays until acted on, respects Do not disturb and the notification centre, part of the Windows App SDK already used (no new package); an own popup would duplicate all of that |
 | Reminder state in its own `reminders.json` (LocalAppData) | Changes often and belongs to this PC, unlike the roaming settings; tiny, readable, no database package |
 | Visual themes as a small XML token format, not XAML files | User themes are shareable and therefore untrusted: loading XAML from disk could pull in arbitrary objects, resources and URIs. A validated whitelist keeps themes to looks only, and the same format serves built-in themes |

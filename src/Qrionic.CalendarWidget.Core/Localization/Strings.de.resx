@@ -55,8 +55,8 @@
   <data name="UrlError_Malformed" xml:space="preserve"><value>Das ist keine gültige Webadresse.</value></data>
   <data name="UrlError_InsecureScheme" xml:space="preserve"><value>Nur sichere https://-Adressen werden unterstützt.</value></data>
   <data name="UrlError_UnsupportedScheme" xml:space="preserve"><value>Nur https://- und webcal://-Adressen werden unterstützt.</value></data>
-  <data name="UrlError_GoogleEmbedLink" xml:space="preserve"><value>Das ist ein Google-Einbettungslink. Bitte die „Geheime Adresse im iCal-Format“ aus den Kalendereinstellungen verwenden.</value></data>
-  <data name="UrlError_GooglePageLink" xml:space="preserve"><value>Das ist ein Link auf eine Google-Kalender-Seite. Bitte die „Geheime Adresse im iCal-Format“ aus den Kalendereinstellungen verwenden.</value></data>
+  <data name="UrlError_GoogleEmbedLink" xml:space="preserve"><value>Das ist ein Google-Einbettungslink. Bitte die „Privatadresse im iCal-Format“ aus den Kalendereinstellungen verwenden.</value></data>
+  <data name="UrlError_GooglePageLink" xml:space="preserve"><value>Das ist ein Link auf eine Google-Kalender-Seite. Bitte die „Privatadresse im iCal-Format“ aus den Kalendereinstellungen verwenden.</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
   <data name="Nav_Calendars" xml:space="preserve"><value>Kalender</value></data>
   <data name="Nav_Appearance" xml:space="preserve"><value>Darstellung</value></data>
@@ -73,7 +73,7 @@
   <data name="Calendars_Empty" xml:space="preserve"><value>Noch keine Kalender.</value></data>
   <data name="Calendars_HowTo" xml:space="preserve"><value>Wo finde ich die Adresse?</value></data>
   <data name="Calendars_HowToGoogleTitle" xml:space="preserve"><value>Google Kalender</value></data>
-  <data name="Calendars_HowToGoogle" xml:space="preserve"><value>Im Browser: Einstellungen → Kalender auswählen → „Kalender integrieren“ → „Geheime Adresse im iCal-Format“ kopieren.</value></data>
+  <data name="Calendars_HowToGoogle" xml:space="preserve"><value>Im Browser: Einstellungen → Kalender auswählen → „Kalender integrieren“ → „Privatadresse im iCal-Format“ kopieren.</value></data>
   <data name="Calendars_HowToOutlook" xml:space="preserve"><value>Im Browser: Einstellungen → Kalender → „Freigegebene Kalender“ → unter „Kalender veröffentlichen“ den Kalender und die sichtbaren Details wählen → „Veröffentlichen“ → ICS-Link kopieren (nicht den HTML-Link). Bei Firmenkonten kann der Administrator das gesperrt haben.</value></data>
   <data name="Calendars_HowToICloud" xml:space="preserve"><value>Auf icloud.com/calendar: in der Seitenleiste auf das Info-Symbol neben dem Kalender klicken → „Öffentlicher Kalender“ aktivieren → „Kopieren“.</value></data>
   <data name="Calendars_HowToOtherTitle" xml:space="preserve"><value>Andere Kalender</value></data>
@@ -114,7 +114,10 @@
   <data name="General_Refresh" xml:space="preserve"><value>Aktualisieren alle (Minuten)</value></data>
   <data name="General_Autostart" xml:space="preserve"><value>Mit Windows starten</value></data>
   <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="About_By" xml:space="preserve"><value>von qrionic labs</value></data>
+  <data name="About_ProjectBy" xml:space="preserve"><value>Ein Projekt von</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="About_Help" xml:space="preserve"><value>Hilfe</value></data>
+  <data name="Calendars_HelpLink" xml:space="preserve"><value>Ausführliche Hilfe im Browser</value></data>
   <data name="About_License" xml:space="preserve"><value>Open Source unter der MIT-Lizenz.</value></data>
   <data name="About_ThirdParty" xml:space="preserve"><value>Hinweise zu Drittkomponenten</value></data>
   <data name="About_OpenLogs" xml:space="preserve"><value>Log-Ordner öffnen</value></data>
@@ -140,7 +143,7 @@
   <data name="Updates_Ready" xml:space="preserve"><value>Version {0} ist bereit und wird beim nächsten Start installiert.</value></data>
   <data name="Updates_Restart" xml:space="preserve"><value>Jetzt neu starten</value></data>
   <data name="Updates_Failed" xml:space="preserve"><value>Updates konnten nicht geprüft werden. Die App versucht es später erneut.</value></data>
-  <data name="Updates_NotInstalled" xml:space="preserve"><value>Automatische Updates gibt es, wenn die App mit dem Setup von GitHub Releases installiert wurde.</value></data>
+  <data name="Updates_NotInstalled" xml:space="preserve"><value>Automatische Updates gibt es mit der portablen Version von GitHub Releases. Diese Kopie aktualisiert sich nicht selbst.</value></data>
   <data name="Updates_Auto" xml:space="preserve"><value>Automatisch nach Updates suchen</value></data>
   <data name="About_Repository" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
   <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Neu starten und auf {0} aktualisieren</value></data>
@@ -173,8 +176,6 @@
   <data name="General_TrayIcon" xml:space="preserve"><value>Symbol im Infobereich anzeigen</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Ohne Symbol öffnet ein Rechtsklick auf die Leiste unten im Widget dasselbe Menü, auch mit Beenden.</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Widget beenden?</value></data>
-  <data name="Exit_ConfirmText" xml:space="preserve"><value>Erinnerungen pausieren dann.</value></data>
-  <data name="About_SupportTitle" xml:space="preserve"><value>Projekt unterstützen</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Gefällt dir das Widget? Ein kleiner Beitrag hilft bei der Weiterentwicklung. Öffnet sich im Browser.</value></data>
   <data name="Appearance_Style" xml:space="preserve">
     <value>Stil</value>

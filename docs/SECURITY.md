@@ -71,7 +71,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 ## Privacy
 
 - **No telemetry**, no analytics, no crash upload. Network traffic: the download of your
-  configured calendars and, in the installed app, an update check against the project's GitHub
+  configured calendars and, in the version from GitHub Releases, an update check against the project's GitHub
   Releases (shortly after start, then every 12 hours). The update check sends nothing but a
   normal HTTPS request (IP address and user agent are visible to GitHub). It can be turned off
   under *General → Check for updates automatically*.
@@ -90,9 +90,8 @@ including DPAPI-protected data), and a compromised calendar provider.
   app itself makes no request to these services.
 - **Logs** stay local, are rotated (7 days, 2 MB/day) and contain no URLs, event titles or
   descriptions.
-- Removing a calendar deletes its cache. Uninstalling (Windows *Installed apps*) removes the app and
-  the autostart entry; for the portable version, delete its folder. The two data folders stay
-  until you delete them (see [CONFIGURATION.md](CONFIGURATION.md)).
+- Removing a calendar deletes its cache. To remove the app, switch off *Start with
+  Windows* and delete its folder. The two data folders stay until you delete them (see [CONFIGURATION.md](CONFIGURATION.md)).
 
 ## Review log
 

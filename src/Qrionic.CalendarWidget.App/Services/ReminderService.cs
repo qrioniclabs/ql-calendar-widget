@@ -82,8 +82,7 @@ internal sealed class ReminderService : IDisposable
         {
             var manager = AppNotificationManager.Default;
             manager.NotificationInvoked += OnNotificationInvoked;
-            var icon = Path.Combine(AppInfo.AppDirectory, "Assets", "logo-256.png");
-            manager.Register(AppInfo.ProductName, new Uri(icon));
+            manager.Register(AppInfo.ProductName, new Uri(AppInfo.NotificationIconPath));
             _registered = true;
         }
         catch (Exception ex)

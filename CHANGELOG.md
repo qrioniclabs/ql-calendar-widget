@@ -12,7 +12,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ### Added
 - *Where do I find the address?* (*Settings → Calendars*) now has steps for Google Calendar, Outlook,
-  iCloud and other calendars.
+  iCloud and other calendars, and a link to the new help page.
+- Help page on the website (English, German, French), linked from *About*.
 - Reminders: Windows notifications with the reminder sound at the reminder times set in the
   calendar (`VALARM`). They stay on screen until you choose **Snooze** (5, 10 or 15 minutes) or
   **Dismiss**, survive a restart, and reminders missed while the PC was asleep show once
@@ -37,19 +38,22 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - Settings page *AI*: shows the planned assistant (any OpenAI-compatible service) greyed out. Nothing
   can be entered and nothing is sent yet.
 - Exit button in the widget toolbar, next to settings.
-- *About → Support the project*: small PayPal and Ko-fi buttons that open the maintainer's
+- *About*: small PayPal and Ko-fi buttons that open the maintainer's
   pages in the browser. The GitHub repository shows a matching "Sponsor" button.
 
 ### Changed
+- The app is portable: releases are a ZIP without an installer. Updates still install themselves.
+- *About* starts with who is behind the project: the qrionic labs logo with links to the website,
+  the help and the source code, plus the support buttons. The note on AI and tokens moved down.
 - New app icon in the style of the qrionic labs logo: a calendar page with a blue header on a dark
-  tile, sharp down to 16 px. The *About* page now ends with the qrionic labs logo.
+  tile, sharp down to 16 px.
 - Running events no longer show a thin progress bar at the bottom of the card; the colour stripe
   shows the progress instead (see the new setting).
 - Day headings read "Today, Saturday" and "Tomorrow, Sunday" with the date next to them, in the
   same style as the other days.
 - The AI button in the toolbar stays hidden until the assistant is ready.
-- Exiting (toolbar, widget menu, tray) asks briefly for confirmation, so the widget does not
-  disappear by accident.
+- Exiting (toolbar, widget menu, tray) asks for confirmation, so the widget does not disappear by
+  accident.
 - *Compact view* is the first setting on the *Appearance* page.
 - *About* now says briefly "Vibecoded with …" (models and token count) above the list of
   technologies.
@@ -60,6 +64,7 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 - With the theme set to *System*, the glass background now follows a Windows light/dark switch
   (for example after resuming from sleep). Before, the cards turned light while the glass stayed
   dark.
+- The taskbar and notifications show the new app icon instead of a cached old one.
 
 ### Security
 - The masked calendar address in the settings no longer shows the end of the address when that part

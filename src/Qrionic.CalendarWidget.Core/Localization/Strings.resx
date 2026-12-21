@@ -114,7 +114,10 @@
   <data name="General_Refresh" xml:space="preserve"><value>Refresh every (minutes)</value></data>
   <data name="General_Autostart" xml:space="preserve"><value>Start with Windows</value></data>
   <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="About_By" xml:space="preserve"><value>by qrionic labs</value></data>
+  <data name="About_ProjectBy" xml:space="preserve"><value>A project by</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Website</value></data>
+  <data name="About_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Calendars_HelpLink" xml:space="preserve"><value>Detailed help in the browser</value></data>
   <data name="About_License" xml:space="preserve"><value>Open source under the MIT license.</value></data>
   <data name="About_ThirdParty" xml:space="preserve"><value>Third-party notices</value></data>
   <data name="About_OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
@@ -140,7 +143,7 @@
   <data name="Updates_Ready" xml:space="preserve"><value>Version {0} is ready and will be installed at the next start.</value></data>
   <data name="Updates_Restart" xml:space="preserve"><value>Restart now</value></data>
   <data name="Updates_Failed" xml:space="preserve"><value>Could not check for updates. The app will try again later.</value></data>
-  <data name="Updates_NotInstalled" xml:space="preserve"><value>Automatic updates are available when the app was installed with its setup from GitHub Releases.</value></data>
+  <data name="Updates_NotInstalled" xml:space="preserve"><value>Automatic updates come with the portable version from GitHub Releases. This copy does not update itself.</value></data>
   <data name="Updates_Auto" xml:space="preserve"><value>Check for updates automatically</value></data>
   <data name="About_Repository" xml:space="preserve"><value>Source code on GitHub</value></data>
   <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Restart to update to {0}</value></data>
@@ -173,8 +176,6 @@
   <data name="General_TrayIcon" xml:space="preserve"><value>Show icon in the notification area</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Without it, right-click the bar at the bottom of the widget for the same menu, including Exit.</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quit the widget?</value></data>
-  <data name="Exit_ConfirmText" xml:space="preserve"><value>Reminders will pause.</value></data>
-  <data name="About_SupportTitle" xml:space="preserve"><value>Support the project</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Like the widget? A small contribution helps it grow. Opens in your browser.</value></data>
   <data name="Appearance_Style" xml:space="preserve">
     <value>Style</value>

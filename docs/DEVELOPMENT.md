@@ -44,8 +44,8 @@ the hover toolbar visible, so both can be captured.
 ## Releasing
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`) with
-[Velopack](https://velopack.io): installer (`…-Setup.exe`), portable ZIP, full and delta update
-packages, published as a GitHub release. The app checks these releases for updates.
+[Velopack](https://velopack.io): portable ZIP (`…-Portable.zip`), full and delta update packages,
+published as a GitHub release. The app checks these releases for updates.
 
 1. Set `<Version>` in `Directory.Build.props` (see [Versioning](#versioning)) and move the
    *Unreleased* changelog entries under that version.
@@ -54,13 +54,13 @@ packages, published as a GitHub release. The app checks these releases for updat
    uploads. Pre-release versions (`-beta.N`) become GitHub pre-releases and are only offered to
    installed pre-release versions.
 
-The repository must be **public** for installed apps to see new releases (the app queries GitHub
+The repository must be **public** for the app to see new releases (the app queries GitHub
 without a token).
 
-**Test installer without publishing:** run the *Release* workflow manually (*Actions → Release →
-Run workflow*). It builds and packs the current branch and attaches `Setup.exe`, the portable zip
-and the update packages as a workflow artifact (kept 14 days). It creates no tag and no release.
-Installed test copies will not find updates while the repository is private.
+**Test package without publishing:** run the *Release* workflow manually (*Actions → Release →
+Run workflow*). It builds and packs the current branch and attaches the portable ZIP and
+the update packages as a workflow artifact (kept 14 days). It creates no tag and no release.
+Test copies will not find updates while the repository is private.
 
 Local packaging test (needs `dotnet tool install -g vpk`):
 
@@ -68,10 +68,10 @@ Local packaging test (needs `dotnet tool install -g vpk`):
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
 vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.2 --packDir publish/win-x64 `
   --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
-  --icon assets/app.ico --outputDir releases
+  --icon assets/app.ico --noInst --outputDir releases
 ```
 
-Updates only run in an installed copy. Dev builds (`dotnet run`) and `--demo` never check for
+Updates only run in a packed copy (portable ZIP). Dev builds (`dotnet run`) and `--demo` never check for
 updates and never change the autostart entry.
 
 ## Versioning
@@ -111,7 +111,7 @@ docs/                             documentation
 
 | Command | Purpose |
 | --- | --- |
-| `dotnet run tools/generate-icon.cs` | Re-renders `assets/app.ico`, the logo PNGs and `assets/logo.svg` from flat shapes |
+| `dotnet run tools/generate-icon.cs` | Re-renders `assets/app.ico`, the logo PNGs and `assets/logo.svg` from flat shapes. After a change, also rename `app-icon-N.png` (csproj, `AppInfo`, `SettingsWindow.xaml`): Windows caches the taskbar and notification icon by path |
 | `dotnet run tools/count-claude-tokens.cs` | Updates `tools/token-ledger.json` and the token line in `README.md` |
 
 The token ledger keeps the highest count seen per Claude Code session, because Claude Code

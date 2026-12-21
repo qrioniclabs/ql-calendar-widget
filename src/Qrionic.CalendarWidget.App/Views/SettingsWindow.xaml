@@ -52,7 +52,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Image Source="ms-appx:///Assets/logo-256.png" Width="16" Height="16" VerticalAlignment="Center" />
+            <Image Source="ms-appx:///Assets/app-icon-2.png" Width="16" Height="16" VerticalAlignment="Center" />
             <TextBlock x:Name="TitleText" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
         </Grid>
 
@@ -170,6 +170,7 @@
                                 </StackPanel>
                                 <TextBlock Text="{svc:Loc Key=Calendars_HowToSecret}" TextWrapping="Wrap"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <HyperlinkButton Content="{svc:Loc Key=Calendars_HelpLink}" Command="{x:Bind ViewModel.OpenHelpCommand}" Padding="0" />
                             </StackPanel>
                         </Expander>
 
@@ -437,33 +438,35 @@
                     <!-- About -->
                     <StackPanel x:Name="AboutPage" Spacing="10" Visibility="Collapsed">
                         <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,8">
-                            <Image Source="ms-appx:///Assets/logo-256.png" Width="64" Height="64" />
+                            <Image Source="ms-appx:///Assets/app-icon-2.png" Width="64" Height="64" />
                             <StackPanel VerticalAlignment="Center" Spacing="2">
                                 <TextBlock Text="{svc:Loc Key=App_Name}" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                <TextBlock Text="{svc:Loc Key=About_By}" Style="{StaticResource HintStyle}" FontSize="13" />
                                 <TextBlock Text="{x:Bind ViewModel.VersionText}" Style="{StaticResource HintStyle}" />
                             </StackPanel>
                         </StackPanel>
-                        <TextBlock Text="{svc:Loc Key=About_License}" TextWrapping="Wrap" />
-                        <HyperlinkButton Content="{svc:Loc Key=About_Repository}" Command="{x:Bind ViewModel.OpenRepositoryCommand}"
-                                         Visibility="{x:Bind ViewModel.HasRepository}" Padding="0" Margin="0,-4,0,0" />
-                        <TextBlock Text="{svc:Loc Key=About_Privacy}" TextWrapping="Wrap" />
-                        <!-- How this was made: open about AI authorship and the technology used. -->
-                        <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="{x:Bind ViewModel.MadeWithText}" TextWrapping="Wrap" FontWeight="SemiBold" />
-                                <TextBlock Text="{svc:Loc Key=About_BuiltWith}" TextWrapping="Wrap"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            </StackPanel>
-                        </Border>
-                        <!-- Support: plain links to the maintainer's pages, nothing embedded. Logos: Simple Icons (CC0). -->
-                        <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0" Visibility="{x:Bind ViewModel.HasSupportLinks}">
-                            <StackPanel Spacing="10">
-                                <StackPanel Spacing="2">
-                                    <TextBlock Text="{svc:Loc Key=About_SupportTitle}" FontWeight="SemiBold" />
+                        <!-- Who is behind it: logo and links; support links open the maintainer's pages, nothing embedded.
+                             Payment logos: Simple Icons (CC0). 32 px is the smallest height at which the wordmark stays legible. -->
+                        <Border Style="{StaticResource CardStyle}" Padding="16,14">
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{svc:Loc Key=About_ProjectBy}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <Button Command="{x:Bind ViewModel.OpenWebsiteCommand}" Background="Transparent" BorderThickness="0" Padding="6,4" Margin="-6,0,0,0"
+                                            AutomationProperties.Name="qrionic labs" ToolTipService.ToolTip="qrioniclabs.com">
+                                        <Image Source="{ThemeResource LabLogoSource}" Height="32" />
+                                    </Button>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,4,0,0">
+                                        <Run Text="{svc:Loc Key=About_License}" /> <Run Text="{svc:Loc Key=About_Privacy}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <HyperlinkButton Content="{svc:Loc Key=About_Website}" Command="{x:Bind ViewModel.OpenWebsiteCommand}" Padding="0" />
+                                    <HyperlinkButton Content="{svc:Loc Key=About_Help}" Command="{x:Bind ViewModel.OpenHelpCommand}" Padding="0" />
+                                    <HyperlinkButton Content="{svc:Loc Key=About_Repository}" Command="{x:Bind ViewModel.OpenRepositoryCommand}"
+                                                     Visibility="{x:Bind ViewModel.HasRepository}" Padding="0" />
+                                </StackPanel>
+                                <StackPanel Spacing="10" Visibility="{x:Bind ViewModel.HasSupportLinks}">
                                     <TextBlock Text="{svc:Loc Key=About_SupportText}" TextWrapping="Wrap"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                </StackPanel>
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <Button Command="{x:Bind ViewModel.OpenPayPalCommand}" Visibility="{x:Bind ViewModel.HasPayPal}" AutomationProperties.Name="PayPal">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -482,6 +485,7 @@
                                         </StackPanel>
                                     </Button>
                                 </StackPanel>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                         <!-- Updates -->
@@ -499,15 +503,20 @@
                             </StackPanel>
                         </Border>
 
+                        <!-- How this was made: open about AI authorship and the technology used. -->
+                        <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="{x:Bind ViewModel.MadeWithText}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                <TextBlock Text="{svc:Loc Key=About_BuiltWith}" TextWrapping="Wrap"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                             <Button Content="{svc:Loc Key=About_OpenLogs}" Click="OnOpenLogs" />
                             <Button Content="{svc:Loc Key=About_OpenData}" Click="OnOpenData" />
                             <Button Content="{svc:Loc Key=About_ThirdParty}" Click="OnOpenNotices" />
                         </StackPanel>
 
-                        <!-- Signature: the lab's logo. 32 px is the smallest height at which the wordmark stays legible. -->
-                        <Image Source="{ThemeResource LabLogoSource}" Height="32" HorizontalAlignment="Left" Margin="0,24,0,8"
-                               AutomationProperties.Name="qrionic labs" />
                     </StackPanel>
                 </Grid>
             </ScrollViewer>

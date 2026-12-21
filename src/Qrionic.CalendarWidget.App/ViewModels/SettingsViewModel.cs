@@ -5,6 +5,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Media;
 using Qrionic.CalendarWidget.App.Services;
 using Qrionic.CalendarWidget.Core.Formatting;
+using Qrionic.CalendarWidget.Core.Links;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Security;
 using Qrionic.CalendarWidget.Core.Settings;
@@ -402,6 +403,12 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private void OpenRepository() => AppInfo.TryOpenWebLink(_repository);
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenWebsite() => AppInfo.TryOpenWebLink(WebsiteLinks.Home(_loc.Culture));
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void OpenHelp() => AppInfo.TryOpenWebLink(WebsiteLinks.Help(_loc.Culture));
 
     [CommunityToolkit.Mvvm.Input.RelayCommand]
     private void OpenPayPal() => AppInfo.TryOpenWebLink(_payPal);

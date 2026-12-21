@@ -34,6 +34,12 @@ internal static class AppInfo
 
     public static string IconPath { get; } = Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico");
 
+    /// <summary>
+    /// Registered with Windows for notifications; the taskbar uses it too. Windows caches it by
+    /// path, so the file gets a new name whenever the icon changes.
+    /// </summary>
+    public static string NotificationIconPath { get; } = Path.Combine(AppContext.BaseDirectory, "Assets", "app-icon-2.png");
+
     public static string Version { get; } =
         typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? typeof(AppInfo).Assembly.GetName().Version?.ToString(3)

@@ -46,7 +46,8 @@
 
   <ItemGroup>
     <Content Include="..\..\assets\app.ico" Link="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\assets\logo-256.png" Link="Assets\logo-256.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Windows caches notification and taskbar icons by path: rename the link when the icon changes. -->
+    <Content Include="..\..\assets\logo-256.png" Link="Assets\app-icon-2.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\assets\qrioniclabs-logo.svg" Link="Assets\qrioniclabs-logo.svg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\assets\qrioniclabs-logo-on-dark.svg" Link="Assets\qrioniclabs-logo-on-dark.svg" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\tools\token-ledger.json" Link="Resources\token-ledger.json" LogicalName="token-ledger.json" Condition="Exists('..\..\tools\token-ledger.json')" />

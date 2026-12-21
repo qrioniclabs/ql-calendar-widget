@@ -114,11 +114,14 @@
   <data name="General_Refresh" xml:space="preserve"><value>Actualiser toutes les (minutes)</value></data>
   <data name="General_Autostart" xml:space="preserve"><value>Démarrer avec Windows</value></data>
   <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="About_By" xml:space="preserve"><value>par qrionic labs</value></data>
+  <data name="About_ProjectBy" xml:space="preserve"><value>Un projet de</value></data>
+  <data name="About_Website" xml:space="preserve"><value>Site web</value></data>
+  <data name="About_Help" xml:space="preserve"><value>Aide</value></data>
+  <data name="Calendars_HelpLink" xml:space="preserve"><value>Aide détaillée dans le navigateur</value></data>
   <data name="About_License" xml:space="preserve"><value>Open source sous licence MIT.</value></data>
-  <data name="About_ThirdParty" xml:space="preserve"><value>Mentions des composants tiers</value></data>
-  <data name="About_OpenLogs" xml:space="preserve"><value>Ouvrir le dossier des journaux</value></data>
-  <data name="About_OpenData" xml:space="preserve"><value>Ouvrir le dossier des paramètres</value></data>
+  <data name="About_ThirdParty" xml:space="preserve"><value>Composants tiers</value></data>
+  <data name="About_OpenLogs" xml:space="preserve"><value>Dossier des journaux</value></data>
+  <data name="About_OpenData" xml:space="preserve"><value>Dossier des paramètres</value></data>
   <data name="About_Privacy" xml:space="preserve"><value>Aucune télémétrie. Les données de vos agendas restent sur ce PC.</value></data>
   <data name="Notice_SettingsReset" xml:space="preserve"><value>Vos paramètres n’ont pas pu être lus et ont été restaurés depuis une sauvegarde ou réinitialisés.</value></data>
   <data name="Menu_OpenInGoogle" xml:space="preserve"><value>Ouvrir dans Google Agenda</value></data>
@@ -140,7 +143,7 @@
   <data name="Updates_Ready" xml:space="preserve"><value>La version {0} est prête et sera installée au prochain démarrage.</value></data>
   <data name="Updates_Restart" xml:space="preserve"><value>Redémarrer maintenant</value></data>
   <data name="Updates_Failed" xml:space="preserve"><value>Impossible de rechercher des mises à jour. L’application réessaiera plus tard.</value></data>
-  <data name="Updates_NotInstalled" xml:space="preserve"><value>Les mises à jour automatiques sont disponibles si l’application a été installée avec le programme d’installation de GitHub Releases.</value></data>
+  <data name="Updates_NotInstalled" xml:space="preserve"><value>Les mises à jour automatiques sont disponibles avec la version portable de GitHub Releases. Cette copie ne se met pas à jour.</value></data>
   <data name="Updates_Auto" xml:space="preserve"><value>Rechercher automatiquement des mises à jour</value></data>
   <data name="About_Repository" xml:space="preserve"><value>Code source sur GitHub</value></data>
   <data name="Tray_RestartToUpdate" xml:space="preserve"><value>Redémarrer pour passer à la version {0}</value></data>
@@ -173,8 +176,6 @@
   <data name="General_TrayIcon" xml:space="preserve"><value>Afficher l’icône dans la zone de notification</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Sans elle, un clic droit sur la barre en bas du widget ouvre le même menu, y compris Quitter.</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quitter le widget ?</value></data>
-  <data name="Exit_ConfirmText" xml:space="preserve"><value>Les rappels seront suspendus.</value></data>
-  <data name="About_SupportTitle" xml:space="preserve"><value>Soutenir le projet</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Le widget vous plaît ? Une petite contribution l’aide à évoluer. S’ouvre dans votre navigateur.</value></data>
   <data name="Appearance_Style" xml:space="preserve">
     <value>Style</value>
