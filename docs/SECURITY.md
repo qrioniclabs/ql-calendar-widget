@@ -95,7 +95,7 @@ including DPAPI-protected data), and a compromised calendar provider.
 
 ## Review log
 
-### 2026.12.0-beta.2 (2026-12-21)
+### 2026.12.0-beta.2 (2026-12-22)
 
 - Fixed: the masked address in the settings showed the end of its last path segment. For iCloud and
   Nextcloud that segment is the secret. Only generic file names are shown now (unit-tested).

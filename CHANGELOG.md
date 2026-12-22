@@ -8,11 +8,7 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
-### Fixed
-- The widget no longer sometimes disappears behind the desktop after *Show desktop*
-  (<kbd>Win</kbd>+<kbd>D</kbd>).
-
-## [2026.12.0-beta.2] - 2026-12-21
+## [2026.12.0-beta.2] - 2026-12-22
 
 ### Added
 - *Where do I find the address?* (*Settings → Calendars*) now has steps for Google Calendar, Outlook,
@@ -65,6 +61,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
   format").
 
 ### Fixed
+- The widget no longer sometimes disappears behind the desktop after *Show desktop*
+  (<kbd>Win</kbd>+<kbd>D</kbd>).
 - With the theme set to *System*, the glass background now follows a Windows light/dark switch
   (for example after resuming from sleep). Before, the cards turned light while the glass stayed
   dark.
