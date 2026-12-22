@@ -38,6 +38,16 @@ jobs:
           }
           "VERSION=$version" >> $env:GITHUB_ENV
 
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $section = [regex]::Match($changelog, '(?ms)^## \[' + [regex]::Escape($env:VERSION) + '\][^\n]*\n(.*?)(?=^## \[|\z)')
+          if (-not $section.Success) { throw "CHANGELOG.md has no section for $env:VERSION." }
+          # Relative links (docs/…) would break on the release page: point them at this commit.
+          $notes = $section.Groups[1].Value.Trim() -replace '\]\((?!https?://|#)', "](https://github.com/$env:GITHUB_REPOSITORY/blob/$env:GITHUB_SHA/"
+          Set-Content release-notes.md $notes -Encoding utf8
+
       - name: Test
         run: dotnet test --project tests/Qrionic.CalendarWidget.Core.Tests -c Release
 
@@ -62,6 +72,7 @@ jobs:
           --packTitle "ql Calendar Widget"
           --packAuthors "qrionic labs"
           --icon assets/app.ico
+          --releaseNotes release-notes.md
           --noInst
           --outputDir releases
 

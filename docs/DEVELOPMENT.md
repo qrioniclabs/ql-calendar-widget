@@ -51,7 +51,8 @@ published as a GitHub release. The app checks these releases for updates.
    *Unreleased* changelog entries under that version.
 2. Commit, then tag and push: `git tag 2027.1.0` and `git push origin main 2027.1.0`.
 3. The workflow checks that tag and `<Version>` match, runs the tests, publishes, packs and
-   uploads. Pre-release versions (`-beta.N`) become GitHub pre-releases and are only offered to
+   uploads. The release text is the version's section of `CHANGELOG.md` (the workflow stops if
+   there is none). Pre-release versions (`-beta.N`) become GitHub pre-releases and are only offered to
    installed pre-release versions.
 
 The repository must be **public** for the app to see new releases (the app queries GitHub
@@ -66,7 +67,7 @@ Local packaging test (needs `dotnet tool install -g vpk`):
 
 ```powershell
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
-vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.2 --packDir publish/win-x64 `
+vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.3 --packDir publish/win-x64 `
   --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
   --icon assets/app.ico --noInst --outputDir releases
 ```

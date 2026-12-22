@@ -8,6 +8,11 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+## [2026.12.0-beta.3] - 2026-12-22
+
+### Changed
+- Releases on GitHub show the changes of their version, taken from this changelog.
+
 ## [2026.12.0-beta.2] - 2026-12-22
 
 ### Added
