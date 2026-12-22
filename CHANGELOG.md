@@ -8,6 +8,10 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+### Fixed
+- The widget no longer sometimes disappears behind the desktop after *Show desktop*
+  (<kbd>Win</kbd>+<kbd>D</kbd>).
+
 ## [2026.12.0-beta.2] - 2026-12-21
 
 ### Added

@@ -71,8 +71,10 @@ never shifted by time-zone conversion.
 - **Window:** a borderless `OverlappedPresenter` window, hidden from the taskbar and Alt+Tab.
 - **Desktop layer:** `DesktopPinner` subclasses the window and rewrites `WM_WINDOWPOSCHANGING`
   so the window always stays at `HWND_BOTTOM`. A `WinEvent` hook on foreground changes detects
-  *Show desktop* (the shell's `WorkerW`/`Progman` window becomes foreground) and raises the
-  widget temporarily until another app is activated.
+  *Show desktop*, which lifts the shell's `WorkerW`/`Progman` window above all others. The widget
+  is then raised until another app is activated. Focus events arrive in no reliable order, so the
+  real window stack is read on each event and again up to 1.2 seconds later;
+  `Core/Desktop/DesktopLayerPolicy` decides, and never leaves the widget below the desktop.
   *Why not re-parent into `WorkerW`?* It is undocumented, breaks with Explorer restarts and
   WinUI's composition, and offers no benefit for an agenda widget.
 - **Glass:** a custom `SystemBackdrop` with `DesktopAcrylicController` and an input-active

@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Microsoft.UI.Dispatching;
+using Qrionic.CalendarWidget.Core.Desktop;
 
 namespace Qrionic.CalendarWidget.App.Interop;
 
@@ -12,9 +14,10 @@ namespace Qrionic.CalendarWidget.App.Interop;
 /// <list type="number">
 /// <item>A window subclass rewrites <c>WM_WINDOWPOSCHANGING</c> so every z-order change ends at
 /// <c>HWND_BOTTOM</c> – clicks or activation never bring the widget in front of other apps.</item>
-/// <item>A <c>EVENT_SYSTEM_FOREGROUND</c> hook detects "Show desktop" (Win+D, taskbar corner): when
-/// the shell's desktop window becomes foreground, the widget is temporarily raised above it and
-/// returns to the bottom as soon as another application is activated.</item>
+/// <item>A <c>EVENT_SYSTEM_FOREGROUND</c> hook notices "Show desktop" (Win+D, taskbar corner), which
+/// lifts the shell's desktop window above all others. The window stack is read then and again
+/// shortly afterwards, and <see cref="DesktopLayerPolicy"/> decides where the widget belongs, so it
+/// never ends up behind the desktop.</item>
 /// </list>
 /// We deliberately do not re-parent into the shell's WorkerW window (as wallpaper tools do):
 /// that is undocumented, changed in Windows 11 24H2, and breaks input and backdrops.
@@ -22,13 +25,19 @@ namespace Qrionic.CalendarWidget.App.Interop;
 internal sealed unsafe class DesktopPinner : IDisposable
 {
     private const nuint SubclassId = 0x514C; // "QL"
+    private const int MaxWindows = 5000;
+
+    // "Show desktop" is animated and moves windows after the focus event, so look again later.
+    private static readonly int[] s_recheckDelays = [150, 350, 700];
     private static DesktopPinner? s_current;
 
     private readonly nint _hwnd;
     private GCHandle _self;
     private nint _hook;
-    private bool _allowRaise;
-    private bool _desktopShown;
+    private readonly DesktopLayerPolicy _policy = new();
+    private readonly DispatcherQueueTimer _recheckTimer;
+    private int _recheckIndex;
+    private bool _moving;
     private bool _disposed;
 
     public DesktopPinner(nint hwnd)
@@ -36,28 +45,24 @@ internal sealed unsafe class DesktopPinner : IDisposable
         _hwnd = hwnd;
         _self = GCHandle.Alloc(this);
         s_current = this;
+        _recheckTimer = DispatcherQueue.GetForCurrentThread().CreateTimer();
+        _recheckTimer.IsRepeating = false;
+        _recheckTimer.Tick += OnRecheck;
 
         Win32.SetWindowSubclass(hwnd, &SubclassProc, SubclassId, (nuint)(nint)GCHandle.ToIntPtr(_self));
         _hook = Win32.SetWinEventHook(Win32.EVENT_SYSTEM_FOREGROUND, Win32.EVENT_SYSTEM_FOREGROUND, 0, &WinEventProc,
             0, 0, Win32.WINEVENT_OUTOFCONTEXT | Win32.WINEVENT_SKIPOWNPROCESS);
-        SendToBottom();
+        Place(DesktopLayerPlacement.Bottom, desktopPredecessor: 0);
+        ScheduleRechecks();
     }
 
     /// <summary>Briefly shows the widget above other windows (tray "Show widget").</summary>
     public void RaiseTemporarily()
     {
-        _allowRaise = true;
+        _policy.ShowTemporarily();
         Win32.ShowWindow(_hwnd, Win32.SW_SHOWNOACTIVATE);
         Win32.SetWindowPos(_hwnd, Win32.HWND_TOP, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE);
         Win32.SetForegroundWindow(_hwnd);
-    }
-
-    public void SendToBottom()
-    {
-        _allowRaise = false;
-        _desktopShown = false;
-        Win32.SetWindowPos(_hwnd, Win32.HWND_NOTOPMOST, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
-        Win32.SetWindowPos(_hwnd, Win32.HWND_BOTTOM, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
     }
 
     public void Dispose()
@@ -68,6 +73,8 @@ internal sealed unsafe class DesktopPinner : IDisposable
         }
 
         _disposed = true;
+        _recheckTimer.Stop();
+        _recheckTimer.Tick -= OnRecheck;
         if (_hook != 0)
         {
             Win32.UnhookWinEvent(_hook);
@@ -88,37 +95,154 @@ internal sealed unsafe class DesktopPinner : IDisposable
 
     private void OnForegroundChanged(nint foreground)
     {
-        if (foreground == 0 || foreground == _hwnd)
+        if (foreground == _hwnd)
         {
             return;
         }
 
-        var className = Win32.GetClassName(foreground);
-        if (className is "WorkerW" or "Progman")
+        var stack = ReadStack(out var predecessor);
+        if (_policy.OnForegroundChanged(Classify(foreground), stack) is { } placement)
         {
-            // "Show desktop": lift the widget above the desktop so it stays visible.
-            _desktopShown = true;
-            Win32.SetWindowPos(_hwnd, Win32.HWND_TOPMOST, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
-            if (Win32.IsIconic(_hwnd))
+            Place(placement, predecessor);
+        }
+
+        ScheduleRechecks();
+    }
+
+    private void ScheduleRechecks()
+    {
+        _recheckIndex = 0;
+        StartRecheckTimer();
+    }
+
+    private void StartRecheckTimer()
+    {
+        _recheckTimer.Stop();
+        _recheckTimer.Interval = TimeSpan.FromMilliseconds(s_recheckDelays[_recheckIndex]);
+        _recheckTimer.Start();
+    }
+
+    private void OnRecheck(DispatcherQueueTimer sender, object args)
+    {
+        var stack = ReadStack(out var predecessor);
+        if (_policy.Recheck(Classify(Win32.GetForegroundWindow()), stack) is { } placement)
+        {
+            Place(placement, predecessor);
+        }
+
+        if (++_recheckIndex < s_recheckDelays.Length)
+        {
+            StartRecheckTimer();
+        }
+    }
+
+    private ForegroundKind Classify(nint window) =>
+        window == 0 ? ForegroundKind.None
+        : window == _hwnd ? ForegroundKind.Widget
+        : DesktopLayerPolicy.Classify(Win32.GetClassName(window));
+
+    /// <summary>Walks the window stack from the top and finds the desktop relative to the widget.</summary>
+    /// <param name="predecessor">The window directly above the desktop, or 0 if there is none.</param>
+    private DesktopOrder ReadStack(out nint predecessor)
+    {
+        predecessor = 0;
+        nint desktop = 0;
+        nint previous = 0;
+        var coversWidget = false;
+        var isLifted = false;
+
+        // The stack can change while it is read; the limit rules out an endless walk.
+        var window = Win32.GetTopWindow(0);
+        for (var i = 0; window != 0 && i < MaxWindows; i++, window = Win32.GetWindow(window, Win32.GW_HWNDNEXT))
+        {
+            if (window == _hwnd)
             {
-                Win32.ShowWindow(_hwnd, Win32.SW_SHOWNOACTIVATE);
+                coversWidget = desktop != 0;
+                continue;
+            }
+
+            if (desktop == 0 && IsDesktopBehindWidget(window))
+            {
+                desktop = window;
+                predecessor = previous;
+            }
+            else if (desktop != 0 && !isLifted)
+            {
+                isLifted = Win32.IsWindowVisible(window)
+                    && DesktopLayerPolicy.Classify(Win32.GetClassName(window)) != ForegroundKind.Desktop;
+            }
+
+            previous = window;
+        }
+
+        return new DesktopOrder(coversWidget, isLifted);
+    }
+
+    /// <summary>Whether this is a visible desktop window in the area of the widget.</summary>
+    private bool IsDesktopBehindWidget(nint window)
+    {
+        if (!Win32.IsWindowVisible(window)
+            || DesktopLayerPolicy.Classify(Win32.GetClassName(window)) != ForegroundKind.Desktop
+            || !Win32.GetWindowRect(window, out var desktop)
+            || !Win32.GetWindowRect(_hwnd, out var widget))
+        {
+            return false;
+        }
+
+        return desktop.Left < widget.Right && widget.Left < desktop.Right
+            && desktop.Top < widget.Bottom && widget.Top < desktop.Bottom;
+    }
+
+    private void Place(DesktopLayerPlacement placement, nint desktopPredecessor)
+    {
+        const uint Flags = Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE;
+
+        _moving = true;
+        try
+        {
+            switch (placement)
+            {
+                case DesktopLayerPlacement.Raised:
+                    Win32.SetWindowPos(_hwnd, Win32.HWND_TOPMOST, 0, 0, 0, 0, Flags);
+                    if (Win32.IsIconic(_hwnd))
+                    {
+                        Win32.ShowWindow(_hwnd, Win32.SW_SHOWNOACTIVATE);
+                    }
+
+                    break;
+                case DesktopLayerPlacement.AboveDesktop:
+                    Win32.SetWindowPos(_hwnd, desktopPredecessor != 0 ? desktopPredecessor : Win32.HWND_TOP, 0, 0, 0, 0, Flags);
+                    break;
+                case DesktopLayerPlacement.Bottom:
+                    // HWND_BOTTOM also takes away the topmost state.
+                    Win32.SetWindowPos(_hwnd, Win32.HWND_BOTTOM, 0, 0, 0, 0, Flags);
+                    break;
             }
         }
-        else if (_desktopShown || _allowRaise)
+        finally
         {
-            SendToBottom();
+            _moving = false;
         }
     }
 
     private void OnWindowPosChanging(Win32.WINDOWPOS* pos)
     {
-        if (_allowRaise || _desktopShown)
+        if (_moving)
         {
             return;
         }
 
-        pos->hwndInsertAfter = Win32.HWND_BOTTOM;
-        pos->flags &= ~Win32.SWP_NOZORDER;
+        switch (_policy.Placement)
+        {
+            case DesktopLayerPlacement.Bottom:
+                pos->hwndInsertAfter = Win32.HWND_BOTTOM;
+                pos->flags &= ~Win32.SWP_NOZORDER;
+                break;
+            case DesktopLayerPlacement.AboveDesktop:
+                // A click must not bring the widget in front of the app above it.
+                pos->flags |= Win32.SWP_NOZORDER;
+                break;
+        }
     }
 
     [UnmanagedCallersOnly]
