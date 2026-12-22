@@ -91,6 +91,12 @@ public sealed class AppSettings
     /// <summary>Show the icon in the notification area. Without it, the widget's toolbar menu does the same.</summary>
     public bool ShowTrayIcon { get; set; } = true;
 
+    /// <summary>
+    /// Global shortcut that brings the widget to the front, for example <c>Ctrl+Alt+K</c>. Empty (the
+    /// default) for none. See <see cref="Input.Hotkey"/>.
+    /// </summary>
+    public string Hotkey { get; set; } = string.Empty;
+
     /// <summary>Show calendar reminders as Windows notifications.</summary>
     public bool RemindersEnabled { get; set; } = true;
 

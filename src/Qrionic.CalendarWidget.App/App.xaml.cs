@@ -38,6 +38,7 @@ public partial class App : Application
     private WidgetViewModel _widgetViewModel = null!;
     private WidgetWindow _widget = null!;
     private TrayIcon? _tray;
+    private HotkeyService _hotkeys = null!;
     private UpdateService _updates = null!;
     private ReminderService _reminders = null!;
     private SettingsWindow? _settingsWindow;
@@ -127,6 +128,10 @@ public partial class App : Application
             _demo ? DemoMode.Directory : AppInfo.LocalDirectory, _loggerFactory.CreateLogger<ReminderService>());
         _reminders.OpenRequested += (_, _) => _widget.ShowTemporarily();
 
+        _hotkeys = new HotkeyService(new HotkeyListener(_widget.Handle), _loggerFactory.CreateLogger<HotkeyService>());
+        _hotkeys.Pressed += (_, _) => _widget.ToggleFromShortcut();
+        _hotkeys.Apply(_settings.Current.Hotkey);
+
         UpdateTray();
         _settings.Changed += OnSettingsChanged;
         _instance.ListenForActivation(() => _dispatcher.TryEnqueue(() => OpenSettings()));
@@ -182,7 +187,7 @@ public partial class App : Application
             _widget.ApplySettings();
         }
 
-        var viewModel = new SettingsViewModel(_settings, _sync, _updates, _reminders, _themeLibrary, _themesDirectory, Localizer, () => _formatter, _dispatcher);
+        var viewModel = new SettingsViewModel(_settings, _sync, _updates, _reminders, _hotkeys, _themeLibrary, _themesDirectory, Localizer, () => _formatter, _dispatcher);
         _settingsWindow = new SettingsWindow(viewModel, _settings, Localizer, page);
         _settingsWindow.ShowWidgetRequested += (_, _) => _widget.ShowTemporarily();
         _settingsWindow.Closed += (s, _) =>
@@ -214,6 +219,7 @@ public partial class App : Application
         _settingsWindow?.ApplySettings();
         _sync.Configure(_settings.BuildSourceDefinitions(), TimeSpan.FromMinutes(s.RefreshMinutes));
         _reminders.Refresh();
+        _hotkeys.Apply(s.Hotkey);
         UpdateTray();
 
         if (Localizer.Culture.Name != _lastLanguage)
@@ -370,6 +376,7 @@ public partial class App : Application
             _settingsWindow?.Close();
             _widget.CloseForExit();
             _settings.Dispose();
+            _hotkeys.Dispose();
             _tray?.Dispose();
             _updates.Dispose();
             _reminders.Dispose();

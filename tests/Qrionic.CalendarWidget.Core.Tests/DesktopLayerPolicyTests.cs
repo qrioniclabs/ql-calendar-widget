@@ -80,6 +80,17 @@ public class DesktopLayerPolicyTests
         Assert.Equal(DesktopLayerPlacement.Bottom, policy.Recheck(ForegroundKind.Application, Normal));
     }
 
+    [Fact]
+    public void Sent_back_widget_goes_under_the_apps_but_never_under_a_lifted_desktop()
+    {
+        var policy = new DesktopLayerPolicy();
+        policy.ShowTemporarily();
+        Assert.Equal(DesktopLayerPlacement.Bottom, policy.EndTemporary(Normal));
+
+        policy.ShowTemporarily();
+        Assert.Equal(DesktopLayerPlacement.AboveDesktop, policy.EndTemporary(Lifted));
+    }
+
     [Theory]
     [InlineData(ForegroundKind.Application)]
     [InlineData(ForegroundKind.ShellTransient)]

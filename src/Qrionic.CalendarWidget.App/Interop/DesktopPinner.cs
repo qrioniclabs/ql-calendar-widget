@@ -65,6 +65,19 @@ internal sealed unsafe class DesktopPinner : IDisposable
         Win32.SetForegroundWindow(_hwnd);
     }
 
+    /// <summary>Whether the widget is in front on request (tray, shortcut).</summary>
+    public bool IsShownTemporarily => _policy.Placement == DesktopLayerPlacement.Temporary;
+
+    /// <summary>Sends a temporarily shown widget back to the desktop layer.</summary>
+    public void ReturnToDesktop()
+    {
+        if (IsShownTemporarily)
+        {
+            var order = ReadStack(out var predecessor);
+            Place(_policy.EndTemporary(order), predecessor);
+        }
+    }
+
     public void Dispose()
     {
         if (_disposed)

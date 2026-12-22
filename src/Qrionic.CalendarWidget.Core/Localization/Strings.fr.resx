@@ -175,6 +175,18 @@
   <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecodé avec {0}.</value></data>
   <data name="General_TrayIcon" xml:space="preserve"><value>Afficher l’icône dans la zone de notification</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Sans elle, un clic droit sur la barre en bas du widget ouvre le même menu, y compris Quitter.</value></data>
+  <data name="General_Hotkey" xml:space="preserve"><value>Raccourci pour afficher le widget</value></data>
+  <data name="General_HotkeyHint" xml:space="preserve"><value>Affiche le widget au premier plan depuis n’importe où. Appuyez à nouveau ou sur Échap pour le renvoyer.</value></data>
+  <data name="Hotkey_ChangeTip" xml:space="preserve"><value>Cliquez, puis appuyez sur la nouvelle combinaison</value></data>
+  <data name="Hotkey_Recording" xml:space="preserve"><value>Appuyez…</value></data>
+  <data name="Hotkey_None" xml:space="preserve"><value>Aucun</value></data>
+  <data name="Hotkey_Clear" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="Hotkey_InUse" xml:space="preserve"><value>Un autre programme utilise déjà ce raccourci. Choisissez-en un autre.</value></data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve"><value>Combinez cette touche avec Ctrl, Alt ou Win. F1 à F24, Pause et Arrêt défil fonctionnent aussi seules.</value></data>
+  <data name="Key_Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Shift" xml:space="preserve"><value>Maj</value></data>
+  <data name="Key_Win" xml:space="preserve"><value>Win</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quitter le widget ?</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Le widget vous plaît ? Une petite contribution l’aide à évoluer. S’ouvre dans votre navigateur.</value></data>
   <data name="Appearance_Style" xml:space="preserve">

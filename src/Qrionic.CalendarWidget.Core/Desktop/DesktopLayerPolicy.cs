@@ -60,6 +60,9 @@ public sealed class DesktopLayerPolicy
     /// <summary>The widget was brought to the front on request.</summary>
     public void ShowTemporarily() => Placement = DesktopLayerPlacement.Temporary;
 
+    /// <summary>The user sends the widget back (shortcut again, Esc). Returns the placement to apply.</summary>
+    public DesktopLayerPlacement EndTemporary(DesktopOrder order) => Apply(Resting(order));
+
     /// <summary>Another window became active. Returns the placement to apply, or null to leave the widget alone.</summary>
     public DesktopLayerPlacement? OnForegroundChanged(ForegroundKind foreground, DesktopOrder stack)
     {

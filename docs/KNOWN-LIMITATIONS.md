@@ -43,6 +43,8 @@ These are the known gaps in version 2026.12. Most of them are planned to be addr
 - **Stays on the desktop layer by keeping itself at the bottom of the window stack.** With
   *Show desktop* (<kbd>Win</kbd>+<kbd>D</kbd>) it briefly raises itself so it stays visible.
   Third-party shell replacements and virtual-desktop tools may behave differently.
+- **Shortcuts that Windows or another program already uses** cannot be registered (Windows gives
+  each combination to one program only). The settings show this; choose another combination.
 - The widget appears on **one virtual desktop** at a time, per Windows' normal rules for windows.
 - **The tray icon's menu** is a classic Win32 menu. It follows the system's light/dark
   setting only partly.

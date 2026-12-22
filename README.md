@@ -30,8 +30,8 @@ planner sits on a real desk.
 - **Styles**: *Standard*, *Hacker*, *Matrix* and *Desert*, each light and dark, plus your own
   themes as small XML files (fonts, colours, shapes). See [docs/THEMING.md](docs/THEMING.md).
 - **Lives on the desktop**: stays behind your windows, stays visible with *Show desktop*
-  (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon (can be hidden). It can be locked in place and started
-  with Windows.
+  (<kbd>Win</kbd>+<kbd>D</kbd>), and has a tray icon (can be hidden). An optional keyboard shortcut brings it to the
+  front. It can be locked in place and started with Windows.
 - **English, German and French**, switchable at any time. Date and time formats follow your region
   or can be overridden (12/24-hour clock).
 - **Works offline**: the last successful download is kept encrypted on disk.
@@ -109,6 +109,7 @@ More in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 | Drag toolbar or a day heading | Move the widget (when unlocked). Resize it from the edges. |
 | Click an appointment | Details: time, location, description, link |
 | Right-click an appointment | Open in Google Calendar, open link, copy, details |
+| Your shortcut (*Settings → General*, off by default) | Bring the widget to the front; again or <kbd>Esc</kbd> sends it back |
 | Tray icon (optional) | Show widget, refresh now, settings, lock, start with Windows, exit |
 
 ## Documentation

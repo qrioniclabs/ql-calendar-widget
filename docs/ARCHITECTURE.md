@@ -80,6 +80,10 @@ never shifted by time-zone conversion.
 - **Glass:** a custom `SystemBackdrop` with `DesktopAcrylicController` and an input-active
   configuration forced to `true`, so the acrylic does not turn opaque while the widget is not
   focused (which is always the case for a desktop widget).
+- **Shortcut:** `HotkeyListener` registers the global shortcut with `RegisterHotKey` and receives
+  `WM_HOTKEY` through a second subclass of the widget window. `HotkeyService` keeps it in step
+  with the settings and reports a combination that another program already holds. Parsing and
+  validation (`Core/Input/Hotkey`) are unit-tested.
 - **Tray:** a minimal own `Shell_NotifyIcon` implementation (version 4) with a message-only
   window. It re-registers after Explorer restarts (`TaskbarCreated`).
 

@@ -34,3 +34,6 @@ Desktop.ini
 secrets.*
 .env
 releases/
+
+# Google OAuth client for local builds (never commit; release builds get it from a GitHub secret)
+google-oauth.local.json

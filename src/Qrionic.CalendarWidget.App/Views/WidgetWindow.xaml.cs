@@ -110,6 +110,33 @@ public sealed partial class WidgetWindow : Window
     /// <summary>Shows the widget above other windows until the user clicks elsewhere.</summary>
     internal void ShowTemporarily() => _pinner.RaiseTemporarily();
 
+    /// <summary>The window handle, for Win32 services that need one (global shortcut).</summary>
+    internal nint Handle => _hwnd;
+
+    /// <summary>Global shortcut: brings the widget to the front, or sends it back if it is already there.</summary>
+    internal void ToggleFromShortcut()
+    {
+        if (_pinner.IsShownTemporarily && Win32.GetForegroundWindow() == _hwnd)
+        {
+            _pinner.ReturnToDesktop();
+            return;
+        }
+
+        _pinner.RaiseTemporarily();
+
+        // Keyboard focus in the agenda: arrow keys scroll, Esc sends the widget back.
+        AgendaScroller.Focus(FocusState.Programmatic);
+    }
+
+    private void OnRootKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Escape && _pinner.IsShownTemporarily)
+        {
+            e.Handled = true;
+            _pinner.ReturnToDesktop();
+        }
+    }
+
     /// <summary>Asks briefly whether to quit. Shown in the widget, which is raised for it.</summary>
     internal async Task<bool> ConfirmExitAsync()
     {

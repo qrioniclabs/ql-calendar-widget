@@ -175,6 +175,18 @@
   <data name="About_VibecodedNoTokens" xml:space="preserve"><value>Vibecoded with {0}.</value></data>
   <data name="General_TrayIcon" xml:space="preserve"><value>Show icon in the notification area</value></data>
   <data name="General_TrayIconHint" xml:space="preserve"><value>Without it, right-click the bar at the bottom of the widget for the same menu, including Exit.</value></data>
+  <data name="General_Hotkey" xml:space="preserve"><value>Shortcut to show the widget</value></data>
+  <data name="General_HotkeyHint" xml:space="preserve"><value>Brings the widget to the front from anywhere. Press it again or Esc to send it back.</value></data>
+  <data name="Hotkey_ChangeTip" xml:space="preserve"><value>Click, then press the new combination</value></data>
+  <data name="Hotkey_Recording" xml:space="preserve"><value>Press keys…</value></data>
+  <data name="Hotkey_None" xml:space="preserve"><value>None</value></data>
+  <data name="Hotkey_Clear" xml:space="preserve"><value>Off</value></data>
+  <data name="Hotkey_InUse" xml:space="preserve"><value>Another program already uses this shortcut. Choose a different one.</value></data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve"><value>Combine this key with Ctrl, Alt or Win. F1–F24, Pause and Scroll Lock also work alone.</value></data>
+  <data name="Key_Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Key_Win" xml:space="preserve"><value>Win</value></data>
   <data name="Exit_ConfirmTitle" xml:space="preserve"><value>Quit the widget?</value></data>
   <data name="About_SupportText" xml:space="preserve"><value>Like the widget? A small contribution helps it grow. Opens in your browser.</value></data>
   <data name="Appearance_Style" xml:space="preserve">

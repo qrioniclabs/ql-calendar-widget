@@ -19,6 +19,7 @@ internal static unsafe partial class Win32
     public const uint WM_NULL = 0x0000;
     public const uint WM_DESTROY = 0x0002;
     public const uint WM_WINDOWPOSCHANGING = 0x0046;
+    public const uint WM_HOTKEY = 0x0312;
     public const uint WM_CONTEXTMENU = 0x007B;
     public const uint WM_NCDESTROY = 0x0082;
     public const uint WM_LBUTTONUP = 0x0202;
@@ -33,6 +34,8 @@ internal static unsafe partial class Win32
     public const int SW_SHOWNOACTIVATE = 4;
 
     public const uint GW_HWNDNEXT = 2;
+
+    public const uint MOD_NOREPEAT = 0x4000;
 
     public const uint WS_POPUP = 0x80000000;
     public const uint WS_EX_TOOLWINDOW = 0x00000080;
@@ -226,6 +229,14 @@ internal static unsafe partial class Win32
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool IsWindowVisible(nint hWnd);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool RegisterHotKey(nint hWnd, int id, uint modifiers, uint virtualKey);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool UnregisterHotKey(nint hWnd, int id);
 
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -8,6 +8,12 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+### Added
+- Global shortcut to bring the widget to the front (*Settings → General*, off by
+  default). Press it again or <kbd>Esc</kbd> to send the widget back;
+  arrow keys scroll the agenda meanwhile. The settings show when another program already uses
+  the combination.
+
 ## [2026.12.0] - 2026-12-22
 
 First stable release. It contains everything from the betas below. In short:

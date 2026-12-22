@@ -1,5 +1,6 @@
 using System.Globalization;
 using Qrionic.CalendarWidget.Core.Ics;
+using Qrionic.CalendarWidget.Core.Input;
 using Qrionic.CalendarWidget.Core.Reminders;
 using Qrionic.CalendarWidget.Core.Security;
 
@@ -85,6 +86,21 @@ public static class SettingsNormalizer
         settings.DefaultReminderMinutes = Clamp(settings.DefaultReminderMinutes, 0, ReminderPlanner.MaxDefaultMinutes, nameof(settings.DefaultReminderMinutes), fixes);
         settings.GlassOpacity = ClampDouble(settings.GlassOpacity, 0, 1, 0.6);
         settings.FontScale = ClampDouble(settings.FontScale, 0.8, 1.5, 1.0);
+
+        // Off by default; null comes from settings files written before the shortcut existed.
+        if (Hotkey.TryParse(settings.Hotkey, out var hotkey))
+        {
+            settings.Hotkey = hotkey.ToString();
+        }
+        else
+        {
+            if (!string.IsNullOrEmpty(settings.Hotkey))
+            {
+                fixes.Add("Invalid shortcut switched off.");
+            }
+
+            settings.Hotkey = string.Empty;
+        }
 
         settings.Ai ??= new AiSettings();
         settings.Ai.Endpoint = settings.Ai.Endpoint?.Trim() ?? string.Empty;

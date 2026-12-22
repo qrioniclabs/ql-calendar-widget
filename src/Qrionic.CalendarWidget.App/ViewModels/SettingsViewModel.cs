@@ -5,6 +5,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Media;
 using Qrionic.CalendarWidget.App.Services;
 using Qrionic.CalendarWidget.Core.Formatting;
+using Qrionic.CalendarWidget.Core.Input;
 using Qrionic.CalendarWidget.Core.Links;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Security;
@@ -85,6 +86,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly SettingsService _settings;
     private readonly CalendarSyncService _sync;
     private readonly UpdateService _updates;
+    private readonly HotkeyService _hotkeys;
     private readonly ReminderService _reminders;
     private readonly Localizer _loc;
     private readonly Func<DisplayFormatter> _formatter;
@@ -93,8 +95,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private bool _loading;
 
     internal SettingsViewModel(SettingsService settings, CalendarSyncService sync, UpdateService updates, ReminderService reminders,
-        ThemeLibrary themes, string themesDirectory, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
+        HotkeyService hotkeys, ThemeLibrary themes, string themesDirectory, Localizer loc, Func<DisplayFormatter> formatter, DispatcherQueue dispatcher)
     {
+        _hotkeys = hotkeys;
         _themesDirectory = themesDirectory;
         _reminders = reminders;
         _settings = settings;
@@ -146,7 +149,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         LoadFromSettings();
         _sync.SnapshotChanged += OnSnapshotChanged;
         _updates.StateChanged += OnUpdateStateChanged;
+        _hotkeys.StatusChanged += OnHotkeyStatusChanged;
         UpdateUpdateTexts();
+        RefreshHotkey();
     }
 
     public ObservableCollection<SourceItemViewModel> Sources { get; } = [];
@@ -260,6 +265,86 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         _sync.SnapshotChanged -= OnSnapshotChanged;
         _updates.StateChanged -= OnUpdateStateChanged;
+        _hotkeys.StatusChanged -= OnHotkeyStatusChanged;
+        StopHotkeyRecording();
+    }
+
+    // --- Global shortcut ---
+
+    [ObservableProperty]
+    public partial string HotkeyText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasHotkeyMessage))]
+    public partial string HotkeyMessage { get; set; } = string.Empty;
+
+    public bool HasHotkeyMessage => HotkeyMessage.Length > 0;
+
+    [ObservableProperty]
+    public partial bool IsRecordingHotkey { get; set; }
+
+    private HotkeyNames HotkeyNames => new(_loc["Key_Ctrl"], _loc["Key_Alt"], _loc["Key_Shift"], _loc["Key_Win"]);
+
+    /// <summary>Waits for the user to press a combination; the current shortcut is released meanwhile.</summary>
+    internal void StartHotkeyRecording()
+    {
+        if (IsRecordingHotkey)
+        {
+            return;
+        }
+
+        _hotkeys.Suspend();
+        IsRecordingHotkey = true;
+        HotkeyText = _loc["Hotkey_Recording"];
+        HotkeyMessage = string.Empty;
+    }
+
+    internal void StopHotkeyRecording()
+    {
+        if (!IsRecordingHotkey)
+        {
+            return;
+        }
+
+        IsRecordingHotkey = false;
+        _hotkeys.Resume();
+        RefreshHotkey();
+    }
+
+    /// <summary>A combination was pressed while recording.</summary>
+    internal void RecordHotkey(Hotkey hotkey)
+    {
+        if (!hotkey.IsValid)
+        {
+            HotkeyMessage = _loc["Hotkey_NeedsModifier"];
+            return;
+        }
+
+        _settings.Update(s => s.Hotkey = hotkey.ToString());
+        StopHotkeyRecording();
+    }
+
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void ClearHotkey() => SetHotkey(string.Empty);
+
+    private void SetHotkey(string text)
+    {
+        StopHotkeyRecording();
+        _settings.Update(s => s.Hotkey = text);
+        RefreshHotkey();
+    }
+
+    private void OnHotkeyStatusChanged(object? sender, EventArgs e) => _dispatcher.TryEnqueue(RefreshHotkey);
+
+    private void RefreshHotkey()
+    {
+        if (IsRecordingHotkey)
+        {
+            return;
+        }
+
+        HotkeyText = Hotkey.TryParse(_settings.Current.Hotkey, out var hotkey) ? hotkey.Format(HotkeyNames) : _loc["Hotkey_None"];
+        HotkeyMessage = _hotkeys.Status == HotkeyStatus.InUse ? _loc["Hotkey_InUse"] : string.Empty;
     }
 
     // --- AI assistant (access only; nothing is sent yet) ---

@@ -2,11 +2,14 @@ using Qrionic.CalendarWidget.App.Theming;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Qrionic.CalendarWidget.App.Interop;
 using Qrionic.CalendarWidget.App.Services;
 using Qrionic.CalendarWidget.App.ViewModels;
+using Qrionic.CalendarWidget.Core.Input;
 using Qrionic.CalendarWidget.Core.Localization;
 using Qrionic.CalendarWidget.Core.Settings;
 using Windows.Graphics;
@@ -51,6 +54,57 @@ public sealed partial class SettingsWindow : Window
     }
 
     public SettingsViewModel ViewModel { get; }
+
+    private void OnHotkeyRecorderClick(object sender, RoutedEventArgs e) => ViewModel.StartHotkeyRecording();
+
+    private void OnHotkeyRecorderLostFocus(object sender, RoutedEventArgs e) => ViewModel.StopHotkeyRecording();
+
+    private void OnHotkeyRecorderPreviewKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (!ViewModel.IsRecordingHotkey)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        if (e.Key == Windows.System.VirtualKey.Escape)
+        {
+            ViewModel.StopHotkeyRecording();
+            return;
+        }
+
+        var key = (int)e.Key;
+        if (Hotkey.IsModifierKey(key))
+        {
+            return; // Wait for the actual key.
+        }
+
+        var modifiers = HotkeyModifiers.None;
+        if (IsDown(Windows.System.VirtualKey.Control))
+        {
+            modifiers |= HotkeyModifiers.Control;
+        }
+
+        if (IsDown(Windows.System.VirtualKey.Menu))
+        {
+            modifiers |= HotkeyModifiers.Alt;
+        }
+
+        if (IsDown(Windows.System.VirtualKey.Shift))
+        {
+            modifiers |= HotkeyModifiers.Shift;
+        }
+
+        if (IsDown(Windows.System.VirtualKey.LeftWindows) || IsDown(Windows.System.VirtualKey.RightWindows))
+        {
+            modifiers |= HotkeyModifiers.Win;
+        }
+
+        ViewModel.RecordHotkey(new Hotkey(modifiers, key));
+    }
+
+    private static bool IsDown(Windows.System.VirtualKey key) =>
+        InputKeyboardSource.GetKeyStateForCurrentThread(key).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
 
     /// <summary>Raised when the user asks to see the widget (it normally sits behind all windows).</summary>
     internal event EventHandler? ShowWidgetRequested;

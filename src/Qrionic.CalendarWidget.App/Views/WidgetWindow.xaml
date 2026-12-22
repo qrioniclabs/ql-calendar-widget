@@ -7,7 +7,7 @@
     xmlns:views="using:Qrionic.CalendarWidget.App.Views"
     Title="ql Calendar Widget">
 
-    <Grid x:Name="Root" PointerEntered="OnRootPointerEntered" PointerExited="OnRootPointerExited">
+    <Grid x:Name="Root" PointerEntered="OnRootPointerEntered" PointerExited="OnRootPointerExited" KeyDown="OnRootKeyDown">
         <Grid.Resources>
 
             <!-- Tiny icon buttons that appear on hover (day "+", card pencil). -->
@@ -188,7 +188,7 @@
         </Grid.RowDefinitions>
 
         <!-- Agenda. Bottom padding leaves room for the hover toolbar. -->
-        <ScrollViewer FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" Padding="10,0,12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer x:Name="AgendaScroller" IsTabStop="True" UseSystemFocusVisuals="False" FontFamily="{x:Bind ViewModel.Typography.TextFontFamily, Mode=OneWay}" Padding="10,0,12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{x:Bind ViewModel.Days}" ItemTemplate="{StaticResource DayTemplate}" IsTabStop="False" Margin="0,10,0,40">
                 <ItemsControl.ItemContainerTransitions>
                     <TransitionCollection>

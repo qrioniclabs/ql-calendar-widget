@@ -86,6 +86,7 @@ can be entered and nothing is sent. The table describes how they will work.
 | Refresh every | 10 minutes | 1–1440 minutes. Also refreshes after the PC wakes from sleep, when the network comes back, and on demand. |
 | Start with Windows | off | Per user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `ql Calendar Widget`). No admin rights needed. |
 | Show icon in the notification area | on | Off removes the tray icon. The widget's toolbar menu (right-click the bar at the bottom) offers the same entries, and the toolbar has an exit button. Starting the app again opens the settings. |
+| Shortcut to show the widget | off | Global shortcut: brings the widget to the front from anywhere, with keyboard focus (arrow keys scroll). Press it again or <kbd>Esc</kbd> to send it back. Click the button and press a combination (for example <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>); *Off* removes it. Letters, digits and other typing keys need <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Win</kbd>; <kbd>F1</kbd>–<kbd>F24</kbd>, <kbd>Pause</kbd> and <kbd>Scroll Lock</kbd> also work alone. If another program already uses the combination, the settings say so: choose another one. |
 | Check for updates automatically | on | Version from GitHub Releases only. Checks GitHub Releases shortly after start and every 12 hours, downloads in the background, installs at the next start. *About → Check for updates* and *Restart now* work regardless. |
 
 The widget's position and size are remembered. **Lock** (widget toolbar or tray menu) prevents
@@ -125,6 +126,7 @@ Example (abbreviated):
   "locked": false,
   "checkForUpdates": true,
   "showTrayIcon": true,
+  "hotkey": "",
   "remindersEnabled": true,
   "defaultReminderMinutes": 15,
   "ai": {
