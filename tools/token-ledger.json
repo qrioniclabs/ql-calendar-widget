@@ -1,12 +1,12 @@
 {
   "description": "Claude tokens used to build this project. Maintained by tools/count-claude-tokens.cs.",
-  "updatedUtc": "2026-12-21T10:20:54Z",
-  "totalTokens": 184230898,
+  "updatedUtc": "2026-12-22T08:51:32Z",
+  "totalTokens": 202367015,
   "breakdown": {
-    "input": 11370,
-    "cacheCreation": 4943546,
-    "cacheRead": 178072412,
-    "output": 1203570
+    "input": 11600,
+    "cacheCreation": 5345456,
+    "cacheRead": 195679768,
+    "output": 1330191
   },
   "models": [
     "Claude Haiku 5.5",
@@ -24,13 +24,23 @@
       ]
     },
     "a36525a5-79d8-4fa9-9a2e-cce56881c761.jsonl": {
-      "input": 11308,
-      "cacheCreation": 4472607,
-      "cacheRead": 176141251,
-      "output": 1168627,
-      "total": 181793793,
+      "input": 11534,
+      "cacheCreation": 4854005,
+      "cacheRead": 193743952,
+      "output": 1293378,
+      "total": 199902869,
       "models": [
         "Claude Opus 5.5"
+      ]
+    },
+    "a36525a5-79d8-4fa9-9a2e-cce56881c761/subagents/agent-a38b127a8489d46af.jsonl": {
+      "input": 4,
+      "cacheCreation": 20512,
+      "cacheRead": 4655,
+      "output": 1870,
+      "total": 27041,
+      "models": [
+        "Claude Haiku 5.5"
       ]
     },
     "a36525a5-79d8-4fa9-9a2e-cce56881c761/subagents/agent-a587bcceb78de3fc9.jsonl": {

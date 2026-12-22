@@ -18,6 +18,6 @@
     <!-- Single source of truth for the version. Keep in sync with CHANGELOG.md. -->
     <!-- Calendar versioning like Home Assistant: YEAR.MONTH.PATCH (month without leading zero).
          Pre-releases: YEAR.MONTH.0-beta.N. See docs/DEVELOPMENT.md#versioning. -->
-    <Version>2026.12.0-beta.3</Version>
+    <Version>2026.12.0</Version>
   </PropertyGroup>
 </Project>

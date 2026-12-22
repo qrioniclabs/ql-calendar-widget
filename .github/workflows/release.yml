@@ -60,7 +60,12 @@ jobs:
       - name: Download previous release (for delta updates)
         if: github.event_name == 'push'
         continue-on-error: true
-        run: vpk download github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir releases
+        shell: pwsh
+        run: |
+          # Without --pre, vpk only looks at stable releases, so betas got no delta packages.
+          $extra = @()
+          if ($env:VERSION.Contains('-')) { $extra += '--pre' }
+          vpk download github --repoUrl https://github.com/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir releases @extra
 
       - name: Pack
         run: >

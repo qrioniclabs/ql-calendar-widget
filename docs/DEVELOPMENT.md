@@ -67,7 +67,7 @@ Local packaging test (needs `dotnet tool install -g vpk`):
 
 ```powershell
 dotnet publish src/Qrionic.CalendarWidget.App -c Release -r win-x64 -o publish/win-x64
-vpk pack --packId ql-calendar-widget --packVersion 2026.12.0-beta.3 --packDir publish/win-x64 `
+vpk pack --packId ql-calendar-widget --packVersion 2026.12.0 --packDir publish/win-x64 `
   --mainExe ql-calendar-widget.exe --packTitle "ql Calendar Widget" --packAuthors "qrionic labs" `
   --icon assets/app.ico --noInst --outputDir releases
 ```

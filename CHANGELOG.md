@@ -8,6 +8,25 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-22
+
+First stable release. It contains everything from the betas below. In short:
+
+- **Your calendars on the desktop:** an agenda of the coming days that sits on the wallpaper
+  behind your windows and stays visible with *Show desktop* (<kbd>Win</kbd>+<kbd>D</kbd>).
+- **Google Calendar, Outlook, iCloud and others** through their private calendar address (iCal),
+  several calendars with their own colours. *Settings → Calendars* shows where to find the address.
+- **Reminders** as Windows notifications, with snooze.
+- **Looks:** light and dark, glass background, four styles (*Standard*, *Hacker*, *Matrix*,
+  *Desert*) and your own themes, compact view.
+- **English, German and French.**
+- **Private by design:** calendar addresses and the offline copy are stored encrypted, no
+  account, no telemetry. The app only contacts your calendars and GitHub (for updates).
+- **Portable:** unzip and start, updates itself from GitHub Releases.
+
+### Changed
+- Update packages for betas are now small delta packages, as for stable releases.
+
 ## [2026.12.0-beta.3] - 2026-12-22
 
 ### Changed
