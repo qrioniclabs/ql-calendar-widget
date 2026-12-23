@@ -159,4 +159,4 @@ CommunityToolkit.Mvvm, Velopack ([architecture](docs/ARCHITECTURE.md)).
 [MIT](LICENSE) © 2026 qrionic labs. Third-party components are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-<!-- claude-tokens:start -->Crafted with the help of 202 million Claude tokens (Claude Haiku 5.5, Claude Opus 5.5, via Claude Code).<!-- claude-tokens:end -->
+<!-- claude-tokens:start -->Crafted with the help of 215 million Claude tokens (Claude Haiku 5.5, Claude Opus 5.5, via Claude Code).<!-- claude-tokens:end -->

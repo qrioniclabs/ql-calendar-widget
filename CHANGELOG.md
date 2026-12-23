@@ -8,6 +8,8 @@ under **Breaking changes**. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#versio
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-23
+
 ### Added
 - Global shortcut to bring the widget to the front (*Settings → General*, off by
   default). Press it again or <kbd>Esc</kbd> to send the widget back;
